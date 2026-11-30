@@ -301,6 +301,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .upd{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bits{display:none}}
+.shelf{margin:6px 0 4px}.shelf b{display:block;font-size:1.05em}.fjs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.fj svg{display:block}
 </style>
 </head>
 <body class="t-space">
@@ -486,13 +487,19 @@ function extras(d,items,nm,isDone){var e=d.extra||{},parts=[],btns=[],earned=0;
     if(done)earned++;if(steps.length)return;if(!mine&&(hb.id==='ready'?nm>=720:nm<720))return;
     btns.push('<button class="xb '+(done?'on':'')+'" data-tick="'+esc(hb.b)+'" data-on="'+(done?'0':'1')+'"><span>'+(done?'⭐':(HAB_PIC[hb.id]||(mine&&hb.icon?esc(hb.icon):'✨')))+'</span>'+esc(hb.l)+'</button>')});
   var bag=items.filter(function(x){return /^bag-/.test(x.id)});if(bag.length&&bag.every(isDone))earned++;
-  if(e.jar){var size=Math.max(2,+e.jar.size||20),n=e.jar.base!==undefined?Math.max(0,Math.min(size,(+e.jar.base||0)+earned)):Math.min(size,+e.jar.n||0);
-    parts.push('<div class="jar">'+jarSvg(n,size)+'<span class="jt"><b>My marshmallow jar</b><small>'+(n>=size?n+' marshmallows. Full! Time for a big treat 🎁':n===1?'1 marshmallow so far':n+' marshmallows so far')+'</small><small class="dim">'+(n>=size?'':(size-n)+' more to fill the jar')+'</small></span></div>')}
+  /* a full jar is put on the shelf and a new one starts. Up to 10 full jars can be saved, then swapped for treats on Mum's menu. */
+  var full=0,n=0,max=10;
+  if(e.jar){var size=Math.max(2,+e.jar.size||20);max=Math.max(1,+e.jar.max||10);
+    var total=e.jar.base!==undefined?Math.max(0,(+e.jar.base||0)+earned):(+e.jar.full||0)*size+(+e.jar.n||0),saved=Math.min(max*size,total);
+    full=Math.floor(saved/size);n=full>=max?0:saved%size;
+    var shelf='';for(var k=0;k<full;k++)shelf+='<span class="fj">'+jarSvg(size,size).replace('width="118" height="146"','width="40" height="50"')+'</span>';
+    parts.push('<div class="jar">'+(full>=max?jarSvg(size,size):jarSvg(n,size))+'<span class="jt"><b>My marshmallow jar</b><small>'+(full>=max?max+' full jars! That’s the most you can save. Swap some for a treat 🎁':n===1?'1 marshmallow in this jar':n+' marshmallows in this jar')+'</small><small class="dim">'+(full>=max?'':(size-n)+' more to fill it')+'</small></span></div>');
+    parts.push('<div class="shelf"><b>'+(full?'My full jars: '+full:'No full jars yet. Fill one to swap it for a treat!')+'</b>'+(shelf?'<div class="fjs">'+shelf+'</div>':'')+'</div>')}
   if(btns.length)parts.push('<p class="earn">Do one of these for a marshmallow</p><div class="xbtns">'+btns.join('')+'</div>');
   /* treats: he asks here, Mum says yes in Casa Mallow and the marshmallows come out of the jar */
-  if(e.jar&&treats.length)parts.push('<p class="earn">Swap marshmallows for a treat</p><div class="xbtns">'+treats.map(function(tr){var cost=Math.max(1,+tr.cost||1),asked=d.done.indexOf(tr.b)>=0,can=n>=cost,pic='<span>'+esc(tr.icon||'🎁')+'</span>';
+  if(e.jar&&treats.length)parts.push('<p class="earn">Swap full jars for a treat</p><div class="xbtns">'+treats.map(function(tr){var cost=Math.max(1,+tr.jars||Math.round((+tr.cost||size)/size)||1),asked=d.done.indexOf(tr.b)>=0,can=full>=cost,pic='<span>'+esc(tr.icon||'🎁')+'</span>';
     if(asked)return '<button class="xb on" data-tick="'+esc(tr.b)+'" data-on="0">'+pic+'<span style="font-size:inherit;line-height:1.15">'+esc(tr.l)+'<br><small>Asked! Mum will say ✅</small></span></button>';
-    return '<button class="xb" '+(can?'data-tick="'+esc(tr.b)+'" data-on="1"':'disabled style="opacity:.6"')+'>'+pic+'<span style="font-size:inherit;line-height:1.15">'+esc(tr.l)+'<br><small>'+(can?'Swap '+cost+' marshmallow'+(cost>1?'s':''):(cost-n)+' more to go')+'</small></span></button>'}).join('')+'</div>');
+    return '<button class="xb" '+(can?'data-tick="'+esc(tr.b)+'" data-on="1"':'disabled style="opacity:.6"')+'>'+pic+'<span style="font-size:inherit;line-height:1.15">'+esc(tr.l)+'<br><small>'+(can?'Swap '+cost+' jar'+(cost>1?'s':''):(cost-full)+' more jar'+(cost-full>1?'s':'')+' to go')+'</small></span></button>'}).join('')+'</div>');
   return parts.length?'<div class="card extra">'+parts.join('')+'</div>':''}
 
 /* celebrations */
