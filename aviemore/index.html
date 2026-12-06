@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b3a">
+<title>Aviemore Adventure</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--k:#2f80ed;--k2:#d6e7ff;--bg1:#0b2740;--bg2:#0f3b3a;--gold:#f2c94c;--red:#d64545;--ink:#1d2b36;--soft:#f6f8fb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:20px;color:var(--ink);
+ background:linear-gradient(170deg,var(--bg1),var(--bg2) 70%);background-attachment:fixed;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+input,textarea,select{user-select:text;-webkit-user-select:text}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+ background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 80px,#fff,transparent),radial-gradient(3px 3px at 260px 150px,#fff,transparent),radial-gradient(2px 2px at 90px 210px,#fff,transparent),radial-gradient(2px 2px at 200px 260px,#fff,transparent);
+ background-size:300px 300px;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:60px 300px,-40px 300px,30px 300px,-20px 300px,50px 300px}}
+#app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;gap:12px;color:#fff;margin:4px 0 14px}
+header h1{flex:1;font-size:28px;margin:0;line-height:1.1}
+.hbtn{border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;width:64px;height:64px;border-radius:20px;cursor:pointer;flex:none}
+.stars{background:var(--gold);color:#5a4100;font-weight:800;border-radius:999px;padding:8px 16px;font-size:22px;flex:none}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.18);margin-bottom:14px}
+.muted{color:#6a7a88;font-size:17px}
+.big{font-size:30px;font-weight:800}
+.hero{text-align:center;color:#fff;padding:10px 0 4px}
+.hero .t{font-size:34px;font-weight:800}
+.hero .s{font-size:22px;opacity:.9}
+.count{display:inline-block;background:var(--red);color:#fff;border-radius:28px;padding:14px 26px;margin:12px 0;font-size:28px;font-weight:800;box-shadow:0 6px 0 #9b2c2c}
+.count b{font-size:52px;display:block;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.tile{border:0;background:#fff;border-radius:26px;padding:16px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:21px;font-weight:700;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18);cursor:pointer;font-family:inherit}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile .e{font-size:58px;line-height:1}
+.family{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.fam{background:rgba(255,255,255,.14);color:#fff;border-radius:18px;padding:8px 14px;font-size:19px;text-align:center}
+.fam span{display:block;font-size:36px}
+.nn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.nn .card{margin:0;text-align:center;cursor:pointer;color:var(--ink);font-size:22px;font-weight:700}
+.nn .lab{font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--k)}
+.nn .e{font-size:72px;line-height:1.1}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tab{border:0;border-radius:18px;padding:12px 16px;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+.tab.on{background:#fff;color:var(--ink)}
+.step{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer;transition:.2s}
+.step .pic{font-size:52px;width:72px;text-align:center;flex:none}
+.step .txt{flex:1;font-size:22px;font-weight:600}
+.step .time{font-size:17px;color:var(--k);font-weight:800}
+.step.done{opacity:.55}
+.step.done .txt{text-decoration:line-through}
+.step.now{outline:5px solid var(--gold);transform:scale(1.01)}
+.tick{width:66px;height:66px;flex:none;border-radius:50%;border:4px solid #c9d3dc;background:#fff;font-size:36px;color:transparent;cursor:pointer}
+.step.done .tick,.tick.on{background:#27ae60;border-color:#27ae60;color:#fff}
+.bar{height:22px;background:rgba(255,255,255,.25);border-radius:12px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:12px;transition:width .4s}
+.btn{border:0;border-radius:18px;padding:14px 20px;font-size:21px;font-weight:700;background:var(--k);color:#fff;cursor:pointer;font-family:inherit}
+.btn.alt{background:#e8eef4;color:var(--ink)}
+.btn.red{background:var(--red)}
+.btn.gold{background:var(--gold);color:#5a4100}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.feel{display:flex;gap:8px;flex-wrap:wrap}
+.feel button{font-size:46px;border:4px solid transparent;background:#f1f4f7;border-radius:18px;padding:4px 8px;cursor:pointer}
+.feel button.on{border-color:var(--k);background:var(--k2)}
+.bingo{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bi{background:#fff;border-radius:20px;padding:10px 6px;text-align:center;font-size:17px;font-weight:700;cursor:pointer;position:relative;min-height:130px;border:0;font-family:inherit;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bi .e{font-size:50px;display:block;line-height:1.2}
+.bi.on{background:#e6f7ec}
+.bi.on::after{content:"✅";position:absolute;top:4px;right:6px;font-size:28px}
+.suitcase{position:relative;width:200px;height:150px;margin:6px auto 10px;background:#8b5a2b;border-radius:22px;border:6px solid #5e3a17;overflow:hidden}
+.suitcase::before{content:"";position:absolute;top:-30px;left:65px;width:58px;height:30px;border:8px solid #5e3a17;border-bottom:0;border-radius:14px 14px 0 0}
+.suitcase .fill{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,#ffcf6e,#ffcf6e 12px,#ffb84d 12px,#ffb84d 24px);transition:height .5s}
+.suitcase .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;text-shadow:0 2px 4px #000}
+.fly{position:fixed;font-size:56px;z-index:50;pointer-events:none;transition:all .7s cubic-bezier(.5,-.4,.6,1)}
+.road{position:relative;height:120px;margin:20px 6px 10px}
+.road .line{position:absolute;left:0;right:0;top:70px;height:14px;background:#4a4a4a;border-radius:8px}
+.road .line::after{content:"";position:absolute;left:0;right:0;top:5px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 36px)}
+.road .stop{position:absolute;top:84px;transform:translateX(-50%);text-align:center;font-size:14px;color:#fff;width:80px}
+.road .stop span{font-size:30px;display:block}
+.road .car{position:absolute;top:18px;font-size:52px;transform:translateX(-50%) scaleX(-1);transition:left 1s}
+.road.back .car{transform:translateX(-50%)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:0 auto}
+.mc{aspect-ratio:1;border:0;border-radius:18px;font-size:48px;background:var(--k);color:transparent;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.mc.up,.mc.got{background:#fff;color:inherit}
+.mc.got{opacity:.6}
+.spin{width:200px;height:200px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.5);border:8px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.spin.go{animation:wob .6s}
+@keyframes wob{0%{transform:rotate(0)}50%{transform:rotate(200deg) scale(1.1)}100%{transform:rotate(360deg)}}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;background:#ddd;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .f{position:absolute;right:6px;bottom:4px;font-size:30px}
+.camrow{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:14px}
+.cam{border:0;border-radius:26px;background:var(--red);color:#fff;font-size:26px;font-weight:800;padding:20px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 6px 0 #9b2c2c;font-family:inherit}
+.cam.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.2);font-size:20px}
+.cam span{font-size:48px}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:40;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal .card{max-width:760px;width:100%;max-height:94vh;overflow:auto}
+.modal img{width:100%;border-radius:16px;max-height:55vh;object-fit:contain;background:#000}
+textarea,input[type=text],input[type=time],input[type=number],select{font:inherit;font-size:19px;padding:10px;border:2px solid #cfd8e0;border-radius:12px;width:100%}
+.story h2{margin:0 0 6px;font-size:28px}
+.story p{font-size:22px;line-height:1.45}
+.story .pp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.story figure{margin:0}
+.story figure img{width:100%;border-radius:14px}
+.story figcaption{font-size:18px;padding:4px 2px}
+.show{position:fixed;inset:0;z-index:45;background:#0b2740;color:#fff;display:flex;flex-direction:column}
+.show .pg{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.show .pg img{max-width:100%;max-height:58vh;border-radius:18px}
+.show .pg h2{font-size:38px;margin:6px 0}
+.show .pg p{font-size:26px;max-width:800px}
+.show .nav{display:flex;justify-content:space-between;padding:12px;gap:10px}
+.ed{display:grid;grid-template-columns:62px 110px 1fr auto;gap:6px;align-items:center;margin-bottom:6px}
+.ed.nt{grid-template-columns:62px 1fr auto}
+.ed input{padding:8px}
+.ed .em{text-align:center;font-size:26px;padding:4px}
+.mini{border:0;background:#eef2f6;border-radius:10px;font-size:20px;padding:8px 10px;cursor:pointer}
+.conf{position:fixed;top:-20px;font-size:28px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;border-radius:18px;padding:14px 22px;font-size:22px;font-weight:700;z-index:70;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.joke{font-size:28px;font-weight:700;text-align:center;padding:16px 6px}
+.ans{font-size:26px;text-align:center;color:var(--k);font-weight:700;min-height:40px}
+h3{margin:4px 0 10px;font-size:24px}
+.white{color:#fff}
+@media (max-width:600px){body{font-size:18px}.tile{min-height:130px}.tile .e{font-size:48px}.nn .e{font-size:56px}.step .pic{font-size:42px;width:56px}.step .txt{font-size:19px}.camrow{grid-template-columns:1fr}.ed{grid-template-columns:52px 92px 1fr auto}}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<div id="app"></div>
+<input type="file" id="camIn" accept="image/*" capture="environment" class="hidden">
+<input type="file" id="galIn" accept="image/*" multiple class="hidden">
+<script>
+"use strict";
+/* ============ TRIP FACTS (from the hotel's emails and welcome pack) ============ */
+const TRIP=[
+ {id:'fri',date:'2026-12-18',day:'Friday',title:'Off to Aviemore!',e:'🚗'},
+ {id:'sat',date:'2026-12-19',day:'Saturday',title:'Fun at the resort',e:'🧝'},
+ {id:'sun',date:'2026-12-20',day:'Sunday',title:'Reindeer day!',e:'🦌'},
+ {id:'mon',date:'2026-12-21',day:'Monday',title:'Home time',e:'🏠'}];
+const EXTRA={before:{day:'Getting ready',title:'Before we went',e:'🧳'},after:{day:'Back home',title:'After the holiday',e:'🏡'}};
+const L=(id,time,e,t,p)=>({id,time,e,t,p});
+const DEF={
+ fri:[L('f1','07:30','⏰','Wake up. Today we go to Aviemore!','We woke up very excited'),
+  L('f2','','🧳','Put our bags in the car','We packed the car'),
+  L('f3','','🚗','Drive to Aviemore with Mummy and Toto','We drove all the way to Aviemore'),
+  L('f4','','🥪','Stop for a snack and the toilet','We stopped for a snack on the way'),
+  L('f5','15:00','☕','Big welcome at the Morlich Hotel: hot chocolate and treats','We had hot chocolate at the big welcome'),
+  L('f6','','📮','Post my letter in Santa\'s post box','I posted my letter to Santa'),
+  L('f7','16:00','🔑','Check in at the Aviemore Hotel and see our room','We saw our hotel room'),
+  L('f8','17:00','🍕','Dinner: Round the World buffet','We had the Round the World buffet for dinner'),
+  L('f9','','🕺','Big Elf Welcome Party. Santa arrives!','We went to the Big Elf Welcome Party'),
+  L('f10','','😴','Pyjamas, teeth and bed','We went to sleep in the hotel')],
+ sat:[L('s1','','⏰','Wake up in the hotel','We woke up in the hotel'),
+  L('s2','08:00','🥞','Breakfast at our hotel','We had breakfast at the hotel'),
+  L('s3','10:00','🧝','Elf crafts at the Activity Centre','We made crafts with the elves'),
+  L('s4','12:00','🥪','Lunch','We had lunch'),
+  L('s5','14:00','🎭','Panto: Cinderella! Doors open at 1.30','We watched the Cinderella panto'),
+  L('s6','','🎅','Visit Santa in his grotto','We visited Santa in his grotto'),
+  L('s7','','🏊','Swimming and the big flume','We went swimming and down the flume'),
+  L('s8','17:00','🍗','Dinner: Santa\'s Big Roast','We had Santa\'s Big Roast dinner'),
+  L('s9','','✨','Evening show: A Christmas Cracker','We watched the Christmas Cracker show'),
+  L('s10','','😴','Pyjamas, teeth and bed','We went to sleep')],
+ sun:[L('u1','','⏰','Wake up in the hotel','We woke up in the hotel'),
+  L('u2','08:00','🥞','Breakfast at our hotel','We had breakfast'),
+  L('u3','10:00','🦌','Say hello to Santa\'s reindeer','We met Santa\'s reindeer'),
+  L('u4','','🧝','More elf crafts','We did more elf crafts'),
+  L('u5','12:00','🥪','Lunch','We had lunch'),
+  L('u6','','⛸️','Ice skating','We went ice skating'),
+  L('u7','','🛝','Soft play and swimming','We played at soft play'),
+  L('u8','17:00','🍝','Dinner: Mediterranean Feast','We had the Mediterranean Feast'),
+  L('u9','','💃','Evening show: Dancefloor Decades','We danced at Dancefloor Decades'),
+  L('u10','','😴','Pyjamas, teeth and bed','We went to sleep')],
+ mon:[L('m1','','⏰','Wake up in the hotel','We woke up for the last time in the hotel'),
+  L('m2','08:00','🥞','Breakfast at our hotel','We had our last hotel breakfast'),
+  L('m3','','🧳','Pack our bags','We packed our bags'),
+  L('m4','','👋','Say bye bye to the hotel','We said bye bye to the hotel'),
+  L('m5','','🚗','Drive home','We drove home'),
+  L('m6','','🏠','Home sweet home!','We got home'),
+  L('m7','','📖','Watch my holiday story','')],
+ am:[L('a1','','🚽','Toilet'),L('a2','','🧼','Wash my face and hands'),L('a3','','👕','Get dressed'),L('a4','','🥣','Breakfast'),L('a5','','🪥','Brush my teeth'),L('a6','','🧥','Shoes and coat on')],
+ pm:[L('b1','','🛁','Bath or shower'),L('b2','','🌙','Pyjamas on'),L('b3','','🪥','Brush my teeth'),L('b4','','🚽','Toilet'),L('b5','','📖','Story time'),L('b6','','🧸','Cuddles'),L('b7','','😴','Lights off. Sleep tight!')],
+ pack:[L('p1','','👕','3 T-shirts'),L('p2','','👖','3 trousers or joggers'),L('p3','','🎄','My Christmas jumper'),L('p4','','🧶','2 cosy jumpers'),
+  L('p5','','🩲','4 pants'),L('p6','','🧦','4 pairs of socks'),L('p7','','🌙','2 pyjamas'),L('p8','','🧥','Warm coat'),
+  L('p9','','🧢','Woolly hat'),L('p10','','🧤','Gloves'),L('p11','','🧣','Scarf'),L('p12','','👢','Boots or wellies'),
+  L('p13','','👟','Trainers'),L('p14','','🩳','Swimming stuff'),L('p15','','🥽','Goggles'),L('p16','','🪥','Toothbrush'),
+  L('p17','','🧸','Cuddly toy'),L('p18','','📱','Tablet and charger'),L('p19','','🎧','Headphones'),L('p20','','📚','A book'),
+  L('p21','','✉️','Letter to Santa'),L('p22','','🍪','Car snacks'),L('p23','','💧','Water bottle'),L('p24','','🛏️','Pillow or blanket for the car')]
+};
+const HUNT=[['h1','🎄','Find the giant Christmas tree'],['h2','📮','Find Santa\'s post box'],['h3','🎅','Wave at Santa'],['h4','🦌','See a reindeer'],
+ ['h5','🧝','Spot an elf'],['h6','❄️','Catch a snowflake'],['h7','⛄','See a snowman'],['h8','🏊','Go down the flume'],
+ ['h9','⛸️','Go on the ice'],['h10','🎭','Shout "Oh no it isn\'t!"'],['h11','🎃','Spot a pumpkin at the panto'],['h12','👠','Spot the glass slipper'],
+ ['h13','☕','Drink hot chocolate'],['h14','🥓','Eat a pig in a blanket'],['h15','💃','Dance at the party'],['h16','📸','Take a family photo'],
+ ['h17','🐿️','Look for a red squirrel'],['h18','⛰️','See snowy mountains'],['h19','🛗','Ride in a lift'],['h20','🍦','Eat an ice cream']];
+const SPOT=[['c1','🐄','Cow'],['c2','🐑','Sheep'],['c3','🐴','Horse'],['c4','🚜','Tractor'],['c5','🚛','Big lorry'],['c6','🚌','Bus'],
+ ['c7','🚂','Train'],['c8','🌉','Big bridge'],['c9','🏰','Castle'],['c10','⛰️','Mountain'],['c11','❄️','Snow'],['c12','🌲','Forest'],
+ ['c13','🦌','Deer'],['c14','🚓','Police car'],['c15','🚑','Ambulance'],['c16','🔴','Red car'],['c17','🟡','Yellow car'],['c18','🚐','Camper van'],
+ ['c19','🌬️','Wind turbine'],['c20','🌊','River'],['c21','🎄','Christmas lights'],['c22','⛽','Petrol station'],['c23','🏴󠁧󠁢󠁳󠁣󠁴󠁿','Scottish flag'],['c24','🐦','Big bird']];
+const COLOURS=[['red','#e53935'],['blue','#1e88e5'],['green','#43a047'],['yellow','#fdd835'],['white','#eeeeee'],['black','#222222'],['orange','#fb8c00'],['purple','#8e24aa'],['pink','#ec407a'],['brown','#795548'],['silver','#9e9e9e']];
+const WYR=['Would you rather ride a reindeer or fly on Santa\'s sleigh?','Would you rather have a snowball fight or build a snowman?','Would you rather be an elf or a reindeer?','Would you rather eat a mince pie or a chocolate coin?','Would you rather have a nose like Rudolph or ears like an elf?','Would you rather swim in hot chocolate or slide down a mountain of ice cream?','Would you rather go down the flume ten times or skate round the rink ten times?','Would you rather live at the North Pole or in a castle?','Would you rather have a pet penguin or a pet polar bear?','Would you rather wear pyjamas all day or a Christmas jumper all day?','Would you rather sing a song to Santa or do a dance for Santa?','Would you rather have sprouts for pudding or custard on your chips?','Would you rather be as tall as a Christmas tree or as tiny as a bauble?','Would you rather have snow all year or Christmas every month?','Would you rather drive the car or be a tractor driver?','Would you rather talk to animals or fly like a bird?','Would you rather be Cinderella\'s Fairy Godmother or Buttons?','Would you rather have a red squirrel friend or a reindeer friend?'];
+const JOKES=[['What do you call a snowman in summer?','A puddle!'],['What do elves learn at school?','The elf-abet!'],['Why did Rudolph get a bad report card?','He went down in history!'],['What do snowmen eat for breakfast?','Snowflakes!'],['What do you call Santa when he stops moving?','Santa Pause!'],['What is a reindeer\'s favourite game?','Stable tennis!'],['Why are Christmas trees bad at knitting?','They always drop their needles!'],['What goes ho ho swoosh, ho ho swoosh?','Santa in a revolving door!'],['What do you get if you eat Christmas decorations?','Tinsilitis!'],['How does a snowman get to work?','By icicle!'],['What did the sheep say to the shepherd?','Season\'s bleatings!'],['What falls but never gets hurt?','Snow!'],['Who is never hungry at Christmas?','The turkey, it\'s always stuffed!'],['What do you call a cat on the beach at Christmas?','Sandy Claws!'],['Why did the elf go to school?','To learn his elf-abet!'],['What do you call a deer with no eyes?','No idea!']];
+const STOPS=[['🏠','Home',0],['🏙️','Edinburgh',.13],['🌉','Bridge',.29],['🏞️','Perth',.45],['🌲','Pitlochry',.6],['⛰️','Mountains',.8],['🎄','Aviemore',1]];
+const FEELS=['🤩','😀','😂','😮','😴','😢'];
+const PALETTE=[['#2f80ed','#d6e7ff'],['#27ae60','#d4f5e1'],['#9b51e0','#eedcff'],['#e67e22','#ffe6cc'],['#d64545','#ffd9d9'],['#16a2b8','#d2f4f9']];
+
+/* ============ STATE ============ */
+const KEY='aviemore-adventure-v1';
+let S=load();
+function load(){try{return Object.assign(base(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return base()}}
+function base(){return{name:'',sibs:[],colour:0,ticks:{},lists:{},bonus:0,feel:{},drive:200,journey:null,talk:true,sound:true}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+(function readHash(){const h=decodeURIComponent((location.hash||'').slice(1)).trim();if(!h)return;
+ const parts=h.split(',').map(x=>x.trim()).filter(Boolean);if(parts.length){S.name=parts[0];S.sibs=parts.slice(1);
+ if(!localStorage.getItem(KEY)){let n=0;for(const c of S.name)n+=c.charCodeAt(0);S.colour=n%PALETTE.length}save()}
+ history.replaceState(null,'',location.pathname+location.search)})();
+function applyColour(){const p=PALETTE[S.colour]||PALETTE[0];document.documentElement.style.setProperty('--k',p[0]);document.documentElement.style.setProperty('--k2',p[1])}
+applyColour();
+const list=k=>S.lists[k]||DEF[k];
+const isT=(k,id)=>!!(S.ticks[k]&&S.ticks[k][id]);
+function stars(){let n=S.bonus;for(const k in S.ticks)n+=Object.keys(S.ticks[k]).length;return n}
+
+/* ============ DATES ============ */
+const testDate=new URLSearchParams(location.search).get('testdate');
+function now(){if(testDate){const d=new Date(testDate+'T'+new Date().toTimeString().slice(0,8));return d}return new Date()}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function tripDay(){const t=iso(now());const d=TRIP.find(x=>x.date===t);return d?d.id:(t<TRIP[0].date?'before':'after')}
+function sleeps(){const a=new Date(iso(now())+'T12:00'),b=new Date(TRIP[0].date+'T12:00');return Math.round((b-a)/864e5)}
+function fmt(t){if(!t)return'';let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?'.'+String(m).padStart(2,'0'):'')+ap}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayInfo=id=>TRIP.find(d=>d.id===id)||EXTRA[id];
+
+/* ============ SPEECH, SOUND, CELEBRATION ============ */
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==='en-GB')||v.find(x=>/^en/.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,force){if(!(S.talk||force)||!('speechSynthesis' in window)||!t)return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{E0000}-\u{E007F}️]/gu,''));u.lang='en-GB';u.rate=.92;if(voice)u.voice=voice;speechSynthesis.speak(u)}
+let ac=null;
+function chime(big){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=big?[523,659,784,1047]:[784,1175];
+ notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+ const t=ac.currentTime+i*.11;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.start(t);o.stop(t+.4)})}catch(e){}}
+function confetti(){const set=['⭐','❄️','🎉','✨','🎄','🎁'];for(let i=0;i<40;i++){const s=document.createElement('div');s.className='conf';s.textContent=set[i%set.length];
+ s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.8+Math.random()*1.8)+'s';s.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}chime(true)}
+function toast(t,ms){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2200)}
+function bonus(n,msg){S.bonus+=n;save();chime();toast('⭐ '+(msg||'+'+n+' star'));const st=document.querySelector('.stars');if(st){st.textContent='⭐ '+stars();st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop')}}
+
+/* ============ ROUTER ============ */
+let view='home',arg=null;
+function go(v,a){view=v;arg=a;speechSynthesis&&speechSynthesis.cancel();render();window.scrollTo(0,0)}
+function head(title,e){return`<header><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1><div class="stars">⭐ ${stars()}</div></header>`}
+function render(){const a=document.getElementById('app');
+ if(!S.name&&view!=='grown'){a.innerHTML=setupView();return}
+ const V={home,plan,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,photos,story,grown}[view]||home;
+ const out=V(arg);if(typeof out==='string')a.innerHTML=out}
+
+function setupView(){return`<div class="hero"><div class="t">🎄 Aviemore Adventure 🎄</div><div class="s">Who is this tablet for?</div></div>
+ <div class="card"><p>Grown-ups: type the child's name (and their brother's or sister's names after a comma, if you like).</p>
+ <input type="text" id="setName" placeholder="e.g. Sam, Alex"><p></p><button class="btn" data-act="setname">Start</button></div>`}
+
+/* ---------- HOME ---------- */
+function home(){const td=tripDay();let top='';
+ if(td==='before'){const n=sleeps();top=`<div class="count" data-act="say" data-say="${n} sleeps until Aviemore!"><b>${n}</b>${n===1?'sleep':'sleeps'} until Aviemore!</div>`}
+ else if(td==='after'){top=`<div class="count" data-act="go" data-v="story">📖 Watch my holiday story!</div>`}
+ else{const d=dayInfo(td);top=`<div class="s">Today is ${d.day}: ${esc(d.title)}</div>`+nowNext(td)}
+ const fam=[['👩','Mummy'],['🧑','Toto'],['🧒',S.name],...S.sibs.map(s=>['🧒',s])];
+ const tiles=[['plan','🗓️','What we\'re doing'],['routine','🪥','My routines'],['pack','🧳','Packing'],['games','🚗','Car games'],
+  ['hunt','🔎','Treasure hunt'],['photos','📸','Take photos'],['story','📖','My story']];
+ return`<header><h1></h1><div class="stars">⭐ ${stars()}</div></header>
+ <div class="hero"><div class="t">🎄 ${esc(S.name)}'s Aviemore Adventure</div>
+ <div class="s">18 to 21 December · Macdonald Aviemore Resort</div>${top}</div>
+ <div class="family">${fam.map(f=>`<div class="fam" data-act="say" data-say="${esc(f[1])}"><span>${f[0]}</span>${esc(f[1])}</div>`).join('')}</div>
+ <div class="grid">${tiles.map(t=>`<button class="tile" data-act="go" data-v="${t[0]}"><span class="e">${t[1]}</span>${t[2]}</button>`).join('')}</div>
+ <p class="white muted" style="text-align:center;margin-top:26px"><button class="hbtn" id="gear" style="width:54px;height:54px;font-size:24px">⚙️</button><br><span style="color:#cfe">Grown-ups: hold ⚙️</span></p>`}
+function nowNext(id){const L=list(id),k='plan:'+id;const i=L.findIndex(s=>!isT(k,s.id));if(i<0)return`<div class="count">🌟 All done today! 🌟</div>`;
+ const a=L[i],b=L[i+1];return`<div class="nn"><div class="card" data-act="go" data-v="plan" data-a="${id}" data-say="Now: ${esc(a.t)}"><div class="lab">Now</div><div class="e">${a.e}</div>${esc(a.t)}</div>
+ ${b?`<div class="card" data-act="go" data-v="plan" data-a="${id}"><div class="lab">Next</div><div class="e">${b.e}</div>${esc(b.t)}</div>`:'<div></div>'}</div>`}
+
+/* ---------- PLAN ---------- */
+function plan(id){const td=tripDay();id=id||(TRIP.some(d=>d.id===td)?td:'fri');arg=id;const d=dayInfo(id),k='plan:'+id,L=list(id);
+ const nowI=id===td?L.findIndex(s=>!isT(k,s.id)):-1;
+ return head('What we\'re doing','🗓️')+`<div class="tabs">${TRIP.map(t=>`<button class="tab ${t.id===id?'on':''}" data-act="go" data-v="plan" data-a="${t.id}">${t.e} ${t.day}</button>`).join('')}</div>
+ <div class="white" style="margin:0 4px 10px"><span class="big" data-act="say" data-say="${d.day}. ${esc(d.title)}">${d.e} ${d.day}: ${esc(d.title)}</span></div>
+ ${progress(k,L)}
+ ${L.map((s,i)=>stepCard(k,s,i===nowI)).join('')}
+ <div class="card"><h3>How was ${d.day}?</h3><div class="feel">${FEELS.map(f=>`<button class="${S.feel[id]===f?'on':''}" data-act="feel" data-id="${id}" data-f="${f}">${f}</button>`).join('')}</div></div>`}
+function progress(k,L){const n=L.filter(s=>isT(k,s.id)).length;return`<div class="bar"><i style="width:${L.length?n/L.length*100:0}%"></i></div>`}
+function stepCard(k,s,now){const on=isT(k,s.id);return`<div class="step ${on?'done':''} ${now?'now':''}" data-act="say" data-say="${esc((s.time?fmt(s.time)+'. ':'')+s.t)}">
+ <div class="pic">${s.e}</div><div class="txt">${s.time?`<div class="time">${fmt(s.time)}</div>`:''}${esc(s.t)}</div>
+ <button class="tick" data-act="tick" data-k="${k}" data-id="${s.id}" aria-label="Done">✓</button></div>`}
+
+/* ---------- ROUTINES ---------- */
+function routine(which){which=which||(now().getHours()<14?'am':'pm');arg=which;const k=which+':'+iso(now()),L=list(which);
+ return head('My routines','🪥')+`<div class="tabs"><button class="tab ${which==='am'?'on':''}" data-act="go" data-v="routine" data-a="am">☀️ Morning</button><button class="tab ${which==='pm'?'on':''}" data-act="go" data-v="routine" data-a="pm">🌙 Bedtime</button></div>
+ ${progress(k,L)}${L.map((s,i)=>stepCard(k,s,i===L.findIndex(x=>!isT(k,x.id)))).join('')}
+ <p class="white muted" style="color:#cfe">Ticks start fresh every day.</p>`}
+
+/* ---------- PACKING ---------- */
+function pack(){const k='pack',L=list('pack'),n=L.filter(s=>isT(k,s.id)).length,pct=L.length?Math.round(n/L.length*100):0;
+ return head('Packing','🧳')+`<div class="card" style="text-align:center"><div class="suitcase" id="case"><div class="fill" style="height:${pct}%"></div><div class="pct">${pct===100?'🎉':pct+'%'}</div></div>
+ <div>${pct===100?'<b>Suitcase full! Zip it up! 🎉</b>':'Tap the ✓ when it\'s in your bag and watch your suitcase fill up!'}</div></div>
+ <div class="bingo">${L.map(s=>`<button class="bi ${isT(k,s.id)?'on':''}" data-act="packit" data-id="${s.id}" data-say="${esc(s.t)}"><span class="e">${s.e}</span>${esc(s.t)}</button>`).join('')}</div>`}
+
+/* ---------- TREASURE HUNT ---------- */
+function hunt(){const k='hunt',n=HUNT.filter(h=>isT(k,h[0])).length;
+ return head('Resort treasure hunt','🔎')+`<div class="white" style="margin-bottom:8px">Find them all at Aviemore! <b>${n} of ${HUNT.length}</b></div>${progress(k,HUNT.map(h=>({id:h[0]})))}
+ <div class="bingo">${HUNT.map(h=>`<button class="bi ${isT(k,h[0])?'on':''}" data-act="bingo" data-k="hunt" data-id="${h[0]}" data-say="${esc(h[2])}"><span class="e">${h[1]}</span>${esc(h[2])}</button>`).join('')}</div>`}
+
+/* ---------- GAMES ---------- */
+function games(){const g=[['journey','🛣️','Are we nearly there?'],['spot','👀','Car treasure hunt'],['ispy','🔍','I spy'],['wyr','🤔','Would you rather'],['jokes','🤣','Christmas jokes'],['memory','🃏','Memory match']];
+ return head('Car games','🚗')+`<div class="grid">${g.map(t=>`<button class="tile" data-act="go" data-v="${t[0]}"><span class="e">${t[1]}</span>${t[2]}</button>`).join('')}</div>`}
+function spot(){const k='spot:'+(tripDay()==='mon'||tripDay()==='after'?'home':'there'),n=SPOT.filter(h=>isT(k,h[0])).length;
+ return head('Car treasure hunt','👀')+`<div class="white" style="margin-bottom:8px">Look out of the window. Tap it when you see it! <b>${n} of ${SPOT.length}</b></div>${progress(k,SPOT.map(h=>({id:h[0]})))}
+ <div class="bingo">${SPOT.map(h=>`<button class="bi ${isT(k,h[0])?'on':''}" data-act="bingo" data-k="${k}" data-id="${h[0]}" data-say="${esc(h[2])}"><span class="e">${h[1]}</span>${esc(h[2])}</button>`).join('')}</div>
+ <p class="white muted" style="color:#cfe">The going-home drive gets a fresh card on Monday.</p>`}
+let ispyMode='colour',ispyCur=null;
+function ispy(){const c=ispyCur;let face='',bg='#fff';
+ if(c&&ispyMode==='colour'){face=c[0].toUpperCase();bg=c[1]}else if(c){face=c;bg='var(--k)'}else{face='?';bg='var(--k)'}
+ return head('I spy','🔍')+`<div class="tabs"><button class="tab ${ispyMode==='colour'?'on':''}" data-act="ispymode" data-m="colour">🎨 Colours</button><button class="tab ${ispyMode==='letter'?'on':''}" data-act="ispymode" data-m="letter">🔤 Letters</button></div>
+ <div class="card" style="text-align:center"><div class="spin" id="spin" style="background:${bg};${ispyMode==='letter'&&c?'font-size:90px':''}">${esc(face)}</div>
+ <div class="joke" id="ispyT">${c?(ispyMode==='colour'?`I spy with my little eye, something that is ${c[0]}!`:`I spy with my little eye, something beginning with ${c}!`):'Tap Spin to start!'}</div>
+ <div class="row" style="justify-content:center"><button class="btn" data-act="ispyspin">🎡 Spin</button><button class="btn gold" data-act="ispyfound">🙌 Found it!</button></div></div>
+ <p class="white muted" style="color:#cfe">Take turns: one person spins and looks, everyone else guesses!</p>`}
+function journey(){const back=S.journey&&S.journey.dir==='home';let p=0,left=null;
+ if(S.journey){const mins=(Date.now()-S.journey.start)/6e4;p=Math.min(1,mins/S.drive);left=Math.max(0,Math.round(S.drive-mins))}
+ const pos=back?1-p:p;
+ return head('Are we nearly there?','🛣️')+`<div class="card">
+ <div class="road ${back?'back':''}" style="background:linear-gradient(#bde3ff,#e9f6ff);border-radius:18px"><div class="line"></div>
+ ${STOPS.map(s=>`<div class="stop" style="left:${6+s[2]*88}%"><span>${s[0]}</span><b style="color:#234">${s[1]}</b></div>`).join('')}
+ <div class="car" style="left:${6+pos*88}%">🚗</div></div><div style="height:40px"></div>
+ ${S.journey?`<div class="joke">${p>=1?'We should be there now! 🎉':nearly(left)}</div><div class="bar" style="background:#e5ecf2"><i style="width:${p*100}%"></i></div>`:'<div class="joke">Tap a button when the car sets off!</div>'}
+ <div class="row" style="justify-content:center;margin-top:10px">
+ ${S.journey?`<button class="btn gold" data-act="nearly">🙋 Are we nearly there yet?</button><button class="btn alt" data-act="jstop">⏹️ Stop</button>`:
+ `<button class="btn" data-act="jstart" data-d="there">🚗 Going to Aviemore</button><button class="btn alt" data-act="jstart" data-d="home">🏠 Going home</button>`}</div></div>`}
+function nearly(left){if(left==null)return'';if(left<=10)return'Nearly there! Just a few more minutes!';if(left<60)return`About ${left} minutes to go!`;
+ const h=Math.floor(left/60),m=left%60;return`About ${h} hour${h>1?'s':''}${m>=15?` and ${m} minutes`:''} to go!`}
+let wyrI=0,jokeI=0,jokeShow=false;
+function wyr(){return head('Would you rather','🤔')+`<div class="card"><div class="joke">${esc(WYR[wyrI%WYR.length])}</div>
+ <div class="row" style="justify-content:center"><button class="btn alt" data-act="sayq">🔊 Read it</button><button class="btn" data-act="wyrnext">➡️ Next one</button></div></div>
+ <p class="white muted" style="color:#cfe">Everyone picks one, then says why!</p>`}
+function jokes(){const j=JOKES[jokeI%JOKES.length];return head('Christmas jokes','🤣')+`<div class="card"><div class="joke">${esc(j[0])}</div><div class="ans">${jokeShow?esc(j[1]):''}</div>
+ <div class="row" style="justify-content:center">${jokeShow?`<button class="btn" data-act="jokenext">➡️ Next joke</button>`:`<button class="btn gold" data-act="jokeshow">🎁 Tell me!</button>`}<button class="btn alt" data-act="sayq">🔊 Read it</button></div></div>`}
+let mem=null;
+function newMem(){const e=['🎅','🦌','⛄','🎄','🎁','⭐','🧝','🍪'];const d=[...e,...e].sort(()=>Math.random()-.5);mem={cards:d,up:[],got:[],moves:0,lock:false}}
+function memory(){if(!mem)newMem();return head('Memory match','🃏')+`<div class="white" style="text-align:center;margin-bottom:10px">Find the pairs! Turns: ${mem.moves}</div>
+ <div class="mem">${mem.cards.map((c,i)=>`<button class="mc ${mem.got.includes(i)?'got':mem.up.includes(i)?'up':''}" data-act="mem" data-i="${i}">${c}</button>`).join('')}</div>
+ <p style="text-align:center"><button class="btn alt" data-act="memnew">🔄 New game</button></p>`}
+
+/* ============ PHOTOS (saved in this tablet's browser storage) ============ */
+let dbp=null;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('aviemore-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function store(mode,fn){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('p',mode),r=fn(t.objectStore('p'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}
+const allPhotos=async()=>((await store('readonly',s=>s.getAll()))||[]).sort((a,b)=>a.id-b.id);
+const putPhoto=p=>store('readwrite',s=>s.put(p));
+const delPhoto=id=>store('readwrite',s=>s.delete(id));
+const urls={};const urlOf=p=>urls[p.id]||(urls[p.id]=URL.createObjectURL(p.blob));
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+async function shrink(file){let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await createImageBitmap(file)}
+ const m=1600,sc=Math.min(1,m/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+ c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+async function addFiles(files){if(!files||!files.length)return;toast('📸 Saving...');let last=null;
+ for(const f of files){try{const blob=await shrink(f);const id=Date.now()+Math.floor(Math.random()*1000);last={id,blob,day:tripDay(),caption:'',feel:''};await putPhoto(last)}catch(e){toast('Sorry, that photo would not save')}}
+ bonus(files.length,'Photo saved! +'+files.length+' star'+(files.length>1?'s':''));if(view==='photos'){await photos();if(last&&files.length===1)openPhoto(last.id)}}
+document.getElementById('camIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+document.getElementById('galIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+function photos(){const a=document.getElementById('app');
+ a.innerHTML=head('My photos','📸')+`<div class="camrow"><button class="cam" data-act="cam"><span>📷</span>Take a photo</button><button class="cam alt" data-act="gal"><span>🖼️</span>Pick from tablet</button></div><div id="plist" class="white">Loading...</div>`;
+ return allPhotos().then(ps=>{const el=document.getElementById('plist');if(!el)return;
+  if(!ps.length){el.innerHTML='<div class="card" style="color:var(--ink)">No photos yet. Tap <b>Take a photo</b>! Your photos make your holiday story at the end.</div>';return}
+  const order=['before',...TRIP.map(d=>d.id),'after'];
+  el.innerHTML=order.filter(o=>ps.some(p=>p.day===o)).map(o=>{const d=dayInfo(o);return`<h3>${d.e} ${d.day}</h3><div class="photos">${ps.filter(p=>p.day===o).map(p=>`<div class="ph" data-act="openph" data-id="${p.id}"><img src="${urlOf(p)}" alt=""><span class="f">${p.feel||''}</span></div>`).join('')}</div>`}).join('')})}
+async function openPhoto(id){const p=(await allPhotos()).find(x=>x.id==id);if(!p)return;const m=document.createElement('div');m.className='modal';
+ const days=['before',...TRIP.map(d=>d.id),'after'];
+ m.innerHTML=`<div class="card"><img src="${urlOf(p)}" alt=""><h3 style="margin-top:10px">How did it feel?</h3><div class="feel">${FEELS.map(f=>`<button class="${p.feel===f?'on':''}" data-f="${f}">${f}</button>`).join('')}</div>
+ <h3 style="margin-top:12px">What's happening?</h3><textarea id="cap" rows="2" placeholder="e.g. Me and Santa!">${esc(p.caption)}</textarea>
+ <p class="muted">Which day? <select id="pday">${days.map(d=>`<option value="${d}" ${p.day===d?'selected':''}>${dayInfo(d).day}</option>`).join('')}</select></p>
+ <div class="row"><button class="btn" id="pdone">✅ Done</button><button class="btn red" id="pdel">🗑️ Delete</button></div></div>`;
+ document.body.appendChild(m);
+ m.querySelectorAll('.feel button').forEach(b=>b.onclick=()=>{p.feel=p.feel===b.dataset.f?'':b.dataset.f;m.querySelectorAll('.feel button').forEach(x=>x.classList.toggle('on',x.dataset.f===p.feel));chime()});
+ m.querySelector('#pdone').onclick=async()=>{p.caption=m.querySelector('#cap').value.trim();p.day=m.querySelector('#pday').value;await putPhoto(p);m.remove();if(view==='photos')photos()};
+ m.querySelector('#pdel').onclick=async()=>{if(!confirm('Delete this photo? It cannot be got back.'))return;await delPhoto(p.id);m.remove();photos()};
+ m.onclick=e=>{if(e.target===m)m.querySelector('#pdone').click()}}
+
+/* ============ STORY ============ */
+async function buildPages(){const ps=await allPhotos();const pages=[];
+ const fam=['Mummy','Toto',S.name,...S.sibs];const who=fam.slice(0,-1).join(', ')+' and '+fam[fam.length-1];
+ pages.push({h:`${S.name}'s Aviemore Adventure`,e:'🎄',p:`In December, ${who} went on a Santa Break to the Macdonald Aviemore Resort in the Highlands of Scotland.`,ph:ps.length?[Object.assign({},ps.find(x=>x.day!=='before')||ps[0],{caption:'',feel:''})]:[]});
+ for(const o of ['before',...TRIP.map(d=>d.id),'after']){const d=dayInfo(o),phs=ps.filter(p=>p.day===o);let txt='';
+  if(TRIP.some(t=>t.id===o)){const done=list(o).filter(s=>isT('plan:'+o,s.id)&&s.p).map(s=>s.p);txt=done.length?done.join('. ')+'.':''}
+  if(S.feel[o])txt+=` I felt ${S.feel[o]}`;
+  if(!txt&&!phs.length)continue;pages.push({h:`${d.day}: ${d.title}`,e:d.e,p:txt.trim(),ph:phs})}
+ const hunted=HUNT.filter(h=>isT('hunt',h[0])).map(h=>h[1]).join(' ');
+ pages.push({h:'The End',e:'⭐',p:`I collected ${stars()} stars!`+(hunted?` On my treasure hunt I found: ${hunted}`:'')+' What a magical holiday!',ph:[]});return pages}
+function story(){const a=document.getElementById('app');a.innerHTML=head('My holiday story','📖')+`<div class="row" style="margin-bottom:14px"><button class="btn gold" data-act="play">▶️ Play my story</button><button class="btn alt" data-act="export">💾 Save story to tablet</button></div><div id="sbook" class="white">Making your story...</div>`;
+ return buildPages().then(pages=>{const el=document.getElementById('sbook');if(!el)return;
+  el.innerHTML=pages.map(pg=>`<div class="card story"><h2>${pg.e} ${esc(pg.h)}</h2>${pg.p?`<p>${esc(pg.p)}</p>`:''}${pg.ph.length?`<div class="pp">${pg.ph.map(p=>`<figure><img src="${urlOf(p)}" alt="">${p.caption||p.feel?`<figcaption>${p.feel||''} ${esc(p.caption)}</figcaption>`:''}</figure>`).join('')}</div>`:''}</div>`).join('')
+  +`<p class="muted" style="color:#cfe">Your story grows as you tick things off in <b>What we're doing</b> and take photos.</p>`})}
+async function playStory(){const pages=await buildPages();const slides=[];
+ pages.forEach(pg=>{slides.push({h:pg.h,e:pg.e,p:pg.p});pg.ph.forEach(p=>slides.push({img:urlOf(p),p:((p.feel||'')+' '+(p.caption||'')).trim()}))});
+ let i=0;const sh=document.createElement('div');sh.className='show';document.body.appendChild(sh);
+ const draw=()=>{const s=slides[i];sh.innerHTML=`<div class="pg">${s.img?`<img src="${s.img}" alt="">`:`<div style="font-size:110px">${s.e}</div><h2>${esc(s.h)}</h2>`}${s.p?`<p>${esc(s.p)}</p>`:''}</div>
+  <div class="nav"><button class="btn alt" id="sp">⬅️</button><button class="btn red" id="sx">✖ Close</button><button class="btn" id="sn">${i<slides.length-1?'➡️':'🔁'}</button></div>`;
+  say(s.img?s.p:(s.h+'. '+(s.p||'')));
+  sh.querySelector('#sp').onclick=()=>{if(i>0){i--;draw()}};sh.querySelector('#sn').onclick=()=>{i=i<slides.length-1?i+1:0;draw()};
+  sh.querySelector('#sx').onclick=()=>{speechSynthesis.cancel();sh.remove()}};draw()}
+const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function exportStory(){toast('💾 Making your story file...',3000);const pages=await buildPages();const data={};
+ for(const pg of pages)for(const p of pg.ph)if(!data[p.id])data[p.id]=await toData(p.blob);
+ const body=pages.map(pg=>`<section><h2>${pg.e} ${esc(pg.h)}</h2>${pg.p?`<p>${esc(pg.p)}</p>`:''}${pg.ph.map(p=>`<figure><img src="${data[p.id]}"><figcaption>${p.feel||''} ${esc(p.caption)}</figcaption></figure>`).join('')}</section>`).join('');
+ const html=`<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.name)}'s Aviemore Adventure</title><style>body{font-family:Segoe UI,Roboto,Arial,sans-serif;background:#0f3b3a;margin:0;padding:16px}section{background:#fff;max-width:900px;margin:0 auto 16px;border-radius:20px;padding:20px}h2{margin-top:0;font-size:28px}p{font-size:21px;line-height:1.5}figure{margin:0 0 14px}img{width:100%;border-radius:14px}figcaption{font-size:18px;padding:4px}</style></head><body>${body}</body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=`${S.name} - Aviemore story.html`;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);toast('✅ Story saved to Downloads')}
+
+/* ============ GROWN-UPS ============ */
+let edKey='fri';
+function grown(){const keys=[...TRIP.map(d=>[d.id,d.e+' '+d.day]),['am','☀️ Morning'],['pm','🌙 Bedtime'],['pack','🧳 Packing']];const L=list(edKey),hasT=TRIP.some(d=>d.id===edKey);
+ const out=head('Grown-ups','⚙️')+`<div class="card"><h3>Child</h3><div class="row"><input type="text" id="gname" value="${esc([S.name,...S.sibs].join(', '))}" style="flex:1"><button class="btn" data-act="gsave">Save</button></div>
+ <p class="muted">First name is this tablet's child; any others are the siblings shown on the home screen.</p>
+ <div class="row">${PALETTE.map((p,i)=>`<button class="mini" data-act="colour" data-i="${i}" style="background:${p[0]};width:52px;height:52px;border:${S.colour===i?'4px solid #000':'0'}"></button>`).join('')}</div></div>
+ <div class="card"><h3>Edit lists</h3><p class="muted">Change times once the hotel confirms dinner, Santa and panto slots. Emoji box: tap and pick from the emoji keyboard.</p>
+ <div class="tabs">${keys.map(k=>`<button class="tab ${edKey===k[0]?'on':''}" style="${edKey===k[0]?'background:var(--k);color:#fff':'background:#eef2f6;color:#234'}" data-act="edk" data-k="${k[0]}">${k[1]}</button>`).join('')}</div>
+ ${L.map((s,i)=>`<div class="ed ${hasT?'':'nt'}"><input class="em" data-ed="e" data-i="${i}" value="${esc(s.e)}">${hasT?`<input type="time" data-ed="time" data-i="${i}" value="${esc(s.time)}">`:''}<input type="text" data-ed="t" data-i="${i}" value="${esc(s.t)}"><span style="white-space:nowrap"><button class="mini" data-act="edup" data-i="${i}">⬆️</button><button class="mini" data-act="eddel" data-i="${i}">✖</button></span></div>`).join('')}
+ <div class="row" style="margin-top:8px"><button class="btn" data-act="edadd">➕ Add</button><button class="btn alt" data-act="edreset">Reset this list</button></div></div>
+ <div class="card"><h3>Settings</h3>
+ <p><label><input type="checkbox" data-act="opt" data-o="talk" ${S.talk?'checked':''}> Read things aloud when tapped</label></p>
+ <p><label><input type="checkbox" data-act="opt" data-o="sound" ${S.sound?'checked':''}> Happy sounds</label></p>
+ <p>Drive time for "Are we nearly there?" (minutes, including stops): <input type="number" id="gdrive" value="${S.drive}" style="width:110px"> <button class="mini" data-act="gdrive">Save</button></p></div>
+ <div class="card"><h3>Photos and story</h3><p id="gstore" class="muted">Checking storage...</p>
+ <p class="muted">Photos live only on this tablet, inside Chrome. Clearing Chrome's data or uninstalling Chrome deletes them, so save the story file at the end of the trip (it has every photo inside it) and send it to yourself.</p>
+ <div class="row"><button class="btn" data-act="export">💾 Save story file</button></div></div>
+ <div class="card"><h3>Start again</h3><div class="row"><button class="btn alt" data-act="clearticks">Clear all ticks and stars</button><button class="btn red" data-act="clearphotos">Delete all photos</button></div></div>`;
+ setTimeout(async()=>{const el=document.getElementById('gstore');if(!el)return;const ps=await allPhotos();let used='';
+  if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();used=` · about ${Math.round(e.usage/1048576)} MB used of ${Math.round(e.quota/1048576)} MB available`}
+  el.textContent=`${ps.length} photo${ps.length===1?'':'s'} saved${used}`},0);return out}
+function edList(){if(!S.lists[edKey])S.lists[edKey]=JSON.parse(JSON.stringify(DEF[edKey]));return S.lists[edKey]}
+
+/* ============ EVENTS ============ */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,ds=t.dataset;
+ switch(a){
+ case'home':go('home');break;
+ case'go':if(ds.say)say(ds.say);go(ds.v,ds.a);break;
+ case'say':say(ds.say);t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');break;
+ case'tick':{e.stopPropagation();const k=ds.k,id=ds.id;S.ticks[k]=S.ticks[k]||{};
+  if(S.ticks[k][id]){delete S.ticks[k][id];save();render();break}
+  S.ticks[k][id]=1;save();chime();const L=k.startsWith('plan:')?list(k.slice(5)):list(k.split(':')[0]);
+  if(L.every(s=>isT(k,s.id))){confetti();say('Well done '+S.name+'! All done!')}else say('Done!');render();break}
+ case'packit':{const id=ds.id,k='pack';S.ticks[k]=S.ticks[k]||{};if(S.ticks[k][id]){delete S.ticks[k][id];save();render();break}
+  S.ticks[k][id]=1;save();chime();say(ds.say+' is packed!');
+  const r=t.getBoundingClientRect(),c=document.getElementById('case').getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.textContent=t.querySelector('.e').textContent;
+  f.style.left=r.left+r.width/2-28+'px';f.style.top=r.top+10+'px';document.body.appendChild(f);
+  requestAnimationFrame(()=>{f.style.left=c.left+c.width/2-28+'px';f.style.top=c.top+30+'px';f.style.transform='scale(.4)';f.style.opacity='.3'});
+  setTimeout(()=>{f.remove();render();if(list('pack').every(s=>isT(k,s.id))){confetti();say('Your suitcase is full! Zip it up!')}},750);break}
+ case'bingo':{const k=ds.k,id=ds.id;S.ticks[k]=S.ticks[k]||{};if(S.ticks[k][id]){delete S.ticks[k][id];save();render();break}
+  S.ticks[k][id]=1;save();chime();say('You found: '+ds.say+'!');const all=k==='hunt'?HUNT:SPOT;render();if(all.every(h=>isT(k,h[0]))){confetti();say('You found them all! Amazing!')}break}
+ case'feel':S.feel[ds.id]=S.feel[ds.id]===ds.f?'':ds.f;save();chime();render();break;
+ case'ispymode':ispyMode=ds.m;ispyCur=null;render();break;
+ case'ispyspin':{if(ispyMode==='colour'){let c;do{c=COLOURS[Math.floor(Math.random()*COLOURS.length)]}while(c===ispyCur&&COLOURS.length>1);ispyCur=c}
+  else{const l='ABCDEFGHIJKLMNOPRSTW';ispyCur=l[Math.floor(Math.random()*l.length)]}render();const s=document.getElementById('spin');s.classList.add('go');say(document.getElementById('ispyT').textContent);break}
+ case'ispyfound':if(ispyCur){bonus(1,'Well spotted! +1 star');ispyCur=null;render()}break;
+ case'jstart':S.journey={start:Date.now(),dir:ds.d};save();say(ds.d==='home'?'Off we go home!':'Off we go to Aviemore!');render();break;
+ case'jstop':S.journey=null;save();render();break;
+ case'nearly':{const p=(Date.now()-S.journey.start)/6e4;say(p>=S.drive?'We should be there now!':nearly(Math.round(S.drive-p)));render();break}
+ case'sayq':say(document.querySelector('.joke').textContent+' '+(document.querySelector('.ans')?document.querySelector('.ans').textContent:''),true);break;
+ case'wyrnext':wyrI++;render();say(WYR[wyrI%WYR.length]);break;
+ case'jokeshow':jokeShow=true;render();say(JOKES[jokeI%JOKES.length][1]);break;
+ case'jokenext':jokeI++;jokeShow=false;render();say(JOKES[jokeI%JOKES.length][0]);break;
+ case'mem':{const i=+ds.i;if(mem.lock||mem.up.includes(i)||mem.got.includes(i))break;mem.up.push(i);
+  if(mem.up.length===2){mem.moves++;const[x,y]=mem.up;if(mem.cards[x]===mem.cards[y]){mem.got.push(x,y);mem.up=[];chime();if(mem.got.length===mem.cards.length){render();confetti();bonus(3,'You matched them all! +3 stars');break}}
+   else{mem.lock=true;setTimeout(()=>{mem.up=[];mem.lock=false;render()},900)}}render();break}
+ case'memnew':newMem();render();break;
+ case'cam':document.getElementById('camIn').click();break;
+ case'gal':document.getElementById('galIn').click();break;
+ case'openph':openPhoto(ds.id);break;
+ case'play':playStory();break;
+ case'export':exportStory();break;
+ case'setname':{const v=document.getElementById('setName').value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.length)break;S.name=v[0];S.sibs=v.slice(1);save();go('home');break}
+ case'gsave':{const v=document.getElementById('gname').value.split(',').map(x=>x.trim()).filter(Boolean);if(v.length){S.name=v[0];S.sibs=v.slice(1);save();toast('Saved')}break}
+ case'colour':S.colour=+ds.i;save();applyColour();render();break;
+ case'edk':edKey=ds.k;render();break;
+ case'edadd':edList().push(L('x'+Date.now(),'','⭐','New thing','We did something new'));save();render();break;
+ case'eddel':{const l=edList();if(confirm('Remove "'+l[+ds.i].t+'"?')){l.splice(+ds.i,1);save();render()}break}
+ case'edup':{const l=edList(),i=+ds.i;if(i>0){[l[i-1],l[i]]=[l[i],l[i-1]];save();render()}break}
+ case'edreset':if(confirm('Put this list back to how it started?')){delete S.lists[edKey];save();render()}break;
+ case'opt':S[ds.o]=t.checked;save();break;
+ case'gdrive':{const v=+document.getElementById('gdrive').value;if(v>10){S.drive=v;save();toast('Saved')}break}
+ case'clearticks':if(confirm('Clear every tick, star and feeling? Photos are kept.')){S.ticks={};S.bonus=0;S.feel={};save();render()}break;
+ case'clearphotos':if(prompt('This deletes every photo on this tablet and cannot be undone. Type DELETE to carry on.')==='DELETE'){store('readwrite',s=>s.clear()).then(()=>{toast('Photos deleted');render()})}break;
+ }});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.ed)return;const l=edList(),s=l[+t.dataset.i],f=t.dataset.ed;s[f]=t.value;
+ if(f==='t'&&!DEF[edKey].some(d=>d.id===s.id))s.p=t.value;save()});
+/* Hold the gear for 1.5 seconds to open the grown-up page */
+let holdT=null;
+document.addEventListener('pointerdown',e=>{if(e.target.id==='gear'){holdT=setTimeout(()=>{holdT=null;go('grown')},1500)}});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{if(holdT){clearTimeout(holdT);holdT=null}}));
+document.addEventListener('contextmenu',e=>{if(e.target.id==='gear')e.preventDefault()});
+setInterval(()=>{if(view==='journey'&&!document.querySelector('.modal'))render()},30000);
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
