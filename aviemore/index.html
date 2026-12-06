@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--k:#2f80ed;--k2:#d6e7ff;--bg1:#0b2740;--bg2:#0f3b3a;--gold:#f2c94c;--red:#d64545;--ink:#1d2b36;--soft:#f6f8fb}
+:root{--k:#2f80ed;--k2:#d6e7ff;--bg1:#0e4434;--bg2:#08261e;--gold:#e0b85a;--green:#1d5a46;--cream:#faf6ee;--red:#d64545;--ink:#1d2b36;--soft:#f6f8fb}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:20px;color:var(--ink);
@@ -23,7 +23,7 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
 header{display:flex;align-items:center;gap:12px;color:#fff;margin:4px 0 14px}
 header h1{flex:1;font-size:28px;margin:0;line-height:1.1}
 .hbtn{border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;width:64px;height:64px;border-radius:20px;cursor:pointer;flex:none}
-.card{background:#fff;color:var(--ink);border-radius:24px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.18);margin-bottom:14px}
+.card{background:#f4efe5 url(img/paper.jpg) center/cover;color:var(--ink);border-radius:24px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.18);margin-bottom:14px}
 .muted{color:#6a7a88;font-size:17px}
 .big{font-size:30px;font-weight:800}
 .hero{text-align:center;color:#fff;padding:10px 0 4px}
@@ -32,7 +32,7 @@ header h1{flex:1;font-size:28px;margin:0;line-height:1.1}
 .count{display:inline-block;background:var(--red);color:#fff;border-radius:28px;padding:14px 26px;margin:12px 0;font-size:28px;font-weight:800;box-shadow:0 6px 0 #9b2c2c}
 .count b{font-size:52px;display:block;line-height:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.tile{border:0;background:#fff;border-radius:26px;padding:16px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:21px;font-weight:700;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18);cursor:pointer;font-family:inherit}
+.tile{border:0;background:var(--cream);overflow:hidden;position:relative;border-radius:26px;padding:16px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:21px;font-weight:700;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18);cursor:pointer;font-family:inherit}
 .tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .tile .e{font-size:58px;line-height:1}
 .family{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
@@ -45,7 +45,7 @@ header h1{flex:1;font-size:28px;margin:0;line-height:1.1}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
 .tab{border:0;border-radius:18px;padding:12px 16px;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
 .tab.on{background:#fff;color:var(--ink)}
-.step{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer;transition:.2s}
+.step{display:flex;align-items:center;gap:14px;background:var(--cream);border-radius:22px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer;transition:.2s}
 .step .pic{font-size:52px;width:72px;text-align:center;flex:none}
 .step .txt{flex:1;font-size:22px;font-weight:600}
 .step .time{font-size:17px;color:var(--k);font-weight:800}
@@ -65,10 +65,38 @@ header h1{flex:1;font-size:28px;margin:0;line-height:1.1}
 .feel button{font-size:46px;border:4px solid transparent;background:#f1f4f7;border-radius:18px;padding:4px 8px;cursor:pointer}
 .feel button.on{border-color:var(--k);background:var(--k2)}
 .bingo{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.bi{background:#fff;border-radius:20px;padding:10px 6px;text-align:center;font-size:17px;font-weight:700;cursor:pointer;position:relative;min-height:130px;border:0;font-family:inherit;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bi{background:var(--cream);border-radius:20px;padding:10px 6px;text-align:center;font-size:17px;font-weight:700;cursor:pointer;position:relative;min-height:130px;border:0;font-family:inherit;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .bi .e{font-size:50px;display:block;line-height:1.2}
 .bi.on{background:#e6f7ec}
 .bi.on::after{content:"✅";position:absolute;top:4px;right:6px;font-size:28px}
+.script{font-family:"Dancing Script","Segoe Script","Brush Script MT",cursive;font-weight:700}
+.heroimg{position:relative;border-radius:26px;overflow:hidden;margin:6px 0 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.heroimg img{display:block;width:100%;height:300px;object-fit:cover}
+.heroimg .ov{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 14px;background:linear-gradient(transparent,rgba(4,30,22,.85));color:#fff;text-align:center}
+.heroimg .ov .w{font-size:46px;line-height:1;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.heroimg .ov .n{font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.ribbon{height:30px;margin:-4px -14px 14px;background:url(img/ribbon.jpg) center/cover;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.tile.ph{color:#fff;justify-content:flex-end;padding:0;min-height:170px}
+.tile.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.ph .lb{position:relative;width:100%;padding:28px 8px 10px;background:linear-gradient(transparent,rgba(4,30,22,.9));text-shadow:0 1px 3px #000}
+.tile.ph .e{position:absolute;top:8px;left:10px;font-size:36px}
+.step .sp{width:96px;height:80px;border-radius:16px;object-fit:cover;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.step .pw{position:relative;flex:none}
+.step .pw .be{position:absolute;right:-8px;bottom:-8px;font-size:30px}
+.dayhead{position:relative;border-radius:22px;overflow:hidden;margin-bottom:12px}
+.dayhead img{display:block;width:100%;height:150px;object-fit:cover}
+.dayhead div{position:absolute;inset:auto 0 0 0;padding:30px 14px 10px;background:linear-gradient(transparent,rgba(4,30,22,.9));color:#fff;font-size:28px;font-weight:800}
+.wxnow{display:flex;align-items:center;gap:16px;justify-content:center;text-align:left}
+.wxnow .i{font-size:96px;line-height:1}
+.wxnow .t{font-size:56px;font-weight:900}
+.wxdays{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.wxd{background:var(--cream);border-radius:18px;padding:10px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.wxd .i{font-size:52px;display:block}
+.wxd.trip{outline:4px solid var(--gold)}
+.diary{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.diary button{font-size:40px;border:4px solid transparent;background:#f1f4f7;border-radius:16px;padding:6px 4px;cursor:pointer;font-family:inherit}
+.diary button small{display:block;font-size:15px;font-weight:700}
+.diary button.on{border-color:var(--k);background:var(--k2)}
 .suitcase{position:relative;width:200px;height:150px;margin:6px auto 10px;background:#8b5a2b;border-radius:22px;border:6px solid #5e3a17;overflow:hidden}
 .suitcase::before{content:"";position:absolute;top:-30px;left:65px;width:58px;height:30px;border:8px solid #5e3a17;border-bottom:0;border-radius:14px 14px 0 0}
 .suitcase .fill{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,#ffcf6e,#ffcf6e 12px,#ffb84d 12px,#ffb84d 24px);transition:height .5s}
@@ -139,47 +167,47 @@ h3{margin:4px 0 10px;font-size:24px}
 "use strict";
 /* ============ TRIP FACTS (from the hotel's emails and welcome pack) ============ */
 const TRIP=[
- {id:'fri',date:'2026-12-18',day:'Friday',title:'Off to Aviemore!',e:'🚗'},
- {id:'sat',date:'2026-12-19',day:'Saturday',title:'Fun at the resort',e:'🧝'},
- {id:'sun',date:'2026-12-20',day:'Sunday',title:'Reindeer day!',e:'🦌'},
- {id:'mon',date:'2026-12-21',day:'Monday',title:'Home time',e:'🏠'}];
+ {id:'fri',date:'2026-12-18',day:'Friday',title:'Off to Aviemore!',e:'🚗',img:'resort'},
+ {id:'sat',date:'2026-12-19',day:'Saturday',title:'Santa day!',e:'🎅',img:'grotto'},
+ {id:'sun',date:'2026-12-20',day:'Sunday',title:'Reindeer and panto day!',e:'🦌',img:'reindeer'},
+ {id:'mon',date:'2026-12-21',day:'Monday',title:'Home time',e:'🏠',img:'resort'}];
+const IMG=n=>n?'img/'+n+'.jpg':'';
 const EXTRA={before:{day:'Getting ready',title:'Before we went',e:'🧳'},after:{day:'Back home',title:'After the holiday',e:'🏡'}};
-const L=(id,time,e,t,p)=>({id,time,e,t,p});
+const L=(id,time,e,t,p,img)=>({id,time,e,t,p,img});
 const DEF={
  fri:[L('f1','07:30','⏰','Wake up. Today we go to Aviemore!','We woke up very excited'),
   L('f2','','🧳','Put our bags in the car','We packed the car'),
   L('f3','','🚗','Drive to Aviemore with Mummy and Toto','We drove all the way to Aviemore'),
   L('f4','','🥪','Stop for a snack and the toilet','We stopped for a snack on the way'),
-  L('f5','15:00','☕','Big welcome at the Morlich Hotel: hot chocolate and treats','We had hot chocolate at the big welcome'),
-  L('f6','','📮','Post my letter in Santa\'s post box','I posted my letter to Santa'),
+  L('f5','15:00','☕','Big welcome at the Morlich Hotel: hot chocolate and treats','We had hot chocolate at the big welcome','resort'),
+  L('f6','','📮','Post my letter in Santa\'s post box','I posted my letter to Santa','shop'),
   L('f7','16:00','🔑','Check in at the Aviemore Hotel and see our room','We saw our hotel room'),
-  L('f8','17:00','🍕','Dinner: Round the World buffet','We had the Round the World buffet for dinner'),
-  L('f9','','🕺','Big Elf Welcome Party. Santa arrives!','We went to the Big Elf Welcome Party'),
+  L('f8','19:00','🍕','Dinner: Round the World buffet','We had the Round the World buffet for dinner'),
+  L('f9','','🕺','Big Elf Welcome Party. Santa arrives!','We went to the Big Elf Welcome Party','party'),
   L('f10','','😴','Pyjamas, teeth and bed','We went to sleep in the hotel')],
  sat:[L('s1','','⏰','Wake up in the hotel','We woke up in the hotel'),
-  L('s2','08:00','🥞','Breakfast at our hotel','We had breakfast at the hotel'),
-  L('s3','10:00','🧝','Elf crafts at the Activity Centre','We made crafts with the elves'),
+  L('s2','08:00','🥞','Breakfast at our hotel','We had breakfast at the hotel','breakfast'),
+  L('s3','10:00','🧝','Elf crafts at the Activity Centre','We made crafts with the elves','elves'),
   L('s4','12:00','🥪','Lunch','We had lunch'),
-  L('s5','14:00','🎭','Panto: Cinderella! Doors open at 1.30','We watched the Cinderella panto'),
-  L('s6','','🎅','Visit Santa in his grotto','We visited Santa in his grotto'),
-  L('s7','','🏊','Swimming and the big flume','We went swimming and down the flume'),
-  L('s8','17:00','🍗','Dinner: Santa\'s Big Roast','We had Santa\'s Big Roast dinner'),
-  L('s9','','✨','Evening show: A Christmas Cracker','We watched the Christmas Cracker show'),
-  L('s10','','😴','Pyjamas, teeth and bed','We went to sleep')],
+  L('s5','14:00','🎅','Visit Santa in his grotto','We visited Santa in his grotto','grotto'),
+  L('s6','','🏊','Swimming and the big flume','We went swimming and down the flume','softplay'),
+  L('s7','19:00','🍗','Dinner: Santa\'s Big Roast','We had Santa\'s Big Roast dinner'),
+  L('s8','','✨','Evening show: A Christmas Cracker','We watched the Christmas Cracker show','show'),
+  L('s9','','😴','Pyjamas, teeth and bed','We went to sleep')],
  sun:[L('u1','','⏰','Wake up in the hotel','We woke up in the hotel'),
-  L('u2','08:00','🥞','Breakfast at our hotel','We had breakfast'),
-  L('u3','10:00','🦌','Say hello to Santa\'s reindeer','We met Santa\'s reindeer'),
-  L('u4','','🧝','More elf crafts','We did more elf crafts'),
-  L('u5','12:00','🥪','Lunch','We had lunch'),
-  L('u6','','⛸️','Ice skating','We went ice skating'),
-  L('u7','','🛝','Soft play and swimming','We played at soft play'),
-  L('u8','17:00','🍝','Dinner: Mediterranean Feast','We had the Mediterranean Feast'),
-  L('u9','','💃','Evening show: Dancefloor Decades','We danced at Dancefloor Decades'),
+  L('u2','08:00','🥞','Breakfast at our hotel','We had breakfast','breakfast'),
+  L('u3','10:00','🦌','Say hello to Santa\'s reindeer','We met Santa\'s reindeer','reindeer2'),
+  L('u4','12:00','🥪','Lunch','We had lunch'),
+  L('u5','14:00','🎭','Panto: Cinderella! Doors open at 1.30','We watched the Cinderella panto','panto'),
+  L('u6','','⛸️','Ice skating','We went ice skating','icerink'),
+  L('u7','','🛝','Soft play and swimming','We played at soft play and went swimming','softplay'),
+  L('u8','19:00','🍝','Dinner: Mediterranean Feast','We had the Mediterranean Feast'),
+  L('u9','','💃','Evening show: Dancefloor Decades','We danced at Dancefloor Decades','panto-crowd'),
   L('u10','','😴','Pyjamas, teeth and bed','We went to sleep')],
  mon:[L('m1','','⏰','Wake up in the hotel','We woke up for the last time in the hotel'),
-  L('m2','08:00','🥞','Breakfast at our hotel','We had our last hotel breakfast'),
+  L('m2','08:00','🥞','Breakfast at our hotel','We had our last hotel breakfast','breakfast'),
   L('m3','','🧳','Pack our bags','We packed our bags'),
-  L('m4','','👋','Say bye bye to the hotel','We said bye bye to the hotel'),
+  L('m4','','👋','Say bye bye to the hotel','We said bye bye to the hotel','resort'),
   L('m5','','🚗','Drive home','We drove home'),
   L('m6','','🏠','Home sweet home!','We got home'),
   L('m7','','📖','Watch my holiday story','')],
@@ -188,7 +216,10 @@ const DEF={
  pack:[L('p1','','👕','3 T-shirts'),L('p2','','👖','3 trousers or joggers'),L('p3','','🎄','My Christmas jumper'),L('p4','','🧶','2 cosy jumpers'),
   L('p5','','🩲','4 pants'),L('p6','','🧦','4 pairs of socks'),L('p7','','🌙','2 pyjamas'),L('p8','','🧥','Warm coat'),
   L('p9','','🧢','Woolly hat'),L('p10','','🧤','Gloves'),L('p11','','🧣','Scarf'),L('p12','','👢','Boots or wellies'),
-  L('p13','','👟','Trainers'),L('p14','','🩳','Swimming stuff'),L('p15','','🥽','Goggles'),L('p16','','🪥','Toothbrush'),
+  L('p13','','👟','Trainers'),
+  L('p14','','🩳','Swimming trunks'),L('p15','','🥽','Goggles'),L('p25','','🛟','Armbands or swim vest'),L('p26','','🏖️','Swim towel'),
+  L('p27','','🩴','Flip-flops for the pool'),L('p28','','🛍️','Bag for wet swimming things'),L('p29','','🦆','A pool toy'),
+  L('p16','','🪥','Toothbrush'),
   L('p17','','🧸','Cuddly toy'),L('p18','','📱','Tablet and charger'),L('p19','','🎧','Headphones'),L('p20','','📚','A book'),
   L('p21','','✉️','Letter to Santa'),L('p22','','🍪','Car snacks'),L('p23','','💧','Water bottle'),L('p24','','🛏️','Pillow or blanket for the car')]
 };
@@ -254,7 +285,7 @@ function go(v,a){view=v;arg=a;speechSynthesis&&speechSynthesis.cancel();render()
 function head(title,e){return`<header><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1></header>`}
 function render(){const a=document.getElementById('app');
  if(!S.name&&view!=='grown'){a.innerHTML=setupView();return}
- const V={home,plan,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,photos,story,grown}[view]||home;
+ const V={home,plan,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,weather,photos,story,grown}[view]||home;
  const out=V(arg);if(typeof out==='string')a.innerHTML=out}
 
 function setupView(){return`<div class="hero"><div class="t">🎄 Aviemore Adventure 🎄</div><div class="s">Who is this tablet for?</div></div>
@@ -267,29 +298,32 @@ function home(){const td=tripDay();let top='';
  else if(td==='after'){top=`<div class="count" data-act="go" data-v="story">📖 Watch my holiday story!</div>`}
  else{const d=dayInfo(td);top=`<div class="s">Today is ${d.day}: ${esc(d.title)}</div>`+nowNext(td)}
  const fam=[['👩','Mummy'],['🧑','Toto'],['🧒',S.name],...S.sibs.map(s=>['🧒',s])];
- const tiles=[['plan','🗓️','What we\'re doing'],['routine','🪥','My routines'],['pack','🧳','Packing'],['games','🚗','Car games'],
-  ['hunt','🔎','Treasure hunt'],['photos','📸','Take photos'],['story','📖','My story']];
- return`<div style="height:20px"></div>
- <div class="hero"><div class="t">🎄 ${esc(S.name)}'s Aviemore Adventure</div>
- <div class="s">18 to 21 December · Macdonald Aviemore Resort</div>${top}</div>
+ const tiles=[['plan','🗓️','What we\'re doing','grotto'],['routine','🪥','My routines','breakfast'],['pack','🧳','Packing'],['games','🚗','Car games'],
+  ['hunt','🔎','Treasure hunt','reindeer'],['weather','❄️','Weather'],['photos','📸','Take photos','icerink'],['story','📖','My story','panto']];
+ return`<div class="heroimg" data-act="say" data-say="Welcome to Aviemore, ${esc(S.name)}!"><img src="img/resort.jpg" alt="Aviemore Resort in the snow">
+ <div class="ov"><div class="w script">Welcome to</div><div class="n">${esc(S.name)}'s Aviemore Adventure</div><div>18 to 21 December 2026</div></div></div>
+ <div class="ribbon"></div>
+ <div class="hero">${top}</div>
  <div class="family">${fam.map(f=>`<div class="fam" data-act="say" data-say="${esc(f[1])}"><span>${f[0]}</span>${esc(f[1])}</div>`).join('')}</div>
- <div class="grid">${tiles.map(t=>`<button class="tile" data-act="go" data-v="${t[0]}"><span class="e">${t[1]}</span>${t[2]}</button>`).join('')}</div>
+ <div class="grid">${tiles.map(t=>t[3]?`<button class="tile ph" data-act="go" data-v="${t[0]}"><img src="${IMG(t[3])}" alt=""><span class="e">${t[1]}</span><span class="lb">${t[2]}</span></button>`
+  :`<button class="tile" data-act="go" data-v="${t[0]}"><span class="e">${t[1]}</span>${t[2]}</button>`).join('')}</div>
  <p class="white muted" style="text-align:center;margin-top:26px"><button class="hbtn" id="gear" style="width:54px;height:54px;font-size:24px">⚙️</button><br><span style="color:#cfe">Grown-ups: hold ⚙️</span></p>`}
 function nowNext(id){const L=list(id),k='plan:'+id;const i=L.findIndex(s=>!isT(k,s.id));if(i<0)return`<div class="count">🌟 All done today! 🌟</div>`;
- const a=L[i],b=L[i+1];return`<div class="nn"><div class="card" data-act="go" data-v="plan" data-a="${id}" data-say="Now: ${esc(a.t)}"><div class="lab">Now</div><div class="e">${a.e}</div>${esc(a.t)}</div>
- ${b?`<div class="card" data-act="go" data-v="plan" data-a="${id}"><div class="lab">Next</div><div class="e">${b.e}</div>${esc(b.t)}</div>`:'<div></div>'}</div>`}
+ const a=L[i],b=L[i+1];const pic=s=>s.img?`<img src="${IMG(s.img)}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:16px;margin:6px 0">`:`<div class="e">${s.e}</div>`;
+ return`<div class="nn"><div class="card" data-act="go" data-v="plan" data-a="${id}" data-say="Now: ${esc(a.t)}"><div class="lab">Now</div>${pic(a)}${a.time?fmt(a.time)+' · ':''}${esc(a.t)}</div>
+ ${b?`<div class="card" data-act="go" data-v="plan" data-a="${id}" data-say="Next: ${esc(b.t)}"><div class="lab">Next</div>${pic(b)}${b.time?fmt(b.time)+' · ':''}${esc(b.t)}</div>`:'<div></div>'}</div>`}
 
 /* ---------- PLAN ---------- */
 function plan(id){const td=tripDay();id=id||(TRIP.some(d=>d.id===td)?td:'fri');arg=id;const d=dayInfo(id),k='plan:'+id,L=list(id);
  const nowI=id===td?L.findIndex(s=>!isT(k,s.id)):-1;
  return head('What we\'re doing','🗓️')+`<div class="tabs">${TRIP.map(t=>`<button class="tab ${t.id===id?'on':''}" data-act="go" data-v="plan" data-a="${t.id}">${t.e} ${t.day}</button>`).join('')}</div>
- <div class="white" style="margin:0 4px 10px"><span class="big" data-act="say" data-say="${d.day}. ${esc(d.title)}">${d.e} ${d.day}: ${esc(d.title)}</span></div>
+ <div class="dayhead" data-act="say" data-say="${d.day}. ${esc(d.title)}"><img src="${IMG(d.img)}" alt=""><div>${d.e} ${d.day}: ${esc(d.title)}</div></div>
  ${progress(k,L)}
  ${L.map((s,i)=>stepCard(k,s,i===nowI)).join('')}
  <div class="card"><h3>How was ${d.day}?</h3><div class="feel">${FEELS.map(f=>`<button class="${S.feel[id]===f?'on':''}" data-act="feel" data-id="${id}" data-f="${f}">${f}</button>`).join('')}</div></div>`}
 function progress(k,L){const n=L.filter(s=>isT(k,s.id)).length;return`<div class="bar"><i style="width:${L.length?n/L.length*100:0}%"></i></div>`}
 function stepCard(k,s,now){const on=isT(k,s.id);return`<div class="step ${on?'done':''} ${now?'now':''}" data-act="say" data-say="${esc((s.time?fmt(s.time)+'. ':'')+s.t)}">
- <div class="pic">${s.e}</div><div class="txt">${s.time?`<div class="time">${fmt(s.time)}</div>`:''}${esc(s.t)}</div>
+ ${s.img?`<div class="pw"><img class="sp" src="${IMG(s.img)}" alt=""><span class="be">${s.e}</span></div>`:`<div class="pic">${s.e}</div>`}<div class="txt">${s.time?`<div class="time">${fmt(s.time)}</div>`:''}${esc(s.t)}</div>
  <button class="tick" data-act="tick" data-k="${k}" data-id="${s.id}" aria-label="Done">✓</button></div>`}
 
 /* ---------- ROUTINES ---------- */
@@ -310,6 +344,33 @@ function hunt(){const k='hunt',n=HUNT.filter(h=>isT(k,h[0])).length;
  <div class="bingo">${HUNT.map(h=>`<button class="bi ${isT(k,h[0])?'on':''}" data-act="bingo" data-k="hunt" data-id="${h[0]}" data-say="${esc(h[2])}"><span class="e">${h[1]}</span>${esc(h[2])}</button>`).join('')}</div>`}
 
 /* ---------- GAMES ---------- */
+/* ---------- WEATHER (forecast from Open-Meteo, no account needed; last forecast kept for no-signal) ---------- */
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=57.19&longitude=-3.83&current=temperature_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max&timezone=Europe%2FLondon&forecast_days=16';
+const DIARY=[['☀️','Sunny'],['⛅','Some cloud'],['☁️','Cloudy'],['🌧️','Rain'],['❄️','Snow'],['💨','Windy'],['🌫️','Foggy'],['🥶','Freezing']];
+function wxIcon(c,night){if(c===0)return night?['🌙','Clear']:['☀️','Sunny'];if(c<=2)return['🌤️','Sunny spells'];if(c===3)return['☁️','Cloudy'];if(c===45||c===48)return['🌫️','Foggy'];
+ if(c>=51&&c<=57)return['🌦️','Drizzle'];if(c>=61&&c<=67)return['🌧️','Rain'];if(c>=71&&c<=77)return['❄️','Snow'];if(c>=80&&c<=82)return['🌧️','Showers'];if(c===85||c===86)return['🌨️','Snow showers'];if(c>=95)return['⛈️','Thunder'];return['🌥️','Cloudy']}
+function wear(t){if(t<=0)return'Freezing! Big coat, hat, gloves, scarf and boots.';if(t<=5)return'Very cold. Big coat, hat and gloves.';if(t<=10)return'Chilly. Coat and a cosy jumper.';return'Not too cold. A jumper and a jacket.'}
+function weather(){const a=document.getElementById('app');let cached=null;try{cached=JSON.parse(localStorage.getItem('aviemore-wx')||'null')}catch(e){}
+ const draw=(w,note)=>{const el=document.getElementById('wxbox');if(!el)return;if(!w){el.innerHTML=`<div class="card">${note||'Loading the weather...'}</div>`;return}
+  const c=w.current,[ci,cn]=wxIcon(c.weather_code,!c.is_day),t=Math.round(c.temperature_2m);const dly=w.daily;const tripDates=TRIP.map(d=>d.date);
+  const idx=dly.time.map((d,i)=>i);const tripIdx=idx.filter(i=>tripDates.includes(dly.time[i]));const show=tripIdx.length?tripIdx:idx.slice(0,5);
+  const snowSoon=show.some(i=>dly.snowfall_sum[i]>0);
+  const days=show.map(i=>{const dt=new Date(dly.time[i]+'T12:00'),[di,dn]=wxIcon(dly.weather_code[i]);const trip=tripDates.includes(dly.time[i]);
+   return`<div class="wxd ${trip?'trip':''}" data-act="say" data-say="${dt.toLocaleDateString('en-GB',{weekday:'long'})}: ${dn}. Up to ${Math.round(dly.temperature_2m_max[i])} degrees."><b>${dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}</b><span class="i">${di}</span>${dn}<br><b>${Math.round(dly.temperature_2m_max[i])}°</b> / ${Math.round(dly.temperature_2m_min[i])}°${dly.snowfall_sum[i]>0?'<br>❄️ snow!':''}</div>`}).join('');
+  el.innerHTML=`<div class="card" style="text-align:center" data-act="say" data-say="In Aviemore right now it is ${cn} and ${t} degrees. ${wear(t)}">
+  <h3 class="script" style="font-size:32px">Aviemore right now</h3><div class="wxnow"><span class="i">${ci}</span><div><div class="t">${t}°C</div>${cn}${c.wind_speed_10m>25?' and windy 💨':''}</div></div>
+  <p><b>🧥 What to wear:</b> ${wear(t)}</p>${snowSoon?'<p class="big">❄️ Snow is on the way! ⛄</p>':''}</div>
+  <h3 class="white">${tripIdx.length?'Our holiday days':'The next few days (our holiday days show up nearer the time)'}</h3><div class="wxdays">${days}</div>
+  <p class="muted" style="color:#cfe">${note||'Updated '+new Date(w.at).toLocaleString('en-GB',{weekday:'short',hour:'numeric',minute:'2-digit'})}</p>`};
+ a.innerHTML=head('Weather in Aviemore','❄️')+`<div id="wxbox"></div>`+diaryCard();
+ draw(cached);
+ fetch(WX_URL).then(r=>r.json()).then(w=>{w.at=Date.now();localStorage.setItem('aviemore-wx',JSON.stringify(w));if(view==='weather')draw(w)})
+  .catch(()=>draw(cached,cached?'No signal: this is the last weather we saved.':'No signal right now. Try again when we have internet.'))}
+function diaryCard(){S.wxd=S.wxd||{};const td=tripDay();const id=TRIP.some(d=>d.id===td)?td:(arg&&TRIP.some(d=>d.id===arg)?arg:'fri');
+ return`<div class="card"><h3>📔 My weather diary</h3><p class="muted">What was the weather like? Tap all the ones you saw.</p>
+ <div class="tabs">${TRIP.map(t=>`<button class="tab ${t.id===id?'on':''}" style="${t.id===id?'background:var(--k);color:#fff':'background:#e8e2d6;color:#234'}" data-act="wxday" data-id="${t.id}">${t.day}</button>`).join('')}</div>
+ <div class="diary">${DIARY.map(w=>`<button class="${(S.wxd[id]||[]).includes(w[0])?'on':''}" data-act="wxtick" data-id="${id}" data-w="${w[0]}" data-say="${w[1]}">${w[0]}<small>${w[1]}</small></button>`).join('')}</div></div>`}
+
 function games(){const g=[['journey','🛣️','Are we nearly there?'],['spot','👀','Car treasure hunt'],['ispy','🔍','I spy'],['wyr','🤔','Would you rather'],['jokes','🤣','Christmas jokes'],['memory','🃏','Memory match']];
  return head('Car games','🚗')+`<div class="grid">${g.map(t=>`<button class="tile" data-act="go" data-v="${t[0]}"><span class="e">${t[1]}</span>${t[2]}</button>`).join('')}</div>`}
 function spot(){const k='spot:'+(tripDay()==='mon'||tripDay()==='after'?'home':'there'),n=SPOT.filter(h=>isT(k,h[0])).length;
@@ -390,6 +451,7 @@ async function buildPages(){const ps=await allPhotos();const pages=[];
  pages.push({h:`${S.name}'s Aviemore Adventure`,e:'🎄',p:`In December, ${who} went on a Santa Break to the Macdonald Aviemore Resort in the Highlands of Scotland.`,ph:ps.length?[Object.assign({},ps.find(x=>x.day!=='before')||ps[0],{caption:'',feel:''})]:[]});
  for(const o of ['before',...TRIP.map(d=>d.id),'after']){const d=dayInfo(o),phs=ps.filter(p=>p.day===o);let txt='';
   if(TRIP.some(t=>t.id===o)){const done=list(o).filter(s=>isT('plan:'+o,s.id)&&s.p).map(s=>s.p);txt=done.length?done.join('. ')+'.':''}
+  if(S.wxd&&S.wxd[o]&&S.wxd[o].length)txt+=` The weather was ${S.wxd[o].join(' ')}.`;
   if(S.feel[o])txt+=` I felt ${S.feel[o]}`;
   if(!txt&&!phs.length)continue;pages.push({h:`${d.day}: ${d.title}`,e:d.e,p:txt.trim(),ph:phs})}
  const hunted=HUNT.filter(h=>isT('hunt',h[0])).map(h=>h[1]).join(' ');
@@ -454,6 +516,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
   setTimeout(()=>{f.remove();render();if(list('pack').every(s=>isT(k,s.id))){confetti();say('Your suitcase is full! Zip it up!')}},750);break}
  case'bingo':{const k=ds.k,id=ds.id;S.ticks[k]=S.ticks[k]||{};if(S.ticks[k][id]){delete S.ticks[k][id];save();render();break}
   S.ticks[k][id]=1;save();chime();say('You found: '+ds.say+'!');const all=k==='hunt'?HUNT:SPOT;render();if(all.every(h=>isT(k,h[0]))){confetti();say('You found them all! Amazing!')}break}
+ case'wxday':arg=ds.id;{const old=document.querySelector('.diary')&&document.querySelector('.diary').closest('.card');if(old)old.outerHTML=diaryCard()}break;
+ case'wxtick':{S.wxd=S.wxd||{};const l=S.wxd[ds.id]=S.wxd[ds.id]||[];const i=l.indexOf(ds.w);if(i>=0)l.splice(i,1);else{l.push(ds.w);chime();say(ds.say)}save();
+  arg=ds.id;const old=t.closest('.card');old.outerHTML=diaryCard();break}
  case'feel':S.feel[ds.id]=S.feel[ds.id]===ds.f?'':ds.f;save();chime();render();break;
  case'ispymode':ispyMode=ds.m;ispyCur=null;render();break;
  case'ispyspin':{if(ispyMode==='colour'){let c;do{c=COLOURS[Math.floor(Math.random()*COLOURS.length)]}while(c===ispyCur&&COLOURS.length>1);ispyCur=c}
