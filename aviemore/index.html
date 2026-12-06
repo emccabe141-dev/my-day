@@ -424,7 +424,12 @@ function journey(){const back=S.journey&&S.journey.dir==='home';let p=0,left=nul
  ${S.journey?`<div class="joke">${p>=1?'We should be there now! 🎉':nearly(left)}</div><div class="bar" style="background:#e5ecf2"><i style="width:${p*100}%"></i></div>`:'<div class="joke">Tap a button when the car sets off!</div>'}
  <div class="row" style="justify-content:center;margin-top:10px">
  ${S.journey?`<button class="btn gold" data-act="nearly">🙋 Are we nearly there yet?</button><button class="btn alt" data-act="jstop">⏹️ Stop</button>`:
- `<button class="btn" data-act="jstart" data-d="there">🚗 Going to Aviemore</button><button class="btn alt" data-act="jstart" data-d="home">🏠 Going home</button>`}</div></div>`}
+ `<button class="btn" data-act="jstart" data-d="there">🚗 Going to Aviemore</button><button class="btn alt" data-act="jstart" data-d="home">🏠 Going home</button>`}</div></div>
+ <div class="card" style="text-align:center"><a class="btn gold" style="display:inline-block;text-decoration:none;font-size:1.25em;padding:16px 26px" href="${mapUrl(back)}" target="_blank" rel="noopener" data-act="map">🗺️ Watch the map live</a>
+ <p class="muted" style="margin:10px 0 0">See the blue dot move! Press Back to come home to the app.</p></div>`}
+function mapUrl(back){const home=S.journey?back:now()>=new Date('2026-12-21T00:00:00');
+ if(home)return S.home?'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(S.home):'https://www.google.com/maps';
+ return'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent('Macdonald Aviemore Resort, Aviemore PH22 1PN')}
 function nearly(left){if(left==null)return'';if(left<=10)return'Nearly there! Just a few more minutes!';if(left<60)return`About ${left} minutes to go!`;
  const h=Math.floor(left/60),m=left%60;return`About ${h} hour${h>1?'s':''}${m>=15?` and ${m} minutes`:''} to go!`}
 let wyrI=0,jokeI=0,jokeShow=false;
@@ -518,7 +523,8 @@ function grown(){const keys=[...TRIP.map(d=>[d.id,d.e+' '+d.day]),['am','☀️ 
  <div class="card"><h3>Settings</h3>
  <p><label><input type="checkbox" data-act="opt" data-o="talk" ${S.talk?'checked':''}> Read things aloud when tapped</label></p>
  <p><label><input type="checkbox" data-act="opt" data-o="sound" ${S.sound?'checked':''}> Happy sounds</label></p>
- <p>Drive time for "Are we nearly there?" (minutes, including stops): <input type="number" id="gdrive" value="${S.drive}" style="width:110px"> <button class="mini" data-act="gdrive">Save</button></p></div>
+ <p>Drive time for "Are we nearly there?" (minutes, including stops): <input type="number" id="gdrive" value="${S.drive}" style="width:110px"> <button class="mini" data-act="gdrive">Save</button></p>
+ <p>Home postcode for the "Watch the map" button on the way home (kept on this tablet only): <input id="ghome" value="${esc(S.home||'')}" style="width:130px"> <button class="mini" data-act="ghome">Save</button></p></div>
  <div class="card"><h3>Photos and story</h3><p id="gstore" class="muted">Checking storage...</p>
  <p class="muted">Photos live only on this tablet, inside Chrome. Clearing Chrome's data or uninstalling Chrome deletes them, so save the story file at the end of the trip (it has every photo inside it) and send it to yourself.</p>
  <div class="row"><button class="btn" data-act="export">💾 Save story file</button></div></div>
@@ -557,6 +563,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'ispyfound':if(ispyCur){cheer('🙌 Well spotted!');say('Well spotted!');ispyCur=null;render()}break;
  case'jstart':S.journey={start:Date.now(),dir:ds.d};save();say(ds.d==='home'?'Off we go home!':'Off we go to Aviemore!');render();break;
  case'jstop':S.journey=null;save();render();break;
+ case'map':say('Opening the map');break;
+ case'ghome':S.home=document.getElementById('ghome').value.trim();save();toast('Saved');break;
  case'nearly':{const p=(Date.now()-S.journey.start)/6e4;say(p>=S.drive?'We should be there now!':nearly(Math.round(S.drive-p)));render();break}
  case'sayq':say(document.querySelector('.joke').textContent+' '+(document.querySelector('.ans')?document.querySelector('.ans').textContent:''),true);break;
  case'wyrnext':wyrI++;render();say(WYR[wyrI%WYR.length]);break;
