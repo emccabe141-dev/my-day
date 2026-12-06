@@ -299,7 +299,7 @@ function home(){const td=tripDay();let top='';
  else{const d=dayInfo(td);top=`<div class="s">Today is ${d.day}: ${esc(d.title)}</div>`+nowNext(td)}
  const fam=[['👩','Mummy'],['🧑','Toto'],['🧒',S.name],...S.sibs.map(s=>['🧒',s])];
  const tiles=[['plan','🗓️','What we\'re doing','grotto'],['routine','🪥','My routines','breakfast'],['pack','🧳','Packing'],['games','🚗','Car games'],
-  ['hunt','🔎','Treasure hunt','reindeer'],['weather','❄️','Weather'],['photos','📸','Take photos','icerink'],['story','📖','My story','panto']];
+  ['hunt','🔎','Treasure hunt'],['weather','❄️','Weather'],['photos','📸','Take photos'],['story','📖','My story','panto']];
  return`<div class="heroimg" data-act="say" data-say="Welcome to Aviemore, ${esc(S.name)}!"><img src="img/resort.jpg" alt="Aviemore Resort in the snow">
  <div class="ov"><div class="w script">Welcome to</div><div class="n">${esc(S.name)}'s Aviemore Adventure</div><div>18 to 21 December 2026</div></div></div>
  <div class="ribbon"></div>
