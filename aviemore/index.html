@@ -23,7 +23,6 @@ input,textarea,select{user-select:text;-webkit-user-select:text}
 header{display:flex;align-items:center;gap:12px;color:#fff;margin:4px 0 14px}
 header h1{flex:1;font-size:28px;margin:0;line-height:1.1}
 .hbtn{border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;width:64px;height:64px;border-radius:20px;cursor:pointer;flex:none}
-.stars{background:var(--gold);color:#5a4100;font-weight:800;border-radius:999px;padding:8px 16px;font-size:22px;flex:none}
 .card{background:#fff;color:var(--ink);border-radius:24px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.18);margin-bottom:14px}
 .muted{color:#6a7a88;font-size:17px}
 .big{font-size:30px;font-weight:800}
@@ -223,7 +222,6 @@ function applyColour(){const p=PALETTE[S.colour]||PALETTE[0];document.documentEl
 applyColour();
 const list=k=>S.lists[k]||DEF[k];
 const isT=(k,id)=>!!(S.ticks[k]&&S.ticks[k][id]);
-function stars(){let n=S.bonus;for(const k in S.ticks)n+=Object.keys(S.ticks[k]).length;return n}
 
 /* ============ DATES ============ */
 const testDate=new URLSearchParams(location.search).get('testdate');
@@ -248,12 +246,12 @@ function chime(big){if(!S.sound)return;try{ac=ac||new (window.AudioContext||wind
 function confetti(){const set=['⭐','❄️','🎉','✨','🎄','🎁'];for(let i=0;i<40;i++){const s=document.createElement('div');s.className='conf';s.textContent=set[i%set.length];
  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.8+Math.random()*1.8)+'s';s.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}chime(true)}
 function toast(t,ms){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2200)}
-function bonus(n,msg){S.bonus+=n;save();chime();toast('⭐ '+(msg||'+'+n+' star'));const st=document.querySelector('.stars');if(st){st.textContent='⭐ '+stars();st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop')}}
+function cheer(msg){chime();if(msg)toast(msg)}
 
 /* ============ ROUTER ============ */
 let view='home',arg=null;
 function go(v,a){view=v;arg=a;speechSynthesis&&speechSynthesis.cancel();render();window.scrollTo(0,0)}
-function head(title,e){return`<header><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1><div class="stars">⭐ ${stars()}</div></header>`}
+function head(title,e){return`<header><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1></header>`}
 function render(){const a=document.getElementById('app');
  if(!S.name&&view!=='grown'){a.innerHTML=setupView();return}
  const V={home,plan,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,photos,story,grown}[view]||home;
@@ -271,7 +269,7 @@ function home(){const td=tripDay();let top='';
  const fam=[['👩','Mummy'],['🧑','Toto'],['🧒',S.name],...S.sibs.map(s=>['🧒',s])];
  const tiles=[['plan','🗓️','What we\'re doing'],['routine','🪥','My routines'],['pack','🧳','Packing'],['games','🚗','Car games'],
   ['hunt','🔎','Treasure hunt'],['photos','📸','Take photos'],['story','📖','My story']];
- return`<header><h1></h1><div class="stars">⭐ ${stars()}</div></header>
+ return`<div style="height:20px"></div>
  <div class="hero"><div class="t">🎄 ${esc(S.name)}'s Aviemore Adventure</div>
  <div class="s">18 to 21 December · Macdonald Aviemore Resort</div>${top}</div>
  <div class="family">${fam.map(f=>`<div class="fam" data-act="say" data-say="${esc(f[1])}"><span>${f[0]}</span>${esc(f[1])}</div>`).join('')}</div>
@@ -365,7 +363,7 @@ async function shrink(file){let bmp;try{bmp=await createImageBitmap(file,{imageO
  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
 async function addFiles(files){if(!files||!files.length)return;toast('📸 Saving...');let last=null;
  for(const f of files){try{const blob=await shrink(f);const id=Date.now()+Math.floor(Math.random()*1000);last={id,blob,day:tripDay(),caption:'',feel:''};await putPhoto(last)}catch(e){toast('Sorry, that photo would not save')}}
- bonus(files.length,'Photo saved! +'+files.length+' star'+(files.length>1?'s':''));if(view==='photos'){await photos();if(last&&files.length===1)openPhoto(last.id)}}
+ cheer(files.length>1?'📸 Photos saved!':'📸 Photo saved!');if(view==='photos'){await photos();if(last&&files.length===1)openPhoto(last.id)}}
 document.getElementById('camIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 document.getElementById('galIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 function photos(){const a=document.getElementById('app');
@@ -395,7 +393,7 @@ async function buildPages(){const ps=await allPhotos();const pages=[];
   if(S.feel[o])txt+=` I felt ${S.feel[o]}`;
   if(!txt&&!phs.length)continue;pages.push({h:`${d.day}: ${d.title}`,e:d.e,p:txt.trim(),ph:phs})}
  const hunted=HUNT.filter(h=>isT('hunt',h[0])).map(h=>h[1]).join(' ');
- pages.push({h:'The End',e:'⭐',p:`I collected ${stars()} stars!`+(hunted?` On my treasure hunt I found: ${hunted}`:'')+' What a magical holiday!',ph:[]});return pages}
+ pages.push({h:'The End',e:'⭐',p:(hunted?`On my treasure hunt I found: ${hunted}. `:'')+'What a magical holiday!',ph:[]});return pages}
 function story(){const a=document.getElementById('app');a.innerHTML=head('My holiday story','📖')+`<div class="row" style="margin-bottom:14px"><button class="btn gold" data-act="play">▶️ Play my story</button><button class="btn alt" data-act="export">💾 Save story to tablet</button></div><div id="sbook" class="white">Making your story...</div>`;
  return buildPages().then(pages=>{const el=document.getElementById('sbook');if(!el)return;
   el.innerHTML=pages.map(pg=>`<div class="card story"><h2>${pg.e} ${esc(pg.h)}</h2>${pg.p?`<p>${esc(pg.p)}</p>`:''}${pg.ph.length?`<div class="pp">${pg.ph.map(p=>`<figure><img src="${urlOf(p)}" alt="">${p.caption||p.feel?`<figcaption>${p.feel||''} ${esc(p.caption)}</figcaption>`:''}</figure>`).join('')}</div>`:''}</div>`).join('')
@@ -432,7 +430,7 @@ function grown(){const keys=[...TRIP.map(d=>[d.id,d.e+' '+d.day]),['am','☀️ 
  <div class="card"><h3>Photos and story</h3><p id="gstore" class="muted">Checking storage...</p>
  <p class="muted">Photos live only on this tablet, inside Chrome. Clearing Chrome's data or uninstalling Chrome deletes them, so save the story file at the end of the trip (it has every photo inside it) and send it to yourself.</p>
  <div class="row"><button class="btn" data-act="export">💾 Save story file</button></div></div>
- <div class="card"><h3>Start again</h3><div class="row"><button class="btn alt" data-act="clearticks">Clear all ticks and stars</button><button class="btn red" data-act="clearphotos">Delete all photos</button></div></div>`;
+ <div class="card"><h3>Start again</h3><div class="row"><button class="btn alt" data-act="clearticks">Clear all ticks</button><button class="btn red" data-act="clearphotos">Delete all photos</button></div></div>`;
  setTimeout(async()=>{const el=document.getElementById('gstore');if(!el)return;const ps=await allPhotos();let used='';
   if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();used=` · about ${Math.round(e.usage/1048576)} MB used of ${Math.round(e.quota/1048576)} MB available`}
   el.textContent=`${ps.length} photo${ps.length===1?'':'s'} saved${used}`},0);return out}
@@ -460,7 +458,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'ispymode':ispyMode=ds.m;ispyCur=null;render();break;
  case'ispyspin':{if(ispyMode==='colour'){let c;do{c=COLOURS[Math.floor(Math.random()*COLOURS.length)]}while(c===ispyCur&&COLOURS.length>1);ispyCur=c}
   else{const l='ABCDEFGHIJKLMNOPRSTW';ispyCur=l[Math.floor(Math.random()*l.length)]}render();const s=document.getElementById('spin');s.classList.add('go');say(document.getElementById('ispyT').textContent);break}
- case'ispyfound':if(ispyCur){bonus(1,'Well spotted! +1 star');ispyCur=null;render()}break;
+ case'ispyfound':if(ispyCur){cheer('🙌 Well spotted!');say('Well spotted!');ispyCur=null;render()}break;
  case'jstart':S.journey={start:Date.now(),dir:ds.d};save();say(ds.d==='home'?'Off we go home!':'Off we go to Aviemore!');render();break;
  case'jstop':S.journey=null;save();render();break;
  case'nearly':{const p=(Date.now()-S.journey.start)/6e4;say(p>=S.drive?'We should be there now!':nearly(Math.round(S.drive-p)));render();break}
@@ -469,7 +467,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'jokeshow':jokeShow=true;render();say(JOKES[jokeI%JOKES.length][1]);break;
  case'jokenext':jokeI++;jokeShow=false;render();say(JOKES[jokeI%JOKES.length][0]);break;
  case'mem':{const i=+ds.i;if(mem.lock||mem.up.includes(i)||mem.got.includes(i))break;mem.up.push(i);
-  if(mem.up.length===2){mem.moves++;const[x,y]=mem.up;if(mem.cards[x]===mem.cards[y]){mem.got.push(x,y);mem.up=[];chime();if(mem.got.length===mem.cards.length){render();confetti();bonus(3,'You matched them all! +3 stars');break}}
+  if(mem.up.length===2){mem.moves++;const[x,y]=mem.up;if(mem.cards[x]===mem.cards[y]){mem.got.push(x,y);mem.up=[];chime();if(mem.got.length===mem.cards.length){render();confetti();toast('🎉 You matched them all!');say('You matched them all!');break}}
    else{mem.lock=true;setTimeout(()=>{mem.up=[];mem.lock=false;render()},900)}}render();break}
  case'memnew':newMem();render();break;
  case'cam':document.getElementById('camIn').click();break;
@@ -487,7 +485,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'edreset':if(confirm('Put this list back to how it started?')){delete S.lists[edKey];save();render()}break;
  case'opt':S[ds.o]=t.checked;save();break;
  case'gdrive':{const v=+document.getElementById('gdrive').value;if(v>10){S.drive=v;save();toast('Saved')}break}
- case'clearticks':if(confirm('Clear every tick, star and feeling? Photos are kept.')){S.ticks={};S.bonus=0;S.feel={};save();render()}break;
+ case'clearticks':if(confirm('Clear every tick and feeling? Photos are kept.')){S.ticks={};S.feel={};save();render()}break;
  case'clearphotos':if(prompt('This deletes every photo on this tablet and cannot be undone. Type DELETE to carry on.')==='DELETE'){store('readwrite',s=>s.clear()).then(()=>{toast('Photos deleted');render()})}break;
  }});
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.ed)return;const l=edList(),s=l[+t.dataset.i],f=t.dataset.ed;s[f]=t.value;
