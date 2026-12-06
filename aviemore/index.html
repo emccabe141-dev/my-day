@@ -169,7 +169,7 @@ h3{margin:4px 0 10px;font-size:24px}
 const TRIP=[
  {id:'fri',date:'2026-12-18',day:'Friday',title:'Off to Aviemore!',e:'🚗',img:'resort'},
  {id:'sat',date:'2026-12-19',day:'Saturday',title:'Santa day!',e:'🎅',img:'grotto'},
- {id:'sun',date:'2026-12-20',day:'Sunday',title:'Reindeer and panto day!',e:'🦌',img:'reindeer'},
+ {id:'sun',date:'2026-12-20',day:'Sunday',title:'Reindeer and panto day!',e:'🦌',img:'panto'},
  {id:'mon',date:'2026-12-21',day:'Monday',title:'Home time',e:'🏠',img:'resort'}];
 const IMG=n=>n?'img/'+n+'.jpg':'';
 const EXTRA={before:{day:'Getting ready',title:'Before we went',e:'🧳'},after:{day:'Back home',title:'After the holiday',e:'🏡'}};
@@ -183,26 +183,26 @@ const DEF={
   L('f6','','📮','Post my letter in Santa\'s post box','I posted my letter to Santa','shop'),
   L('f7','16:00','🔑','Check in at the Aviemore Hotel and see our room','We saw our hotel room'),
   L('f8','19:00','🍕','Dinner: Round the World buffet','We had the Round the World buffet for dinner'),
-  L('f9','','🕺','Big Elf Welcome Party. Santa arrives!','We went to the Big Elf Welcome Party','party'),
+  L('f9','','🕺','Big Elf Welcome Party. Santa arrives!','We went to the Big Elf Welcome Party'),
   L('f10','','😴','Pyjamas, teeth and bed','We went to sleep in the hotel')],
  sat:[L('s1','','⏰','Wake up in the hotel','We woke up in the hotel'),
   L('s2','08:00','🥞','Breakfast at our hotel','We had breakfast at the hotel','breakfast'),
   L('s3','10:00','🧝','Elf crafts at the Activity Centre','We made crafts with the elves','elves'),
   L('s4','12:00','🥪','Lunch','We had lunch'),
   L('s5','14:00','🎅','Visit Santa in his grotto','We visited Santa in his grotto','grotto'),
-  L('s6','','🏊','Swimming and the big flume','We went swimming and down the flume','softplay'),
+  L('s6','','🏊','Swimming and the big flume','We went swimming and down the flume'),
   L('s7','19:00','🍗','Dinner: Santa\'s Big Roast','We had Santa\'s Big Roast dinner'),
-  L('s8','','✨','Evening show: A Christmas Cracker','We watched the Christmas Cracker show','show'),
+  L('s8','','✨','Evening show: A Christmas Cracker','We watched the Christmas Cracker show'),
   L('s9','','😴','Pyjamas, teeth and bed','We went to sleep')],
  sun:[L('u1','','⏰','Wake up in the hotel','We woke up in the hotel'),
   L('u2','08:00','🥞','Breakfast at our hotel','We had breakfast','breakfast'),
-  L('u3','10:00','🦌','Say hello to Santa\'s reindeer','We met Santa\'s reindeer','reindeer2'),
+  L('u3','10:00','🦌','Say hello to Santa\'s reindeer','We met Santa\'s reindeer'),
   L('u4','12:00','🥪','Lunch','We had lunch'),
   L('u5','14:00','🎭','Panto: Cinderella! Doors open at 1.30','We watched the Cinderella panto','panto'),
-  L('u6','','⛸️','Ice skating','We went ice skating','icerink'),
-  L('u7','','🛝','Soft play and swimming','We played at soft play and went swimming','softplay'),
+  L('u6','','⛸️','Ice skating','We went ice skating'),
+  L('u7','','🛝','Soft play and swimming','We played at soft play and went swimming'),
   L('u8','19:00','🍝','Dinner: Mediterranean Feast','We had the Mediterranean Feast'),
-  L('u9','','💃','Evening show: Dancefloor Decades','We danced at Dancefloor Decades','panto-crowd'),
+  L('u9','','💃','Evening show: Dancefloor Decades','We danced at Dancefloor Decades'),
   L('u10','','😴','Pyjamas, teeth and bed','We went to sleep')],
  mon:[L('m1','','⏰','Wake up in the hotel','We woke up for the last time in the hotel'),
   L('m2','08:00','🥞','Breakfast at our hotel','We had our last hotel breakfast','breakfast'),
@@ -285,7 +285,7 @@ function go(v,a){view=v;arg=a;speechSynthesis&&speechSynthesis.cancel();render()
 function head(title,e){return`<header><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1></header>`}
 function render(){const a=document.getElementById('app');
  if(!S.name&&view!=='grown'){a.innerHTML=setupView();return}
- const V={home,plan,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,weather,photos,story,grown}[view]||home;
+ const V={home,plan,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,weather,eat,photos,story,grown}[view]||home;
  const out=V(arg);if(typeof out==='string')a.innerHTML=out}
 
 function setupView(){return`<div class="hero"><div class="t">🎄 Aviemore Adventure 🎄</div><div class="s">Who is this tablet for?</div></div>
@@ -298,7 +298,7 @@ function home(){const td=tripDay();let top='';
  else if(td==='after'){top=`<div class="count" data-act="go" data-v="story">📖 Watch my holiday story!</div>`}
  else{const d=dayInfo(td);top=`<div class="s">Today is ${d.day}: ${esc(d.title)}</div>`+nowNext(td)}
  const fam=[['👩','Mummy'],['🧑','Toto'],['🧒',S.name],...S.sibs.map(s=>['🧒',s])];
- const tiles=[['plan','🗓️','What we\'re doing','grotto'],['routine','🪥','My routines','breakfast'],['pack','🧳','Packing'],['games','🚗','Car games'],
+ const tiles=[['plan','🗓️','What we\'re doing','grotto'],['eat','🍽️','What we\'re eating','breakfast'],['routine','🪥','My routines'],['pack','🧳','Packing'],['games','🚗','Car games'],
   ['hunt','🔎','Treasure hunt'],['weather','❄️','Weather'],['photos','📸','Take photos'],['story','📖','My story','panto']];
  return`<div class="heroimg" data-act="say" data-say="Welcome to Aviemore, ${esc(S.name)}!"><img src="img/resort.jpg" alt="Aviemore Resort in the snow">
  <div class="ov"><div class="w script">Welcome to</div><div class="n">${esc(S.name)}'s Aviemore Adventure</div><div>18 to 21 December 2026</div></div></div>
@@ -344,6 +344,35 @@ function hunt(){const k='hunt',n=HUNT.filter(h=>isT(k,h[0])).length;
  <div class="bingo">${HUNT.map(h=>`<button class="bi ${isT(k,h[0])?'on':''}" data-act="bingo" data-k="hunt" data-id="${h[0]}" data-say="${esc(h[2])}"><span class="e">${h[1]}</span>${esc(h[2])}</button>`).join('')}</div>`}
 
 /* ---------- GAMES ---------- */
+/* ---------- FOOD (menus from the hotel's welcome pack) ---------- */
+const KIDS=[['🍗','Chicken goujons'],['🍕','Pizza slices'],['🌭','Pork sausages'],['🧀','Macaroni cheese'],['🍝','Tomato and basil pasta'],['🍟','French fries'],['🫘','Baked beans'],['🥖','Garlic bread']];
+const MENU={
+ fri:{name:'Round the World Buffet',puds:[['🍫','Dark chocolate brownie'],['🍎','Warm apple and honey crumble'],['🍰','Christmas cheesecake'],['🥞','American pancakes'],['🍥','Fresh cream meringue']],
+  more:[['Curry corner','Chicken tikka masala · Gobi Manchurian cauliflower · Onion bhaji · Poppadoms · Saffron rice'],
+   ['Scottish and British','Haggis, neeps and tatties · Chicken and leek pie · Mini crispy sole fillet · French fries · Roast mixed vegetables · Minted baby potatoes'],
+   ['Burgers and hot dogs','Highland beef burger · Three bean burger · Hot dogs, with smoked bacon, BBQ pulled pork, beef chilli and sautéed onions'],
+   ['Fajitas','Chicken fajita · Vegetable fajita · Flour tortilla, with sour cream, salsa, guacamole, tortilla chips and nacho cheese sauce']]},
+ sat:{name:'Santa\'s Big Roast Dinner',puds:[['🍰','Chocolate and mint cheesecake'],['🎄','Christmas pudding with brandy sauce'],['🧁','Croquembouche'],['🍮','Festive Scottish trifle'],['🍊','Clementine tart']],
+  more:[['Starters','Winter vegetable soup · Atlantic prawn cocktail · Ham hock terrine · Chicken liver parfait · Continental meats · Artisan breads'],
+   ['Mains','Honey roast gammon · Roast Scotch beef · Traditional roast turkey · Roast vegetable wellington'],
+   ['All served with','Herb roast potatoes · Creamed mash · Cauliflower cheese · Buttered sprouts · Honeyed carrots · Pigs in blankets · Yorkshire pudding · Sage and onion stuffing']]},
+ sun:{name:'Mediterranean Feast',puds:[['🍨','Ice cream parlour'],['☕','Tiramisu'],['🍯','Baklava'],['🎂','Black Forest gateau']],
+  more:[['Starters','Spanish potato and onion tortilla · Marinated olives · Green peppercorn feta · Red pepper hummus · Bruschetta · Flatbread · Crostini and salad'],
+   ['Mains','Beef lasagne · Chicken cacciatore · Beef and ale casserole with herb dumplings · Spiced lentil moussaka · Butternut squash and chickpea tagine'],
+   ['Sides','Herb-spiced couscous · Creamy mashed potato · Roast root vegetables · Garlic bread · Greek salad']]}};
+function eat(id){const td=tripDay();id=id||(TRIP.some(d=>d.id===td)?td:'fri');arg=id;const d=dayInfo(id),m=MENU[id];S.picks=S.picks||{};const mine=S.picks[id]||[];
+ const card=(f,k)=>`<button class="bi ${mine.includes(f[0]+f[1])?'on':''}" data-act="pick" data-id="${id}" data-f="${esc(f[0]+f[1])}" data-say="${esc(f[1])}"><span class="e">${f[0]}</span>${esc(f[1])}</button>`;
+ let body=`<div class="card"><h3>☀️ Breakfast</h3><p style="margin:0">At our hotel, 7.30 to 10am. It's busiest between 8.30 and 9.30.</p></div>`;
+ if(id!=='mon')body+=`<div class="card"><h3>🥪 Lunch</h3><p style="margin:0">The coffee shop in the Conference Centre, 12 to 2pm.</p></div>`;
+ if(m)body+=`<div class="card" style="text-align:center"><div class="script" style="font-size:38px;color:var(--green)">${esc(m.name)}</div>
+  <p style="margin:4px 0 0"><b>🍽️ Dinner at 7pm</b> in the Osprey Arena, Central Conference Centre</p></div>
+  <h3 class="white">🧒 Kids' corner: tap what you'd like!</h3><div class="bingo">${KIDS.map(card).join('')}</div>
+  <h3 class="white" style="margin-top:16px">🍨 Puddings</h3><div class="bingo">${m.puds.map(card).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>For the grown-ups</h3>${m.more.map(s=>`<p><b>${esc(s[0])}:</b> ${esc(s[1])}</p>`).join('')}
+  <p class="muted">Allergies: tell the server before ordering.</p></div>`;
+ else body+=`<div class="card"><h3>🚗 Home time</h3><p style="margin:0">Breakfast, then we drive home. Snacks in the car!</p></div>`;
+ return head('What we\'re eating','🍽️')+`<div class="tabs">${TRIP.map(t=>`<button class="tab ${t.id===id?'on':''}" data-act="go" data-v="eat" data-a="${t.id}">${t.e} ${t.day}</button>`).join('')}</div>${body}`}
+
 /* ---------- WEATHER (forecast from Open-Meteo, no account needed; last forecast kept for no-signal) ---------- */
 const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=57.19&longitude=-3.83&current=temperature_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max&timezone=Europe%2FLondon&forecast_days=16';
 const DIARY=[['☀️','Sunny'],['⛅','Some cloud'],['☁️','Cloudy'],['🌧️','Rain'],['❄️','Snow'],['💨','Windy'],['🌫️','Foggy'],['🥶','Freezing']];
@@ -451,6 +480,7 @@ async function buildPages(){const ps=await allPhotos();const pages=[];
  pages.push({h:`${S.name}'s Aviemore Adventure`,e:'🎄',p:`In December, ${who} went on a Santa Break to the Macdonald Aviemore Resort in the Highlands of Scotland.`,ph:ps.length?[Object.assign({},ps.find(x=>x.day!=='before')||ps[0],{caption:'',feel:''})]:[]});
  for(const o of ['before',...TRIP.map(d=>d.id),'after']){const d=dayInfo(o),phs=ps.filter(p=>p.day===o);let txt='';
   if(TRIP.some(t=>t.id===o)){const done=list(o).filter(s=>isT('plan:'+o,s.id)&&s.p).map(s=>s.p);txt=done.length?done.join('. ')+'.':''}
+  if(S.picks&&S.picks[o]&&S.picks[o].length)txt+=` For dinner I picked ${S.picks[o].map(x=>[...x][0]).join(' ')}.`;
   if(S.wxd&&S.wxd[o]&&S.wxd[o].length)txt+=` The weather was ${S.wxd[o].join(' ')}.`;
   if(S.feel[o])txt+=` I felt ${S.feel[o]}`;
   if(!txt&&!phs.length)continue;pages.push({h:`${d.day}: ${d.title}`,e:d.e,p:txt.trim(),ph:phs})}
@@ -519,6 +549,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'wxday':arg=ds.id;{const old=document.querySelector('.diary')&&document.querySelector('.diary').closest('.card');if(old)old.outerHTML=diaryCard()}break;
  case'wxtick':{S.wxd=S.wxd||{};const l=S.wxd[ds.id]=S.wxd[ds.id]||[];const i=l.indexOf(ds.w);if(i>=0)l.splice(i,1);else{l.push(ds.w);chime();say(ds.say)}save();
   arg=ds.id;const old=t.closest('.card');old.outerHTML=diaryCard();break}
+ case'pick':{S.picks=S.picks||{};const l=S.picks[ds.id]=S.picks[ds.id]||[];const i=l.indexOf(ds.f);if(i>=0)l.splice(i,1);else{l.push(ds.f);chime();say(ds.say+', yum!')}save();render();break}
  case'feel':S.feel[ds.id]=S.feel[ds.id]===ds.f?'':ds.f;save();chime();render();break;
  case'ispymode':ispyMode=ds.m;ispyCur=null;render();break;
  case'ispyspin':{if(ispyMode==='colour'){let c;do{c=COLOURS[Math.floor(Math.random()*COLOURS.length)]}while(c===ispyCur&&COLOURS.length>1);ispyCur=c}
