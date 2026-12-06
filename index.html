@@ -301,7 +301,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   .upd{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bits{display:none}}
-.shelf{margin:6px 0 4px}.shelf b{display:block;font-size:1.05em}.fjs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.fj svg{display:block}
 </style>
 </head>
 <body class="t-space">
@@ -322,7 +321,7 @@ window.google={script:{}};Object.defineProperty(window.google.script,'run',{get:
 (function(){
 var KID=(new URLSearchParams(location.search).get('kid')||'').toLowerCase();if(KID!=='k1'&&KID!=='k2')KID='';
 /* CV must match CLIENT_V in Code.gs. If the server says a newer page exists, show a button to load it (a tap is needed: the page can't reload itself). */
-var CV=34,APP_URL=location.origin+location.pathname;
+var CV=35,APP_URL=location.origin+location.pathname;
 var KIDS=[{id:'k1',name:'',theme:'bear'},{id:'k2',name:'',theme:'ball'}];
 var THEMES=[
   {id:'bear',name:'Paddington',face:'🐻',bits:['🐻','🍊','🥪','🧳','🎩','☂️','🍯']},
@@ -425,6 +424,9 @@ function render(){if(state.cd){renderCounts();return}if(state.week){renderWeek()
     else{
       if(cur){var ntot=Math.max(1,cur.e-cur.s),nleft=Math.max(0,cur.e-nm);
         nh+='<section class="card now" style="--v:'+cur.v+'"><span class="badge">NOW</span><span class="bubble">'+cur.pic+'</span><span class="what">'+esc(cur.title)+'</span>'+ptimer(nleft,cur.v,dur(nleft)+' left')+(cur.note?'<span class="left">'+esc(cur.note)+'</span>':'')+'<button class="donebtn" data-tick="'+esc(cur.b)+'" data-on="1">I did it! &#10004;</button></section>'}
+      /* nothing on right now (before the first step, between steps, or this step already ticked): still show a NOW card so the page is always now and next */
+      else if(nxt){var early=nm<12*60&&!items.some(function(x){return x.s<=nm});
+        nh+='<section class="card now" style="--v:#3bb273"><span class="badge">NOW</span><span class="bubble">'+(early?'☀️':'🎈')+'</span><span class="what">'+(early?'Good morning':'Free time')+'</span><span class="left">until '+nice(nxt.start)+'</span></section>'}
       if(nxt){var gapm=Math.max(0,nxt.s-nm);
         nh+='<section class="card now nextbig" style="--v:'+nxt.v+'"><span class="badge nb">NEXT</span><span class="bubble">'+nxt.pic+'</span><span class="what">'+esc(nxt.title)+'</span>'+ptimer(gapm,nxt.v,gapm>0?'starts in '+dur(gapm):'starting now')+'<span class="left">at '+nice(nxt.start)+'</span></section>'}
       if(!cur&&!nxt)nh+='<p class="msg">Nothing else today. 🌙</p>'}
@@ -487,19 +489,13 @@ function extras(d,items,nm,isDone){var e=d.extra||{},parts=[],btns=[],earned=0;
     if(done)earned++;if(steps.length)return;if(!mine&&(hb.id==='ready'?nm>=720:nm<720))return;
     btns.push('<button class="xb '+(done?'on':'')+'" data-tick="'+esc(hb.b)+'" data-on="'+(done?'0':'1')+'"><span>'+(done?'⭐':(HAB_PIC[hb.id]||(mine&&hb.icon?esc(hb.icon):'✨')))+'</span>'+esc(hb.l)+'</button>')});
   var bag=items.filter(function(x){return /^bag-/.test(x.id)});if(bag.length&&bag.every(isDone))earned++;
-  /* a full jar is put on the shelf and a new one starts. Up to 10 full jars can be saved, then swapped for treats on Mum's menu. */
-  var full=0,n=0,max=10;
-  if(e.jar){var size=Math.max(2,+e.jar.size||20);max=Math.max(1,+e.jar.max||10);
-    var total=e.jar.base!==undefined?Math.max(0,(+e.jar.base||0)+earned):(+e.jar.full||0)*size+(+e.jar.n||0),saved=Math.min(max*size,total);
-    full=Math.floor(saved/size);n=full>=max?0:saved%size;
-    var shelf='';for(var k=0;k<full;k++)shelf+='<span class="fj">'+jarSvg(size,size).replace('width="118" height="146"','width="40" height="50"')+'</span>';
-    parts.push('<div class="jar">'+(full>=max?jarSvg(size,size):jarSvg(n,size))+'<span class="jt"><b>My marshmallow jar</b><small>'+(full>=max?max+' full jars! That’s the most you can save. Swap some for a treat 🎁':n===1?'1 marshmallow in this jar':n+' marshmallows in this jar')+'</small><small class="dim">'+(full>=max?'':(size-n)+' more to fill it')+'</small></span></div>');
-    parts.push('<div class="shelf"><b>'+(full?'My full jars: '+full:'No full jars yet. Fill one to swap it for a treat!')+'</b>'+(shelf?'<div class="fjs">'+shelf+'</div>':'')+'</div>')}
+  if(e.jar){var size=Math.max(2,+e.jar.size||20),n=e.jar.base!==undefined?Math.max(0,Math.min(size,(+e.jar.base||0)+earned)):Math.min(size,+e.jar.n||0);
+    parts.push('<div class="jar">'+jarSvg(n,size)+'<span class="jt"><b>My marshmallow jar</b><small>'+(n>=size?n+' marshmallows. Full! Time for a big treat 🎁':n===1?'1 marshmallow so far':n+' marshmallows so far')+'</small><small class="dim">'+(n>=size?'':(size-n)+' more to fill the jar')+'</small></span></div>')}
   if(btns.length)parts.push('<p class="earn">Do one of these for a marshmallow</p><div class="xbtns">'+btns.join('')+'</div>');
   /* treats: he asks here, Mum says yes in Casa Mallow and the marshmallows come out of the jar */
-  if(e.jar&&treats.length)parts.push('<p class="earn">Swap full jars for a treat</p><div class="xbtns">'+treats.map(function(tr){var cost=Math.max(1,+tr.jars||Math.round((+tr.cost||size)/size)||1),asked=d.done.indexOf(tr.b)>=0,can=full>=cost,pic='<span>'+esc(tr.icon||'🎁')+'</span>';
+  if(e.jar&&treats.length)parts.push('<p class="earn">Swap marshmallows for a treat</p><div class="xbtns">'+treats.map(function(tr){var cost=Math.max(1,+tr.cost||1),asked=d.done.indexOf(tr.b)>=0,can=n>=cost,pic='<span>'+esc(tr.icon||'🎁')+'</span>';
     if(asked)return '<button class="xb on" data-tick="'+esc(tr.b)+'" data-on="0">'+pic+'<span style="font-size:inherit;line-height:1.15">'+esc(tr.l)+'<br><small>Asked! Mum will say ✅</small></span></button>';
-    return '<button class="xb" '+(can?'data-tick="'+esc(tr.b)+'" data-on="1"':'disabled style="opacity:.6"')+'>'+pic+'<span style="font-size:inherit;line-height:1.15">'+esc(tr.l)+'<br><small>'+(can?'Swap '+cost+' jar'+(cost>1?'s':''):(cost-full)+' more jar'+(cost-full>1?'s':'')+' to go')+'</small></span></button>'}).join('')+'</div>');
+    return '<button class="xb" '+(can?'data-tick="'+esc(tr.b)+'" data-on="1"':'disabled style="opacity:.6"')+'>'+pic+'<span style="font-size:inherit;line-height:1.15">'+esc(tr.l)+'<br><small>'+(can?'Swap '+cost+' marshmallow'+(cost>1?'s':''):(cost-n)+' more to go')+'</small></span></button>'}).join('')+'</div>');
   return parts.length?'<div class="card extra">'+parts.join('')+'</div>':''}
 
 /* celebrations */
@@ -608,54 +604,6 @@ setInterval(function(){if(state.day)render()},30000);
 setInterval(function(){if(!document.hidden)load()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
 if(KID){loveBtn();applyTheme();var c=store.get('day-'+KID);if(c){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());if(c.date===t&&c.v===2){state.day=c;render()}}}
-/* Echo Show mode: open the page with ?echo=1 on the kitchen Echo Show 15.
-   - Keeps the page on screen. Silk goes back to the Echo home screen when nothing is playing, so after the first tap
-     the page plays a sound loop too quiet to hear (a gentle tap is needed first: browsers only allow sound after a touch).
-   - Adds buttons on the left to swap between the boys, and one to open the household app. */
-if(new URLSearchParams(location.search).get('echo')==='1')(function(){
-  var HOUSE='https://script.google.com/macros/s/AKfycbyi4OU_t7RELzKxvP4wUo_WyEr5cAWHr-RTtonKijvisP5vSyC0tHza59WEVkxok4vG/exec?app=house&echo=1';
-  document.documentElement.classList.add('echo');
-  var css=document.createElement('style');
-  css.textContent='.echobar{position:fixed;left:14px;bottom:14px;z-index:20;display:grid;gap:12px}'+
-    '.echobar button,.echobar a{width:70px;height:70px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.88);font-size:36px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25);text-decoration:none;opacity:.6}'+
-    '.echobar .on{opacity:1;outline:5px solid #ffd43b;outline-offset:2px}.echobar a{opacity:1;background:#f8f2ee}'+
-    '.echopill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;padding:12px 22px;border-radius:999px;font:600 20px/1.2 "Fredoka",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.2);pointer-events:none;transition:opacity .4s}'+
-    '.echopill.wait{background:#fff3bf;color:#5c3c00}.echopill.ok{background:#d3f9d8;color:#1b5e20}.echopill.gone{opacity:0}'+
-    'html.echo .wrap{padding-bottom:110px}';
-  document.head.appendChild(css);
-
-  /* the quiet loop: two seconds of the faintest possible hum, made here so nothing is fetched from elsewhere */
-  function quietWav(){var rate=8000,n=rate*2,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),p=0;
-    function s(t){for(var i=0;i<t.length;i++)v.setUint8(p++,t.charCodeAt(i))}function u32(x){v.setUint32(p,x,true);p+=4}function u16(x){v.setUint16(p,x,true);p+=2}
-    s('RIFF');u32(36+n*2);s('WAVE');s('fmt ');u32(16);u16(1);u16(1);u32(rate);u32(rate*2);u16(2);u16(16);s('data');u32(n*2);
-    for(var i=0;i<n;i++){v.setInt16(p,i%2?1:-1,true);p+=2}
-    return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
-  var au=new Audio(quietWav());au.loop=true;au.preload='auto';au.setAttribute('playsinline','');
-  var pill=document.createElement('div');pill.className='echopill wait';pill.setAttribute('role','status');document.body.appendChild(pill);
-  var hideT=null;
-  function showPill(){
-    if(au.paused){clearTimeout(hideT);pill.className='echopill wait';pill.textContent='👆 Tap anywhere to keep this on screen'}
-    else if(/wait/.test(pill.className)){pill.className='echopill ok';pill.textContent='✓ Staying on screen';hideT=setTimeout(function(){pill.className='echopill ok gone'},3000)}}
-  var lock=null;
-  function wake(){try{if(navigator.wakeLock&&!lock)navigator.wakeLock.request('screen').then(function(l){lock=l;l.addEventListener('release',function(){lock=null})},function(){})}catch(e){}}
-  function start(){if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){showPill()})}wake()}
-  au.addEventListener('playing',showPill);au.addEventListener('pause',function(){showPill();setTimeout(start,1500)});
-  ['pointerdown','keydown','click'].forEach(function(ev){document.addEventListener(ev,start,true)});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden){start();showPill()}});
-  showPill();start();
-
-  /* swap between the boys without reloading, so the quiet loop keeps going */
-  var bar=document.createElement('nav');bar.className='echobar';bar.setAttribute('aria-label','Switch screen');document.body.appendChild(bar);
-  function face(k){var t=store.get('theme-'+k.id)||k.theme;for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===t)return THEMES[i].face;return '⭐'}
-  function drawBar(){bar.innerHTML=KIDS.map(function(k,i){return '<button type="button" data-ekid="'+k.id+'" class="'+(k.id===KID?'on':'')+'" aria-label="'+(i?'Second':'First')+' boy’s day">'+face(k)+'</button>'}).join('')+
-    '<a href="'+HOUSE+'" target="_top" aria-label="Household app">🏠</a>'}
-  bar.addEventListener('click',function(e){var b=e.target.closest('[data-ekid]');if(!b)return;e.stopPropagation();var id=b.getAttribute('data-ekid');if(id===KID)return;
-    KID=id;store.set('kid',KID);state.day=null;state.week=state.jar=state.nn=state.cd=state.tomorrow=state.themes=false;state.note='';
-    loveBtn();applyTheme();var c=store.get('day-'+KID),t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());if(c&&c.date===t&&c.v===2)state.day=c;
-    render();load();drawBar();window.scrollTo(0,0)});
-  document.addEventListener('click',function(){setTimeout(drawBar,50)});
-  drawBar();
-})();
 load();
 })();
 </script>
