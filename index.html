@@ -574,17 +574,17 @@ var actx=null;
 function chime(big){if(!store.get('snd'))return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=actx||new AC();var notes=big?[523,659,784,1047]:[659,988],t=actx.currentTime;
     notes.forEach(function(f,i){var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.16,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+i*.11+.32);o.connect(g);g.connect(actx.destination);o.start(t+i*.11);o.stop(t+i*.11+.35)})}catch(e){}}
 
-function load(){if(!KID){pick();return}
-  if(state.cd){google.script.run.withSuccessHandler(function(c){state.cds=c;state.note='';if(state.cd)render()})
+function load(){if(!KID){pick();return}var lk=KID;
+  if(state.cd){google.script.run.withSuccessHandler(function(c){if(lk!==KID)return;state.cds=c;state.note='';if(state.cd)render()})
     .withFailureHandler(function(){state.note=state.cds?'No internet just now. Showing what loaded last.':'Your countdowns could not load just now. Try again in a moment.';if(state.cd)render()}).getCounts(KID);return}
-  if(state.week){google.script.run.withSuccessHandler(function(w){state.wk=w;state.note='';if(state.week)render()})
+  if(state.week){google.script.run.withSuccessHandler(function(w){if(lk!==KID)return;state.wk=w;state.note='';if(state.week)render()})
     .withFailureHandler(function(){state.note=state.wk?'No internet just now. Showing what loaded last.':'Your week could not load just now. Try again in a moment.';if(state.week)render()}).getWeek(KID);return}
-  google.script.run.withSuccessHandler(function(d){
+  google.script.run.withSuccessHandler(function(d){if(lk!==KID)return;
     Object.keys(state.pending).forEach(function(id){var i=d.done.indexOf(id);if(state.pending[id]&&i<0)d.done.push(id);if(!state.pending[id]&&i>=0)d.done.splice(i,1)});
-    state.day=d;state.note='';if(d.isToday)store.set('day-'+KID,d);render();
+    state.day=d;state.note='';if(d.isToday)store.set('day-'+KID,d);render();swapBar();
     /* a job he hasn't seen before: ring the bell once */
     if(d.isToday){var js=((d.extra||{}).chores||[]).map(function(c){return c.id}),seen=store.get('jobs-'+KID)||{};if(seen.date!==d.date)seen={date:d.date,ids:[]};var fresh=js.filter(function(i){return seen.ids.indexOf(i)<0});if(fresh.length){seen.ids=seen.ids.concat(fresh);store.set('jobs-'+KID,seen);cheer('🔔 New job from Mum!');chime(true)}}})
-  .withFailureHandler(function(err){var m=String(err&&err.message||'');
+  .withFailureHandler(function(err){if(lk!==KID)return;var m=String(err&&err.message||'');
     if(!state.day){var c=store.get('day-'+KID);if(c&&c.v===2&&!state.tomorrow){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());if(c.date===t)state.day=c}}
     state.note=/NOT_SET_UP/.test(m)?'A grown-up needs to open Casa Mallow once to send the timetable here.':/UPDATING/.test(m)?'The timetable is being updated. Back in a moment.':'No internet just now. Showing what loaded last.';render()})
   .getDay(KID,state.tomorrow)}
@@ -599,16 +599,39 @@ function tick(id,on,x,y){var d=state.day;if(!d||!d.isToday)return;var i=d.done.i
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
   if(d.silly!==undefined){silly();return}
   if(d.love!==undefined||d.loveclose!==undefined){love();return}
-  if(d.pick){loveBtn();KID=d.pick;store.set('kid',KID);state.day=null;applyTheme();render();load();return}
+  if(d.swap!==undefined){switchKid(d.swap);return}
+  if(d.pick){loveBtn();KID=d.pick;store.set('kid',KID);state.day=null;applyTheme();render();swapBar();load();return}
   if(d.themes!==undefined){state.themes=!state.themes;render();return}
-  if(d.theme){store.set('theme-'+KID,d.theme);state.themes=false;applyTheme();render();party(window.innerWidth/2,window.innerHeight/3,18);return}
+  if(d.theme){store.set('theme-'+KID,d.theme);state.themes=false;applyTheme();render();swapBar();party(window.innerWidth/2,window.innerHeight/3,18);return}
   if(d.snd!==undefined){store.set('snd',!store.get('snd'));render();chime(false);return}
   if(d.view){var wasTom=state.tomorrow;state.week=d.view==='week';state.jar=d.view==='jar';state.nn=d.view==='nn';state.cd=d.view==='cd';state.tomorrow=d.view==='tom';if(!state.week&&!state.cd&&(state.tomorrow!==wasTom||!state.day))state.day=null;state.note='';render();load();return}
   if(d.tick){var r=b.getBoundingClientRect();tick(d.tick,d.on==='1',r.left+r.width/2,r.top+r.height/2);return}});
+/* one tablet for both boys: swipe left or right (or tap the faces at the bottom) to go between Arran's and Caelan's day */
+function otherKid(){return KID==='k1'?'k2':'k1'}
+function switchKid(to,dir){if(!KID)return;to=to||otherKid();if(to===KID)return;KID=to;store.set('kid',KID);
+  state.day=null;state.wk=null;state.cds=null;state.prev=null;state.themes=false;state.pending={};state.note='';state.fresh='';
+  var c=store.get('day-'+KID);if(c&&!state.tomorrow&&!state.week&&!state.cd){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());if(c.date===t&&c.v===2)state.day=c}
+  try{history.replaceState(null,'',APP_URL+'?kid='+KID)}catch(e){}
+  applyTheme();render();swapBar();window.scrollTo(0,0);
+  if(app.animate)try{app.animate([{transform:'translateX('+(dir==='right'?'-':'')+'40px)',opacity:.3},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})}catch(e){}
+  load()}
+function swapBar(){if(!KID)return;var b=document.getElementById('swapbar');if(!b){b=document.createElement('div');b.id='swapbar';b.setAttribute('role','group');b.setAttribute('aria-label','Whose day');document.body.appendChild(b)}
+  b.innerHTML=KIDS.map(function(k){var th=THEMES[0],own=store.get('theme-'+k.id);for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===(own||k.theme))th=THEMES[i];var nm=k.id===KID&&state.day&&state.day.name?state.day.name:(store.get('name-'+k.id)||'');
+    if(k.id===KID&&state.day&&state.day.name)store.set('name-'+k.id,state.day.name);
+    return '<button data-swap="'+k.id+'" aria-pressed="'+(k.id===KID)+'" aria-label="'+esc(nm||'Switch')+'"><span>'+th.face+'</span>'+(nm?'<b>'+esc(nm)+'</b>':'')+'</button>'}).join('')}
+(function(){var st=document.createElement('style');st.textContent='#swapbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:40}'
+  +'#swapbar button{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 14px;background:transparent;font-weight:700;font-size:17px;line-height:1;font-family:inherit;color:#231942;min-height:44px;opacity:.55}'
+  +'#swapbar button[aria-pressed=true]{background:#231942;color:#fff;opacity:1}#swapbar span{font-size:24px}.wrap{padding-bottom:84px}';document.head.appendChild(st)})();
+(function(){var x0=null,y0=0,t0=0,skip=false;
+  document.addEventListener('touchstart',function(e){if(e.touches.length!==1){x0=null;return}var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();
+    /* don't switch when he is scrolling a strip of buttons sideways */
+    skip=!!(e.target.closest&&e.target.closest('.seg,.themes,.cdmoons,input,textarea'))},{passive:true});
+  document.addEventListener('touchend',function(e){if(x0===null||skip||!KID)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<800)switchKid(otherKid(),dx>0?'right':'left')},{passive:true})})();
 setInterval(function(){if(state.day)render()},30000);
 setInterval(function(){if(!document.hidden)load()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
-if(KID){loveBtn();applyTheme();var c=store.get('day-'+KID);if(c){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());if(c.date===t&&c.v===2){state.day=c;render()}}}
+if(KID){loveBtn();applyTheme();swapBar();var c=store.get('day-'+KID);if(c){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());if(c.date===t&&c.v===2){state.day=c;render()}}}
 load();
 })();
 </script>
