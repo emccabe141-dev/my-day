@@ -324,7 +324,7 @@ window.google={script:{}};Object.defineProperty(window.google.script,'run',{get:
 var KID=(new URLSearchParams(location.search).get('kid')||'').toLowerCase();if(KID!=='k1'&&KID!=='k2')KID='';
 /* CV must match CLIENT_V in Code.gs. If the server says a newer page exists, show a button to load it (a tap is needed: the page can't reload itself). */
 var CV=36,APP_URL=location.origin+location.pathname;
-var KIDS=[{id:'k1',name:'',theme:'bear'},{id:'k2',name:'',theme:'ball'}];
+var KIDS=[{id:'k1',name:'Arran',theme:'bear'},{id:'k2',name:'Caelan',theme:'ball'}];
 var THEMES=[
   {id:'bear',name:'Paddington',face:'🐻',bits:['🐻','🍊','🥪','🧳','🎩','☂️','🍯']},
   {id:'ball',name:'Basketball',face:'🏀',bits:['🏀','⛹️','🏆','👟','🔥','⭐']},
@@ -363,7 +363,12 @@ function applyTheme(){var th=theme();document.body.className='t-'+th.id;var d=do
 var DAYCOL=[['#d6336c','#8f1d49'],['#e03131','#9c1c1c'],['#e8590c','#a33b05'],['#c98a00','#8a5a00'],['#2f9e44','#1b6b2d'],['#1c7ed6','#124e94'],['#7048e8','#4527a0']];
 function dayCol(date){return DAYCOL[new Date(date+'T12:00:00Z').getUTCDay()]||DAYCOL[1]}
 function paint(date){var c=dayCol(date);document.body.style.setProperty('--bg1',c[0]);document.body.style.setProperty('--bg2',c[1])}
-function head(th,title,sub){var h='<div class="top"><span class="mascot">'+th.face+'</span><span class="hi"><b>'+title+'</b><small>'+esc(sub)+'</small></span>'
+/* the two boys share one tablet, so whose day it is sits big at the very top, with a button to go to the other boy's day */
+function faceOf(id){var k=null;for(var i=0;i<KIDS.length;i++)if(KIDS[i].id===id)k=KIDS[i];var t=store.get('theme-'+id)||(k&&k.theme);for(var j=0;j<THEMES.length;j++)if(THEMES[j].id===t)return THEMES[j].face;return '⭐'}
+function nameOf(id){var d=state.day;if(id===KID&&d&&d.name)return d.name;for(var i=0;i<KIDS.length;i++)if(KIDS[i].id===id)return KIDS[i].name;return''}
+function whoBanner(){if(!KID)return'';var o=KID==='k1'?'k2':'k1';
+  return '<div class="whoban"><span class="whoname"><span class="wf">'+faceOf(KID)+'</span>'+esc(nameOf(KID))+'</span><button class="whoswap" data-swap="'+o+'" aria-label="Go to '+esc(nameOf(o))+'’s day"><span>'+faceOf(o)+'</span>'+esc(nameOf(o))+' <b aria-hidden="true">›</b></button></div>'}
+function head(th,title,sub){var h=whoBanner()+'<div class="top"><span class="mascot">'+th.face+'</span><span class="hi"><b>'+title+'</b><small>'+esc(sub)+'</small></span>'
     +'<button class="round" data-snd aria-label="'+(store.get('snd')?'Turn sounds off':'Turn sounds on')+'">'+(store.get('snd')?'🔔':'🔕')+'</button><button class="round" data-themes aria-label="Change my character">🎨</button></div>';
   if(state.themes)h+='<div class="themes" role="group" aria-label="Pick your character">'+THEMES.map(function(t){return '<button data-theme="'+t.id+'" aria-pressed="'+(t.id===th.id)+'" style="background:'+THEME_BG[t.id]+'"><span>'+t.face+'</span>'+t.name+'</button>'}).join('')+'</div>';
   return h+'<div class="seg" role="group" aria-label="Which day"><button data-view="nn" aria-pressed="'+state.nn+'">Now &amp; next</button><button data-view="today" aria-pressed="'+(!state.week&&!state.jar&&!state.cd&&!state.nn&&!state.tomorrow)+'">Today</button><button data-view="tom" aria-pressed="'+(!state.week&&!state.jar&&!state.cd&&!state.nn&&state.tomorrow)+'">Tomorrow</button><button data-view="week" aria-pressed="'+state.week+'">My week</button><button data-view="jar" aria-pressed="'+state.jar+'">My jar</button><button data-view="cd" aria-pressed="'+state.cd+'">Countdown</button></div>'}
@@ -615,13 +620,16 @@ function switchKid(to,dir){if(!KID)return;to=to||otherKid();if(to===KID)return;K
   applyTheme();render();swapBar();window.scrollTo(0,0);
   if(app.animate)try{app.animate([{transform:'translateX('+(dir==='right'?'-':'')+'40px)',opacity:.3},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})}catch(e){}
   load()}
-function swapBar(){if(!KID)return;var b=document.getElementById('swapbar');if(!b){b=document.createElement('div');b.id='swapbar';b.setAttribute('role','group');b.setAttribute('aria-label','Whose day');document.body.appendChild(b)}
+function swapBar(){var old=document.getElementById('swapbar');if(old)old.remove();return;var b=document.getElementById('swapbar');if(!b){b=document.createElement('div');b.id='swapbar';b.setAttribute('role','group');b.setAttribute('aria-label','Whose day');document.body.appendChild(b)}
   b.innerHTML=KIDS.map(function(k){var th=THEMES[0],own=store.get('theme-'+k.id);for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===(own||k.theme))th=THEMES[i];var nm=k.id===KID&&state.day&&state.day.name?state.day.name:(store.get('name-'+k.id)||'');
     if(k.id===KID&&state.day&&state.day.name)store.set('name-'+k.id,state.day.name);
     return '<button data-swap="'+k.id+'" aria-pressed="'+(k.id===KID)+'" aria-label="'+esc(nm||'Switch')+'"><span>'+th.face+'</span>'+(nm?'<b>'+esc(nm)+'</b>':'')+'</button>'}).join('')}
-(function(){var st=document.createElement('style');st.textContent='#swapbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:40}'
+(function(){var st=document.createElement('style');st.textContent='.whoban{display:flex;align-items:center;gap:10px;margin:0 0 10px}.whoname{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:#fff;color:#231942;border-radius:24px;padding:8px 20px;font:700 44px/1.1 Fredoka,sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.whoname .wf{font-size:46px}'
+  +'.whoswap{display:flex;align-items:center;gap:6px;border:3px solid rgba(255,255,255,.85);background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:8px 14px;min-height:56px;font:700 19px/1 Fredoka,sans-serif}.whoswap span{font-size:26px}.whoswap b{font-size:26px}'
+  +'@media (max-width:480px){.whoname{font-size:34px;padding:6px 14px}.whoname .wf{font-size:36px}.whoswap{font-size:16px;padding:6px 10px}}'
+  +'#swapbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:40}'
   +'#swapbar button{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 14px;background:transparent;font-weight:700;font-size:17px;line-height:1;font-family:inherit;color:#231942;min-height:44px;opacity:.55}'
-  +'#swapbar button[aria-pressed=true]{background:#231942;color:#fff;opacity:1}#swapbar span{font-size:24px}.wrap{padding-bottom:84px}html,body{overflow-x:hidden;touch-action:pan-y}';document.head.appendChild(st)})();
+  +'#swapbar button[aria-pressed=true]{background:#231942;color:#fff;opacity:1}#swapbar span{font-size:24px}html,body{overflow-x:hidden;touch-action:pan-y}';document.head.appendChild(st)})();
 (function(){var x0=null,y0=0,t0=0,skip=false,fired=false;
   /* the swipe is decided while the finger is still moving, so it works even when the browser takes over the touch to scroll (it then never sends touchend) */
   document.addEventListener('touchstart',function(e){if(e.touches.length!==1){x0=null;return}var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();fired=false;
