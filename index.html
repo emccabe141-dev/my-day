@@ -621,13 +621,16 @@ function swapBar(){if(!KID)return;var b=document.getElementById('swapbar');if(!b
     return '<button data-swap="'+k.id+'" aria-pressed="'+(k.id===KID)+'" aria-label="'+esc(nm||'Switch')+'"><span>'+th.face+'</span>'+(nm?'<b>'+esc(nm)+'</b>':'')+'</button>'}).join('')}
 (function(){var st=document.createElement('style');st.textContent='#swapbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:40}'
   +'#swapbar button{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 14px;background:transparent;font-weight:700;font-size:17px;line-height:1;font-family:inherit;color:#231942;min-height:44px;opacity:.55}'
-  +'#swapbar button[aria-pressed=true]{background:#231942;color:#fff;opacity:1}#swapbar span{font-size:24px}.wrap{padding-bottom:84px}';document.head.appendChild(st)})();
-(function(){var x0=null,y0=0,t0=0,skip=false;
-  document.addEventListener('touchstart',function(e){if(e.touches.length!==1){x0=null;return}var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();
+  +'#swapbar button[aria-pressed=true]{background:#231942;color:#fff;opacity:1}#swapbar span{font-size:24px}.wrap{padding-bottom:84px}html,body{overflow-x:hidden;touch-action:pan-y}';document.head.appendChild(st)})();
+(function(){var x0=null,y0=0,t0=0,skip=false,fired=false;
+  /* the swipe is decided while the finger is still moving, so it works even when the browser takes over the touch to scroll (it then never sends touchend) */
+  document.addEventListener('touchstart',function(e){if(e.touches.length!==1){x0=null;return}var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();fired=false;
     /* don't switch when he is scrolling a strip of buttons sideways */
-    skip=!!(e.target.closest&&e.target.closest('.seg,.themes,.cdmoons,input,textarea'))},{passive:true});
-  document.addEventListener('touchend',function(e){if(x0===null||skip||!KID)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<800)switchKid(otherKid(),dx>0?'right':'left')},{passive:true})})();
+    var el=e.target;skip=!!(el&&el.closest&&el.closest('.seg,.themes,input,textarea'))},{passive:true});
+  document.addEventListener('touchmove',function(e){if(x0===null||skip||fired||!KID)return;var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<1200){fired=true;x0=null;switchKid(otherKid(),dx>0?'right':'left')}},{passive:true});
+  document.addEventListener('touchend',function(){x0=null},{passive:true});
+  document.addEventListener('touchcancel',function(){x0=null},{passive:true})})();
 setInterval(function(){if(state.day)render()},30000);
 setInterval(function(){if(!document.hidden)load()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
