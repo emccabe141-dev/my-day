@@ -304,6 +304,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   .upd{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bits{display:none}}
+.faces{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 2px}
+.face{display:grid;justify-items:center;gap:3px;max-width:96px}
+.face img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.18);background:#fff}
+.face b{font:600 17px/1.1 "Fredoka","Trebuchet MS",sans-serif;text-align:center;overflow-wrap:anywhere}
+.faces.big{justify-content:center;gap:18px}
+.faces.big .face{max-width:150px}
+.faces.big .face img{width:128px;height:128px;border-width:6px}
+.faces.big .face b{font-size:22px}
 </style>
 </head>
 <body class="t-space">
@@ -324,7 +332,7 @@ window.google={script:{}};Object.defineProperty(window.google.script,'run',{get:
 (function(){
 var KID=(new URLSearchParams(location.search).get('kid')||'').toLowerCase();if(KID!=='k1'&&KID!=='k2')KID='';
 /* CV must match CLIENT_V in Code.gs. If the server says a newer page exists, show a button to load it (a tap is needed: the page can't reload itself). */
-var CV=37,APP_URL=location.origin+location.pathname;
+var CV=38,APP_URL=location.origin+location.pathname;
 var KIDS=[{id:'k1',name:'',theme:'bear'},{id:'k2',name:'',theme:'ball'}];
 var THEMES=[
   {id:'bear',name:'Paddington',face:'🐻',bits:['🐻','🍊','🥪','🧳','🎩','☂️','🍯']},
@@ -406,7 +414,10 @@ function pick(){document.body.className='t-candy';app.innerHTML='<div class="pic
 /* when Mum has added a place to a step, two buttons open Google Maps: directions to follow the journey, and the place itself */
 function mapBtns(x){if(!x||!x.loc)return'';var q=encodeURIComponent(x.loc);
   return '<span class="maps"><a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+q+'&travelmode=driving&dir_action=navigate">🚗 Are we there yet?</a><a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">📍 Where is this?</a></span>'}
-function shape(d){var list=d.items.map(function(x){return{id:x.id,b:x.b||('k_'+KID+'_'+x.id),title:x.title,start:x.start,end:x.end,icon:x.icon,note:x.note||'',loc:x.loc||''}});
+/* the people Mum tagged on a step (who we're going to see): their photos and names, from Casa Mallow through the private sheet */
+function faces(x,big){var pp=(state.day&&state.day.people)||{},l=(x.ppl||[]).filter(function(id){return pp[id]&&/^data:image\//.test(pp[id].ph)});
+  if(!l.length)return'';return '<span class="faces'+(big?' big':'')+'">'+l.map(function(id){return '<span class="face"><img src="'+pp[id].ph+'" alt=""><b>'+esc(pp[id].n)+'</b></span>'}).join('')+'</span>'}
+function shape(d){var list=d.items.map(function(x){return{id:x.id,b:x.b||('k_'+KID+'_'+x.id),title:x.title,start:x.start,end:x.end,icon:x.icon,note:x.note||'',loc:x.loc||'',ppl:x.ppl||[]}});
   return list.map(function(x,i){var s=mins(x.start),nx=null;for(var j=i+1;j<list.length;j++){if(mins(list[j].start)>s){nx=list[j];break}}
     var e=x.end?mins(x.end):nx?mins(nx.start):s+60;x.s=s;x.e=Math.max(e,s+5);x.pic=pic(x);x.v=VIVID[i%VIVID.length];return x})}
 
@@ -429,12 +440,12 @@ function render(){if(state.cd){renderCounts();return}if(state.week){renderWeek()
     else if(all)nh+='<section class="card allone"><span>🏆</span><b>You did everything today!</b><div>'+th.bits.slice(0,5).join(' ')+'</div></section>';
     else{
       if(cur){var ntot=Math.max(1,cur.e-cur.s),nleft=Math.max(0,cur.e-nm);
-        nh+='<section class="card now" style="--v:'+cur.v+'"><span class="badge">NOW</span><span class="bubble">'+cur.pic+'</span><span class="what">'+esc(cur.title)+'</span>'+mapBtns(cur)+ptimer(nleft,cur.v,dur(nleft)+' left')+(cur.note?'<span class="left">'+esc(cur.note)+'</span>':'')+'<button class="donebtn" data-tick="'+esc(cur.b)+'" data-on="1">I did it! &#10004;</button></section>'}
+        nh+='<section class="card now" style="--v:'+cur.v+'"><span class="badge">NOW</span><span class="bubble">'+cur.pic+'</span><span class="what">'+esc(cur.title)+'</span>'+faces(cur,1)+mapBtns(cur)+ptimer(nleft,cur.v,dur(nleft)+' left')+(cur.note?'<span class="left">'+esc(cur.note)+'</span>':'')+'<button class="donebtn" data-tick="'+esc(cur.b)+'" data-on="1">I did it! &#10004;</button></section>'}
       /* nothing on right now (before the first step, between steps, or this step already ticked): still show a NOW card so the page is always now and next */
       else if(nxt){var early=nm<12*60&&!items.some(function(x){return x.s<=nm});
         nh+='<section class="card now" style="--v:#3bb273"><span class="badge">NOW</span><span class="bubble">'+(early?'☀️':'🎈')+'</span><span class="what">'+(early?'Good morning':'Free time')+'</span><span class="left">until '+nice(nxt.start)+'</span></section>'}
       if(nxt){var gapm=Math.max(0,nxt.s-nm);
-        nh+='<section class="card now nextbig" style="--v:'+nxt.v+'"><span class="badge nb">NEXT</span><span class="bubble">'+nxt.pic+'</span><span class="what">'+esc(nxt.title)+'</span>'+mapBtns(nxt)+ptimer(gapm,nxt.v,gapm>0?'starts in '+dur(gapm):'starting now')+'<span class="left">at '+nice(nxt.start)+'</span></section>'}
+        nh+='<section class="card now nextbig" style="--v:'+nxt.v+'"><span class="badge nb">NEXT</span><span class="bubble">'+nxt.pic+'</span><span class="what">'+esc(nxt.title)+'</span>'+faces(nxt,1)+mapBtns(nxt)+ptimer(gapm,nxt.v,gapm>0?'starts in '+dur(gapm):'starting now')+'<span class="left">at '+nice(nxt.start)+'</span></section>'}
       if(!cur&&!nxt)nh+='<p class="msg">Nothing else today. 🌙</p>'}
     if(state.note)nh+='<p class="note">'+esc(state.note)+'</p>';
     if(d.cv&&d.cv>CV&&true)nh='<a class="upd" target="_top" href="'+esc(APP_URL)+'?kid='+esc(KID)+'&v='+d.cv+'">✨ New things are ready! Tap here ✨</a>'+nh;
@@ -462,7 +473,7 @@ function render(){if(state.cd){renderCounts();return}if(state.week){renderWeek()
     /* the NOW and NEXT cards live on their own "Now & next" tab, so this page is only the day's routine */
   }
   h+='<div class="list">'+(items.length?items.map(function(x){var done=isDone(x),past=today&&x.e<=nm,c=today&&x.s<=nm&&nm<x.e&&!done;
-    return '<div class="tile '+(c?'cur ':'')+(past&&!done?'past ':'')+(done?'done':'')+'"><span class="bubble" style="--v:'+x.v+'">'+x.pic+'</span><span><span class="t">'+esc(x.title)+'</span><span class="when">'+nice(x.start)+(x.end?' to '+nice(x.end):'')+(today&&x.s<=nm&&nm<x.e?' · '+dur(x.e-nm)+' left':'')+'</span>'
+    return '<div class="tile '+(c?'cur ':'')+(past&&!done?'past ':'')+(done?'done':'')+'"><span class="bubble" style="--v:'+x.v+'">'+x.pic+'</span><span><span class="t">'+esc(x.title)+'</span><span class="when">'+nice(x.start)+(x.end?' to '+nice(x.end):'')+(today&&x.s<=nm&&nm<x.e?' · '+dur(x.e-nm)+' left':'')+'</span>'+faces(x)
       /* every step has a bar: full before it starts, shrinking while it is happening, empty once its time has gone */
       +'<span class="tbar" aria-hidden="true"><i style="background:'+x.v+';width:'+(!today||nm<=x.s?100:nm>=x.e?0:Math.max(3,Math.round((x.e-nm)/Math.max(1,x.e-x.s)*100)))+'%"></i></span>'+mapBtns(x)+'</span>'
       +(today?'<button class="tick '+(done?'on ':'')+(state.fresh===x.b?'fresh':'')+'" data-tick="'+esc(x.b)+'" data-on="'+(done?'0':'1')+'" aria-label="'+(done?'Untick ':'I did ')+esc(x.title)+'"><i>'+(done?'&#10004;':'')+'</i></button>':'<span></span>')+'</div>'}).join(''):'<p class="msg">Nothing planned. A free day! 🎈</p>')+'</div>';
