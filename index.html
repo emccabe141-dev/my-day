@@ -25,6 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .deco{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:0}
 .deco span{position:absolute;font-size:44px;opacity:.28;animation:drift 9s ease-in-out infinite alternate}
 .wrap{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.who button{border:0;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font:600 22px/1 "Fredoka",sans-serif;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px}.who button[aria-pressed="true"]{background:#fff;color:#231942;box-shadow:0 4px 0 rgba(0,0,0,.18)}.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}.who span{font-size:30px;line-height:1}
 .top{display:flex;align-items:center;gap:12px;color:#fff}
 .mascot{font-size:54px;line-height:1;animation:bob 2.4s ease-in-out infinite}
 .hi{flex:1;min-width:0}
@@ -304,14 +305,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   .upd{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bits{display:none}}
-.faces{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 2px}
-.face{display:grid;justify-items:center;gap:3px;max-width:96px}
-.face img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.18);background:#fff}
-.face b{font:600 17px/1.1 "Fredoka","Trebuchet MS",sans-serif;text-align:center;overflow-wrap:anywhere}
-.faces.big{justify-content:center;gap:18px}
-.faces.big .face{max-width:150px}
-.faces.big .face img{width:128px;height:128px;border-width:6px}
-.faces.big .face b{font-size:22px}
 </style>
 </head>
 <body class="t-space">
@@ -331,6 +324,8 @@ window.google={script:{}};Object.defineProperty(window.google.script,'run',{get:
 </script><script>
 (function(){
 var KID=(new URLSearchParams(location.search).get('kid')||'').toLowerCase();if(KID!=='k1'&&KID!=='k2')KID='';
+/* BOTH: opened from Casa Mallow by a grown-up (link ends both=1). Shows both boys' names along the top so she can swap between them. The boys' own tablet links do not have it. */
+var BOTH=new URLSearchParams(location.search).get('both')==='1';
 /* CV must match CLIENT_V in Code.gs. If the server says a newer page exists, show a button to load it (a tap is needed: the page can't reload itself). */
 var CV=38,APP_URL=location.origin+location.pathname;
 var KIDS=[{id:'k1',name:'',theme:'bear'},{id:'k2',name:'',theme:'ball'}];
@@ -372,7 +367,9 @@ function applyTheme(){var th=theme();document.body.className='t-'+th.id;var d=do
 var DAYCOL=[['#d6336c','#8f1d49'],['#e03131','#9c1c1c'],['#e8590c','#a33b05'],['#c98a00','#8a5a00'],['#2f9e44','#1b6b2d'],['#1c7ed6','#124e94'],['#7048e8','#4527a0']];
 function dayCol(date){return DAYCOL[new Date(date+'T12:00:00Z').getUTCDay()]||DAYCOL[1]}
 function paint(date){var c=dayCol(date);document.body.style.setProperty('--bg1',c[0]);document.body.style.setProperty('--bg2',c[1])}
-function head(th,title,sub){var ph=store.get('photo-'+KID),h='<div class="top"><span class="mascot">'+th.face+'</span>'+(ph&&/^data:image\//.test(ph)?'<img class="me" src="'+ph+'" alt="">':'')+'<span class="hi"><b>'+title+'</b><small>'+esc(sub)+'</small></span>'
+function whoBar(){if(!BOTH)return '';return '<div class="who" role="group" aria-label="Whose day">'+KIDS.map(function(k){var nm=k.name||store.get('name-'+k.id)||'',ph=store.get('photo-'+k.id),t0=THEMES[0];for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===k.theme)t0=THEMES[i];
+  return '<button data-pick="'+k.id+'" aria-pressed="'+(k.id===KID)+'" aria-label="'+esc(nm||t0.name)+'">'+(ph&&/^data:image\//.test(ph)?'<img src="'+ph+'" alt="">':'<span>'+t0.face+'</span>')+esc(nm)+'</button>'}).join('')+'</div>'}
+function head(th,title,sub){var ph=store.get('photo-'+KID),h=whoBar()+'<div class="top"><span class="mascot">'+th.face+'</span>'+(ph&&/^data:image\//.test(ph)?'<img class="me" src="'+ph+'" alt="">':'')+'<span class="hi"><b>'+title+'</b><small>'+esc(sub)+'</small></span>'
     +'<button class="round" data-snd aria-label="'+(store.get('snd')?'Turn sounds off':'Turn sounds on')+'">'+(store.get('snd')?'🔔':'🔕')+'</button><button class="round" data-themes aria-label="Change my character">🎨</button></div>';
   if(state.themes)h+='<div class="themes" role="group" aria-label="Pick your character">'+THEMES.map(function(t){return '<button data-theme="'+t.id+'" aria-pressed="'+(t.id===th.id)+'" style="background:'+THEME_BG[t.id]+'"><span>'+t.face+'</span>'+t.name+'</button>'}).join('')+'</div>';
   return h+'<div class="seg" role="group" aria-label="Which day"><button data-view="nn" aria-pressed="'+state.nn+'">Now &amp; next</button><button data-view="today" aria-pressed="'+(!state.week&&!state.jar&&!state.cd&&!state.nn&&!state.tomorrow)+'">Today</button><button data-view="tom" aria-pressed="'+(!state.week&&!state.jar&&!state.cd&&!state.nn&&state.tomorrow)+'">Tomorrow</button><button data-view="week" aria-pressed="'+state.week+'">My week</button><button data-view="jar" aria-pressed="'+state.jar+'">My jar</button><button data-view="cd" aria-pressed="'+state.cd+'">Countdown</button></div>'}
@@ -414,10 +411,7 @@ function pick(){document.body.className='t-candy';app.innerHTML='<div class="pic
 /* when Mum has added a place to a step, two buttons open Google Maps: directions to follow the journey, and the place itself */
 function mapBtns(x){if(!x||!x.loc)return'';var q=encodeURIComponent(x.loc);
   return '<span class="maps"><a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+q+'&travelmode=driving&dir_action=navigate">🚗 Are we there yet?</a><a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">📍 Where is this?</a></span>'}
-/* the people Mum tagged on a step (who we're going to see): their photos and names, from Casa Mallow through the private sheet */
-function faces(x,big){var pp=(state.day&&state.day.people)||{},l=(x.ppl||[]).filter(function(id){return pp[id]&&/^data:image\//.test(pp[id].ph)});
-  if(!l.length)return'';return '<span class="faces'+(big?' big':'')+'">'+l.map(function(id){return '<span class="face"><img src="'+pp[id].ph+'" alt=""><b>'+esc(pp[id].n)+'</b></span>'}).join('')+'</span>'}
-function shape(d){var list=d.items.map(function(x){return{id:x.id,b:x.b||('k_'+KID+'_'+x.id),title:x.title,start:x.start,end:x.end,icon:x.icon,note:x.note||'',loc:x.loc||'',ppl:x.ppl||[]}});
+function shape(d){var list=d.items.map(function(x){return{id:x.id,b:x.b||('k_'+KID+'_'+x.id),title:x.title,start:x.start,end:x.end,icon:x.icon,note:x.note||'',loc:x.loc||''}});
   return list.map(function(x,i){var s=mins(x.start),nx=null;for(var j=i+1;j<list.length;j++){if(mins(list[j].start)>s){nx=list[j];break}}
     var e=x.end?mins(x.end):nx?mins(nx.start):s+60;x.s=s;x.e=Math.max(e,s+5);x.pic=pic(x);x.v=VIVID[i%VIVID.length];return x})}
 
@@ -440,12 +434,12 @@ function render(){if(state.cd){renderCounts();return}if(state.week){renderWeek()
     else if(all)nh+='<section class="card allone"><span>🏆</span><b>You did everything today!</b><div>'+th.bits.slice(0,5).join(' ')+'</div></section>';
     else{
       if(cur){var ntot=Math.max(1,cur.e-cur.s),nleft=Math.max(0,cur.e-nm);
-        nh+='<section class="card now" style="--v:'+cur.v+'"><span class="badge">NOW</span><span class="bubble">'+cur.pic+'</span><span class="what">'+esc(cur.title)+'</span>'+faces(cur,1)+mapBtns(cur)+ptimer(nleft,cur.v,dur(nleft)+' left')+(cur.note?'<span class="left">'+esc(cur.note)+'</span>':'')+'<button class="donebtn" data-tick="'+esc(cur.b)+'" data-on="1">I did it! &#10004;</button></section>'}
+        nh+='<section class="card now" style="--v:'+cur.v+'"><span class="badge">NOW</span><span class="bubble">'+cur.pic+'</span><span class="what">'+esc(cur.title)+'</span>'+mapBtns(cur)+ptimer(nleft,cur.v,dur(nleft)+' left')+(cur.note?'<span class="left">'+esc(cur.note)+'</span>':'')+'<button class="donebtn" data-tick="'+esc(cur.b)+'" data-on="1">I did it! &#10004;</button></section>'}
       /* nothing on right now (before the first step, between steps, or this step already ticked): still show a NOW card so the page is always now and next */
       else if(nxt){var early=nm<12*60&&!items.some(function(x){return x.s<=nm});
         nh+='<section class="card now" style="--v:#3bb273"><span class="badge">NOW</span><span class="bubble">'+(early?'☀️':'🎈')+'</span><span class="what">'+(early?'Good morning':'Free time')+'</span><span class="left">until '+nice(nxt.start)+'</span></section>'}
       if(nxt){var gapm=Math.max(0,nxt.s-nm);
-        nh+='<section class="card now nextbig" style="--v:'+nxt.v+'"><span class="badge nb">NEXT</span><span class="bubble">'+nxt.pic+'</span><span class="what">'+esc(nxt.title)+'</span>'+faces(nxt,1)+mapBtns(nxt)+ptimer(gapm,nxt.v,gapm>0?'starts in '+dur(gapm):'starting now')+'<span class="left">at '+nice(nxt.start)+'</span></section>'}
+        nh+='<section class="card now nextbig" style="--v:'+nxt.v+'"><span class="badge nb">NEXT</span><span class="bubble">'+nxt.pic+'</span><span class="what">'+esc(nxt.title)+'</span>'+mapBtns(nxt)+ptimer(gapm,nxt.v,gapm>0?'starts in '+dur(gapm):'starting now')+'<span class="left">at '+nice(nxt.start)+'</span></section>'}
       if(!cur&&!nxt)nh+='<p class="msg">Nothing else today. 🌙</p>'}
     if(state.note)nh+='<p class="note">'+esc(state.note)+'</p>';
     if(d.cv&&d.cv>CV&&true)nh='<a class="upd" target="_top" href="'+esc(APP_URL)+'?kid='+esc(KID)+'&v='+d.cv+'">✨ New things are ready! Tap here ✨</a>'+nh;
@@ -473,7 +467,7 @@ function render(){if(state.cd){renderCounts();return}if(state.week){renderWeek()
     /* the NOW and NEXT cards live on their own "Now & next" tab, so this page is only the day's routine */
   }
   h+='<div class="list">'+(items.length?items.map(function(x){var done=isDone(x),past=today&&x.e<=nm,c=today&&x.s<=nm&&nm<x.e&&!done;
-    return '<div class="tile '+(c?'cur ':'')+(past&&!done?'past ':'')+(done?'done':'')+'"><span class="bubble" style="--v:'+x.v+'">'+x.pic+'</span><span><span class="t">'+esc(x.title)+'</span><span class="when">'+nice(x.start)+(x.end?' to '+nice(x.end):'')+(today&&x.s<=nm&&nm<x.e?' · '+dur(x.e-nm)+' left':'')+'</span>'+faces(x)
+    return '<div class="tile '+(c?'cur ':'')+(past&&!done?'past ':'')+(done?'done':'')+'"><span class="bubble" style="--v:'+x.v+'">'+x.pic+'</span><span><span class="t">'+esc(x.title)+'</span><span class="when">'+nice(x.start)+(x.end?' to '+nice(x.end):'')+(today&&x.s<=nm&&nm<x.e?' · '+dur(x.e-nm)+' left':'')+'</span>'
       /* every step has a bar: full before it starts, shrinking while it is happening, empty once its time has gone */
       +'<span class="tbar" aria-hidden="true"><i style="background:'+x.v+';width:'+(!today||nm<=x.s?100:nm>=x.e?0:Math.max(3,Math.round((x.e-nm)/Math.max(1,x.e-x.s)*100)))+'%"></i></span>'+mapBtns(x)+'</span>'
       +(today?'<button class="tick '+(done?'on ':'')+(state.fresh===x.b?'fresh':'')+'" data-tick="'+esc(x.b)+'" data-on="'+(done?'0':'1')+'" aria-label="'+(done?'Untick ':'I did ')+esc(x.title)+'"><i>'+(done?'&#10004;':'')+'</i></button>':'<span></span>')+'</div>'}).join(''):'<p class="msg">Nothing planned. A free day! 🎈</p>')+'</div>';
@@ -586,12 +580,12 @@ var actx=null;
 function chime(big){if(!store.get('snd'))return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=actx||new AC();var notes=big?[523,659,784,1047]:[659,988],t=actx.currentTime;
     notes.forEach(function(f,i){var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.16,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+i*.11+.32);o.connect(g);g.connect(actx.destination);o.start(t+i*.11);o.stop(t+i*.11+.35)})}catch(e){}}
 
-function load(){if(!KID){pick();return}
+function load(){if(!KID){pick();return}var k0=KID;
   if(state.cd){google.script.run.withSuccessHandler(function(c){state.cds=c;state.note='';if(state.cd)render()})
     .withFailureHandler(function(){state.note=state.cds?'No internet just now. Showing what loaded last.':'Your countdowns could not load just now. Try again in a moment.';if(state.cd)render()}).getCounts(KID);return}
   if(state.week){google.script.run.withSuccessHandler(function(w){state.wk=w;state.note='';if(state.week)render()})
     .withFailureHandler(function(){state.note=state.wk?'No internet just now. Showing what loaded last.':'Your week could not load just now. Try again in a moment.';if(state.week)render()}).getWeek(KID);return}
-  google.script.run.withSuccessHandler(function(d){
+  google.script.run.withSuccessHandler(function(d){if(KID!==k0)return;if(d.name)store.set('name-'+KID,d.name);
     Object.keys(state.pending).forEach(function(id){var i=d.done.indexOf(id);if(state.pending[id]&&i<0)d.done.push(id);if(!state.pending[id]&&i>=0)d.done.splice(i,1)});
     if(d.photo){store.set('photo-'+KID,d.photo);delete d.photo}
     state.day=d;state.note='';if(d.isToday)store.set('day-'+KID,d);render();
@@ -612,7 +606,7 @@ function tick(id,on,x,y){var d=state.day;if(!d||!d.isToday)return;var i=d.done.i
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
   if(d.silly!==undefined){silly();return}
   if(d.love!==undefined||d.loveclose!==undefined){love();return}
-  if(d.pick){loveBtn();KID=d.pick;store.set('kid',KID);state.day=null;applyTheme();render();load();return}
+  if(d.pick){if(d.pick===KID&&state.day)return;loveBtn();KID=d.pick;store.set('kid',KID);state.day=null;state.wk=null;state.cds=null;state.pending={};applyTheme();render();load();return}
   if(d.themes!==undefined){state.themes=!state.themes;render();return}
   if(d.theme){store.set('theme-'+KID,d.theme);state.themes=false;applyTheme();render();party(window.innerWidth/2,window.innerHeight/3,18);return}
   if(d.snd!==undefined){store.set('snd',!store.get('snd'));render();chime(false);return}
