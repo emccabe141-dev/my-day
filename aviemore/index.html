@@ -155,6 +155,11 @@ textarea,input[type=text],input[type=time],input[type=number],select{font:inheri
 .ans{font-size:26px;text-align:center;color:var(--k);font-weight:700;min-height:40px}
 h3{margin:4px 0 10px;font-size:24px}
 .white{color:#fff}
+.mncard{padding:22px 20px;border:3px double #c9a23a}
+.mnsec{margin-top:18px;text-align:center}
+.mnh{font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:1.5px;font-size:.95em;border-bottom:1px solid #e2d6b5;padding-bottom:6px;margin:0 auto 6px;max-width:420px}
+.mni{padding:7px 4px;cursor:pointer;border-radius:10px}
+.mni:active{background:#f3ead2}
 @media (max-width:600px){body{font-size:18px}.tile{min-height:130px}.tile .e{font-size:48px}.nn .e{font-size:56px}.step .pic{font-size:42px;width:56px}.step .txt{font-size:19px}.camrow{grid-template-columns:1fr}.ed{grid-template-columns:52px 92px 1fr auto}}
 </style>
 </head>
@@ -300,7 +305,7 @@ function go(v,a){view=v;arg=a;speechSynthesis&&speechSynthesis.cancel();render()
 function head(title,e){return`<header><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1></header>`}
 function render(){const a=document.getElementById('app');
  if(!S.name&&view!=='grown'){a.innerHTML=setupView();return}
- const V={home,plan,road,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,weather,eat,photos,story,grown}[view]||home;
+ const V={home,plan,road,menu,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,weather,eat,photos,story,grown}[view]||home;
  const out=V(arg);if(typeof out==='string')a.innerHTML=out}
 
 function setupView(){return`<div class="hero"><div class="t">🎄 Aviemore Adventure 🎄</div><div class="s">Who is this tablet for?</div></div>
@@ -355,7 +360,7 @@ function road(id){const td=tripDay();id=id==='home'||id==='road'?id:(td==='mon'|
  <button class="btn" data-act="go" data-v="journey">🛣️ Are we nearly there?</button><button class="btn alt" data-act="go" data-v="games">🎲 Car games</button></div>`}
 function progress(k,L){const n=L.filter(s=>isT(k,s.id)).length;return`<div class="bar"><i style="width:${L.length?n/L.length*100:0}%"></i></div>`}
 function stepCard(k,s,now){const on=isT(k,s.id);return`<div class="step ${on?'done':''} ${now?'now':''}" data-act="say" data-say="${esc((s.time?fmt(s.time)+'. ':'')+s.t)}">
- ${s.img?`<div class="pw"><img class="sp" src="${IMG(s.img)}" alt=""><span class="be">${s.e}</span></div>`:`<div class="pic">${s.e}</div>`}<div class="txt">${s.time?`<div class="time">${fmt(s.time)}</div>`:''}${esc(s.t)}</div>
+ ${s.img?`<div class="pw"><img class="sp" src="${IMG(s.img)}" alt=""><span class="be">${s.e}</span></div>`:`<div class="pic">${s.e}</div>`}<div class="txt">${s.time?`<div class="time">${fmt(s.time)}</div>`:''}${esc(s.t)}${MENU_STEP[s.id]?`<br><button class="mini" style="margin-top:6px;padding:6px 12px" data-act="go" data-v="menu" data-a="${MENU_STEP[s.id]}">📜 See the menu</button>`:''}</div>
  <button class="tick" data-act="tick" data-k="${k}" data-id="${s.id}" aria-label="Done">✓</button></div>`}
 
 /* ---------- ROUTINES ---------- */
@@ -400,10 +405,23 @@ function eat(id){const td=tripDay();id=id||(TRIP.some(d=>d.id===td)?td:'fri');ar
   <p style="margin:4px 0 0"><b>🍽️ Dinner at 7pm</b> in the Osprey Arena, Central Conference Centre</p></div>
   <h3 class="white">🧒 Kids' corner: tap what you'd like!</h3><div class="bingo">${KIDS.map(card).join('')}</div>
   <h3 class="white" style="margin-top:16px">🍨 Puddings</h3><div class="bingo">${m.puds.map(card).join('')}</div>
-  <div class="card" style="margin-top:16px"><h3>For the grown-ups</h3>${m.more.map(s=>`<p><b>${esc(s[0])}:</b> ${esc(s[1])}</p>`).join('')}
-  <p class="muted">Allergies: tell the server before ordering.</p></div>`;
+  <div style="text-align:center;margin:16px 0"><button class="btn gold" style="font-size:1.2em;padding:16px 24px" data-act="go" data-v="menu" data-a="${id}">📜 See ${d.day}'s full dinner menu</button></div>`;
  else body+=`<div class="card"><h3>🚗 Home time</h3><p style="margin:0">Breakfast, then we drive home. Snacks in the car!</p></div>`;
  return head('What we\'re eating','🍽️')+`<div class="tabs">${TRIP.map(t=>`<button class="tab ${t.id===id?'on':''}" data-act="go" data-v="eat" data-a="${t.id}">${t.e} ${t.day}</button>`).join('')}</div>${body}`}
+/* Full dinner menu, one tab per evening */
+const MENU_STEP={f8:'fri',s7:'sat',u8:'sun'};
+function menu(id){const td=tripDay();id=MENU[id]?id:(MENU[td]?td:'fri');arg=id;const d=dayInfo(id),m=MENU[id];
+ const items=(h,e,list)=>`<div class="mnsec"><div class="mnh">${e} ${esc(h)}</div>${list.map(x=>`<div class="mni" data-act="say" data-say="${esc(x)}">${esc(x)}</div>`).join('')}</div>`;
+ const em={Starters:'🥣',Mains:'🍽️',Sides:'🥗','All served with':'🥔','Curry corner':'🍛','Scottish and British':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Burgers and hot dogs':'🍔',Fajitas:'🌮'};
+ return head('Dinner menus','📜')+`<div class="tabs">${TRIP.filter(t=>MENU[t.id]).map(t=>`<button class="tab ${t.id===id?'on':''}" data-act="go" data-v="menu" data-a="${t.id}">${t.e} ${t.day}</button>`).join('')}</div>
+ <div class="card mncard"><div style="text-align:center" data-act="say" data-say="${d.day} dinner. ${esc(m.name)}">
+ <div class="muted" style="letter-spacing:2px;text-transform:uppercase;font-size:13px">${d.day} dinner · 7pm · Osprey Arena</div>
+ <div class="script" style="font-size:40px;color:var(--green);line-height:1.1;margin:6px 0">${esc(m.name)}</div><div style="width:120px;height:3px;background:#c9a23a;margin:10px auto 2px;border-radius:2px"></div></div>
+ ${m.more.map(s=>items(s[0],em[s[0]]||'🍽️',s[1].split(' · '))).join('')}
+ ${items('Puddings','🍨',m.puds.map(p=>p[1]))}
+ ${items('Kids\' corner (every night)','🧒',KIDS.map(k=>k[1]))}
+ <p class="muted" style="text-align:center;margin-top:14px">Allergies: tell the server before ordering. Tap any dish to hear it.</p></div>
+ <div style="text-align:center;margin:12px 0"><button class="btn alt" data-act="go" data-v="eat" data-a="${id}">🧒 Pick my food for ${d.day}</button></div>`}
 
 /* ---------- WEATHER (forecast from Open-Meteo, no account needed; last forecast kept for no-signal) ---------- */
 const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=57.19&longitude=-3.83&current=temperature_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max&timezone=Europe%2FLondon&forecast_days=16';
