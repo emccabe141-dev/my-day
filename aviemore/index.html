@@ -259,6 +259,7 @@ let S=load();
 function load(){try{return Object.assign(base(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return base()}}
 function base(){return{name:'',sibs:[],colour:0,ticks:{},lists:{},bonus:0,feel:{},drive:200,journey:null,talk:true,sound:true}}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const both=()=>{const k=[S.name,...S.sibs].filter(Boolean);return k.length>1?k.slice(0,-1).join(', ')+' and '+k[k.length-1]:(k[0]||'')};
 (function readHash(){const h=decodeURIComponent((location.hash||'').slice(1)).trim();if(!h)return;
  const parts=h.split(',').map(x=>x.trim()).filter(Boolean);if(parts.length){S.name=parts[0];S.sibs=parts.slice(1);
  if(!localStorage.getItem(KEY)){let n=0;for(const c of S.name)n+=c.charCodeAt(0);S.colour=n%PALETTE.length}save()}
@@ -314,8 +315,8 @@ function home(){const td=tripDay();let top='';
  const fam=[['👩','Mummy'],['🧑','Toto'],['🧒',S.name],...S.sibs.map(s=>['🧒',s])];
  const tiles=[['plan','🗓️','What we\'re doing','grotto'],['road','🗺️','Our journey'],['eat','🍽️','What we\'re eating','breakfast'],['routine','🪥','My routines'],['pack','🧳','Packing'],['games','🚗','Car games'],
   ['hunt','🔎','Treasure hunt'],['weather','❄️','Weather'],['photos','📸','Take photos'],['story','📖','My story','panto']];
- return`<div class="heroimg" data-act="say" data-say="Welcome to Aviemore, ${esc(S.name)}!"><img src="img/resort.jpg" alt="Aviemore Resort in the snow">
- <div class="ov"><div class="w script">Welcome to</div><div class="n">${esc(S.name)}'s Aviemore Adventure</div><div>18 to 21 December 2026</div></div></div>
+ return`<div class="heroimg" data-act="say" data-say="Welcome to Aviemore, ${esc(both())}!"><img src="img/resort.jpg" alt="Aviemore Resort in the snow">
+ <div class="ov"><div class="w script">Welcome to</div><div class="n">${esc(both())}'s Aviemore Adventure</div><div>18 to 21 December 2026</div></div></div>
  <div class="ribbon"></div>
  <div class="hero">${top}</div>
  <div class="family">${fam.map(f=>`<div class="fam" data-act="say" data-say="${esc(f[1])}"><span>${f[0]}</span>${esc(f[1])}</div>`).join('')}</div>
@@ -513,7 +514,7 @@ async function openPhoto(id){const p=(await allPhotos()).find(x=>x.id==id);if(!p
 /* ============ STORY ============ */
 async function buildPages(){const ps=await allPhotos();const pages=[];
  const fam=['Mummy','Toto',S.name,...S.sibs];const who=fam.slice(0,-1).join(', ')+' and '+fam[fam.length-1];
- pages.push({h:`${S.name}'s Aviemore Adventure`,e:'🎄',p:`In December, ${who} went on a Santa Break to the Macdonald Aviemore Resort in the Highlands of Scotland.`,ph:ps.length?[Object.assign({},ps.find(x=>x.day!=='before')||ps[0],{caption:'',feel:''})]:[]});
+ pages.push({h:`${both()}'s Aviemore Adventure`,e:'🎄',p:`In December, ${who} went on a Santa Break to the Macdonald Aviemore Resort in the Highlands of Scotland.`,ph:ps.length?[Object.assign({},ps.find(x=>x.day!=='before')||ps[0],{caption:'',feel:''})]:[]});
  for(const o of ['before',...TRIP.map(d=>d.id),'after']){const d=dayInfo(o),phs=ps.filter(p=>p.day===o);let txt='';
   if(TRIP.some(t=>t.id===o)){const dn=x=>list(x).filter(s=>isT('plan:'+x,s.id)&&s.p).map(s=>s.p);const ins={fri:['f2','road'],mon:['m4','home']}[o],done=[];
    for(const s of list(o)){if(isT('plan:'+o,s.id)&&s.p)done.push(s.p);if(ins&&s.id===ins[0])done.push(...dn(ins[1]))}txt=done.length?done.join('. ')+'.':''}
@@ -539,8 +540,8 @@ const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result
 async function exportStory(){toast('💾 Making your story file...',3000);const pages=await buildPages();const data={};
  for(const pg of pages)for(const p of pg.ph)if(!data[p.id])data[p.id]=await toData(p.blob);
  const body=pages.map(pg=>`<section><h2>${pg.e} ${esc(pg.h)}</h2>${pg.p?`<p>${esc(pg.p)}</p>`:''}${pg.ph.map(p=>`<figure><img src="${data[p.id]}"><figcaption>${p.feel||''} ${esc(p.caption)}</figcaption></figure>`).join('')}</section>`).join('');
- const html=`<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.name)}'s Aviemore Adventure</title><style>body{font-family:Segoe UI,Roboto,Arial,sans-serif;background:#0f3b3a;margin:0;padding:16px}section{background:#fff;max-width:900px;margin:0 auto 16px;border-radius:20px;padding:20px}h2{margin-top:0;font-size:28px}p{font-size:21px;line-height:1.5}figure{margin:0 0 14px}img{width:100%;border-radius:14px}figcaption{font-size:18px;padding:4px}</style></head><body>${body}</body></html>`;
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=`${S.name} - Aviemore story.html`;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);toast('✅ Story saved to Downloads')}
+ const html=`<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(both())}'s Aviemore Adventure</title><style>body{font-family:Segoe UI,Roboto,Arial,sans-serif;background:#0f3b3a;margin:0;padding:16px}section{background:#fff;max-width:900px;margin:0 auto 16px;border-radius:20px;padding:20px}h2{margin-top:0;font-size:28px}p{font-size:21px;line-height:1.5}figure{margin:0 0 14px}img{width:100%;border-radius:14px}figcaption{font-size:18px;padding:4px}</style></head><body>${body}</body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=`${both()} - Aviemore story.html`;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);toast('✅ Story saved to Downloads')}
 
 /* ============ GROWN-UPS ============ */
 let edKey='fri';
@@ -575,7 +576,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'tick':{e.stopPropagation();const k=ds.k,id=ds.id;S.ticks[k]=S.ticks[k]||{};
   if(S.ticks[k][id]){delete S.ticks[k][id];save();render();break}
   S.ticks[k][id]=1;save();chime();const L=k.startsWith('plan:')?list(k.slice(5)):list(k.split(':')[0]);
-  if(L.every(s=>isT(k,s.id))){confetti();say('Well done '+S.name+'! All done!')}else say('Done!');render();break}
+  if(L.every(s=>isT(k,s.id))){confetti();say('Well done '+both()+'! All done!')}else say('Done!');render();break}
  case'packit':{const id=ds.id,k='pack';S.ticks[k]=S.ticks[k]||{};if(S.ticks[k][id]){delete S.ticks[k][id];save();render();break}
   S.ticks[k][id]=1;save();chime();say(ds.say+' is packed!');
   const r=t.getBoundingClientRect(),c=document.getElementById('case').getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.textContent=t.querySelector('.e').textContent;
