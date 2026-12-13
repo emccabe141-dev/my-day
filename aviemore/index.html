@@ -184,6 +184,13 @@ const DEF={
   L('r7','14:00','🔋','Car is charged! Back in the car','The car was charged and we got back in'),
   L('r8','','⛰️','Drive up through the mountains','We drove through the mountains'),
   L('r9','15:40','🏨','We are at the hotel in Aviemore!','We arrived at the hotel in Aviemore')],
+ home:[L('h1','11:00','👋','Say bye bye to the hotel. Seatbelts on!','We said bye bye to the hotel and set off home'),
+  L('h2','','⛰️','Drive down through the mountains','We drove back through the mountains'),
+  L('h3','12:40','🔌','Stop at Perth. Plug the car in to charge','We stopped in Perth again and plugged the car in'),
+  L('h4','','🍔','Walk to McDonald\'s for lunch','We had lunch at McDonald\'s again'),
+  L('h5','13:20','🔋','Car is charged! Back in the car','The car was charged and we got back in'),
+  L('h6','','🌉','Drive over the big bridge','We drove over the big bridge'),
+  L('h7','14:30','🏠','Home sweet home!','We got home')],
  fri:[L('f1','07:30','⏰','Wake up. Today we go to Aviemore after school!','We woke up very excited'),
   L('f2','','🎒','Go to school for the morning','We went to school in the morning'),
   L('f3','12:00','🚗','Home time! Long drive to Aviemore. Look at "Our journey"',''),
@@ -215,9 +222,9 @@ const DEF={
  mon:[L('m1','','⏰','Wake up in the hotel','We woke up for the last time in the hotel'),
   L('m2','08:00','🥞','Breakfast at our hotel','We had our last hotel breakfast','breakfast'),
   L('m3','','🧳','Pack our bags','We packed our bags'),
-  L('m4','','👋','Say bye bye to the hotel','We said bye bye to the hotel','resort'),
-  L('m5','','🚗','Drive home','We drove home'),
-  L('m6','','🏠','Home sweet home!','We got home'),
+  L('m4','','👋','Say bye bye to the hotel','','resort'),
+  L('m5','11:00','🚗','Long drive home. Look at "Our journey"',''),
+  L('m6','','🏠','Home sweet home!',''),
   L('m7','','📖','Watch my holiday story','')],
  am:[L('a1','','🚽','Toilet'),L('a2','','🧼','Wash my face and hands'),L('a3','','👕','Get dressed'),L('a4','','🥣','Breakfast'),L('a5','','🪥','Brush my teeth'),L('a6','','🧥','Shoes and coat on')],
  pm:[L('b1','','🛁','Bath or shower'),L('b2','','🌙','Pyjamas on'),L('b3','','🪥','Brush my teeth'),L('b4','','🚽','Toilet'),L('b5','','📖','Story time'),L('b6','','🧸','Cuddles'),L('b7','','😴','Lights off. Sleep tight!')],
@@ -330,13 +337,18 @@ function plan(id){const td=tripDay();id=id||(TRIP.some(d=>d.id===td)?td:'fri');a
  ${L.map((s,i)=>stepCard(k,s,i===nowI)).join('')}
  <div class="card"><h3>How was ${d.day}?</h3><div class="feel">${FEELS.map(f=>`<button class="${S.feel[id]===f?'on':''}" data-act="feel" data-id="${id}" data-f="${f}">${f}</button>`).join('')}</div></div>`}
 /* ---------- OUR JOURNEY (Friday drive) ---------- */
-function road(){const k='plan:road',L=list('road'),fri=tripDay()==='fri';const nowI=fri?L.findIndex(s=>!isT(k,s.id)):-1;
- const done=L.filter(s=>isT(k,s.id)).map(s=>s.id),charged=done.includes('r7'),plugged=done.includes('r4'); return head('Our journey','🗺️')+`<div class="card" style="text-align:center" data-act="say" data-say="Friday. After school we drive to Aviemore. We stop in Perth to charge the car and have lunch at McDonald's.">
- <div style="font-size:40px">🏫 ➜ 🔌🍔 ➜ 🏨</div>
- <h3 style="margin:6px 0">School ➜ Perth ➜ Aviemore</h3>
- <p class="muted" style="margin:4px 0">Friday 18 December · about 155 miles · one stop to charge the car and have lunch</p>
+function road(id){const td=tripDay();id=id==='home'||id==='road'?id:(td==='mon'||td==='after'?'home':'road');arg=id;
+ const back=id==='home',k='plan:'+id,L=list(id),today=td===(back?'mon':'fri');const nowI=today?L.findIndex(s=>!isT(k,s.id)):-1;
+ const done=L.filter(s=>isT(k,s.id)).map(s=>s.id),charged=done.includes(back?'h5':'r7'),plugged=done.includes(back?'h3':'r4');
+ const info=back?['Monday. We drive home. We stop in Perth to charge the car and have lunch at McDonald\'s, then go home.','🏨 ➜ 🔌🍔 ➜ 🏠','Aviemore ➜ Perth ➜ Home','Monday 21 December','ready to go']
+  :['Friday. After school we drive to Aviemore. We stop in Perth to charge the car and have lunch at McDonald\'s.','🏫 ➜ 🔌🍔 ➜ 🏨','School ➜ Perth ➜ Aviemore','Friday 18 December','full (100%)'];
+ return head('Our journey','🗺️')+`<div class="tabs"><button class="tab ${back?'':'on'}" data-act="go" data-v="road" data-a="road">🚗 Friday: going</button><button class="tab ${back?'on':''}" data-act="go" data-v="road" data-a="home">🏠 Monday: home</button></div>
+ <div class="card" style="text-align:center" data-act="say" data-say="${esc(info[0])}">
+ <div style="font-size:40px">${info[1]}</div>
+ <h3 style="margin:6px 0">${info[2]}</h3>
+ <p class="muted" style="margin:4px 0">${info[3]} · about 155 miles · one stop to charge the car and have lunch</p>
  <div class="row" style="justify-content:center;gap:8px;margin-top:8px">
- <span class="mini" style="padding:8px 12px;background:#e8f7ee;color:#164">🔋 ${plugged&&!charged?'Charging…':'Car battery: '+(charged?'charged up again!':'full (100%)')}</span></div></div>
+ <span class="mini" style="padding:8px 12px;background:#e8f7ee;color:#164">🔋 ${plugged&&!charged?'Charging…':'Car battery: '+(charged?'charged up again!':info[4])}</span></div></div>
  ${progress(k,L)}
  ${L.map((s,i)=>stepCard(k,s,i===nowI)).join('')}
  <div class="row" style="justify-content:center;margin:12px 0">
@@ -504,7 +516,8 @@ async function buildPages(){const ps=await allPhotos();const pages=[];
  const fam=['Mummy','Toto',S.name,...S.sibs];const who=fam.slice(0,-1).join(', ')+' and '+fam[fam.length-1];
  pages.push({h:`${S.name}'s Aviemore Adventure`,e:'🎄',p:`In December, ${who} went on a Santa Break to the Macdonald Aviemore Resort in the Highlands of Scotland.`,ph:ps.length?[Object.assign({},ps.find(x=>x.day!=='before')||ps[0],{caption:'',feel:''})]:[]});
  for(const o of ['before',...TRIP.map(d=>d.id),'after']){const d=dayInfo(o),phs=ps.filter(p=>p.day===o);let txt='';
-  if(TRIP.some(t=>t.id===o)){const dn=x=>list(x).filter(s=>isT('plan:'+x,s.id)&&s.p).map(s=>s.p);const done=o==='fri'?[...dn('fri').slice(0,2),...dn('road'),...dn('fri').slice(2)]:dn(o);txt=done.length?done.join('. ')+'.':''}
+  if(TRIP.some(t=>t.id===o)){const dn=x=>list(x).filter(s=>isT('plan:'+x,s.id)&&s.p).map(s=>s.p);const ins={fri:['f2','road'],mon:['m4','home']}[o],done=[];
+   for(const s of list(o)){if(isT('plan:'+o,s.id)&&s.p)done.push(s.p);if(ins&&s.id===ins[0])done.push(...dn(ins[1]))}txt=done.length?done.join('. ')+'.':''}
   if(S.picks&&S.picks[o]&&S.picks[o].length)txt+=` For dinner I picked ${S.picks[o].map(x=>[...x][0]).join(' ')}.`;
   if(S.wxd&&S.wxd[o]&&S.wxd[o].length)txt+=` The weather was ${S.wxd[o].join(' ')}.`;
   if(S.feel[o])txt+=` I felt ${S.feel[o]}`;
@@ -532,7 +545,7 @@ async function exportStory(){toast('💾 Making your story file...',3000);const 
 
 /* ============ GROWN-UPS ============ */
 let edKey='fri';
-function grown(){const keys=[...TRIP.map(d=>[d.id,d.e+' '+d.day]),['am','☀️ Morning'],['pm','🌙 Bedtime'],['pack','🧳 Packing'],['road','🚗 Journey']];const L=list(edKey),hasT=TRIP.some(d=>d.id===edKey)||edKey==='road';
+function grown(){const keys=[...TRIP.map(d=>[d.id,d.e+' '+d.day]),['am','☀️ Morning'],['pm','🌙 Bedtime'],['pack','🧳 Packing'],['road','🚗 Journey there'],['home','🏠 Journey home']];const L=list(edKey),hasT=TRIP.some(d=>d.id===edKey)||edKey==='road'||edKey==='home';
  const out=head('Grown-ups','⚙️')+`<div class="card"><h3>Child</h3><div class="row"><input type="text" id="gname" value="${esc([S.name,...S.sibs].join(', '))}" style="flex:1"><button class="btn" data-act="gsave">Save</button></div>
  <p class="muted">First name is this tablet's child; any others are the siblings shown on the home screen.</p>
  <div class="row">${PALETTE.map((p,i)=>`<button class="mini" data-act="colour" data-i="${i}" style="background:${p[0]};width:52px;height:52px;border:${S.colour===i?'4px solid #000':'0'}"></button>`).join('')}</div></div>
