@@ -160,6 +160,77 @@ h3{margin:4px 0 10px;font-size:24px}
 .mnh{font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:1.5px;font-size:.95em;border-bottom:1px solid #e2d6b5;padding-bottom:6px;margin:0 auto 6px;max-width:420px}
 .mni{padding:7px 4px;cursor:pointer;border-radius:10px}
 .mni:active{background:#f3ead2}
+button,.tile{touch-action:manipulation}
+.gturn{text-align:center;font-size:24px;font-weight:800;margin:4px 0 10px;min-height:32px}
+.gbar{display:flex;justify-content:space-between;gap:10px;font-size:22px;font-weight:800;margin-bottom:8px;flex-wrap:wrap}
+.btn:disabled{opacity:.45}
+.pbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.pl{display:flex;align-items:center;gap:8px;border:4px solid transparent;border-radius:20px;padding:8px 12px;color:#fff;font:inherit;font-size:21px;cursor:pointer;opacity:.75;min-height:60px}
+.pl span{font-size:30px}.pl b{flex:1;text-align:left}.pl i{font-style:normal;font-weight:900;font-size:28px}
+.pl.p0{background:#b93636}.pl.p1{background:#2563b8}.pl.on{border-color:var(--gold);opacity:1;transform:scale(1.02)}
+.oxb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,58vh,480px);margin:0 auto}
+.oxc{aspect-ratio:1;border:0;border-radius:22px;background:var(--cream);font-size:min(17vw,76px);padding:0;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.oxc.win{background:#ffe9a8;animation:pop .5s 3}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;background:#1f5fae;border-radius:22px;padding:12px;width:min(100%,66vh,600px);margin:0 auto;box-shadow:0 8px 0 #153f75;overflow:hidden}
+.c4c{aspect-ratio:1;border:0;border-radius:50%;background:#0b2d57;padding:0;cursor:pointer;position:relative}
+.disc{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(7vw,42px)}
+.d0{background:#e04848}.d1{background:#ffd54a}.disc.drop{animation:drop .45s ease-in}
+.c4c.win .disc{outline:5px solid #fff;animation:pop .5s 3}
+@keyframes drop{from{transform:translateY(calc(var(--r)*-112%))}}
+.slb{position:relative;display:grid;grid-template-columns:repeat(6,1fr);width:min(100%,60vh,560px);margin:0 auto;border-radius:18px;overflow:hidden;border:6px solid var(--gold)}
+.slc{aspect-ratio:1;background:#f4faff;position:relative}.slc.a{background:#d3e8f8}
+.slc small{position:absolute;left:5px;top:2px;font-size:15px;font-weight:800;color:#49637a}
+.slc em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:min(9vw,44px)}
+.slb svg{position:absolute;inset:0;width:100%;height:100%}
+.lf{stroke:#8a5a00;stroke-width:.16}.lf2{stroke:#ffcf5a;stroke-width:.1;stroke-dasharray:.12 .1}
+.sd{stroke:#1f6fc4;stroke-width:.22;stroke-linecap:round}.sd2{stroke:#8fd0ff;stroke-width:.1;stroke-linecap:round}
+.slp{position:absolute;width:7.4%;height:7.4%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(5.4vw,28px);border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.5);box-sizing:content-box}
+.slp.p0{background:#e04848}.slp.p1{background:#2f80ed}
+.die{font-size:74px;line-height:1;color:#fff;min-width:74px;text-align:center}
+.tug{position:relative;height:min(68vh,640px);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;touch-action:none}
+.tz{flex:1;border:0;color:#fff;font:inherit;font-size:26px;touch-action:none;cursor:pointer}.tz b{font-size:36px}
+.t1{background:linear-gradient(#1c4d92,#4f94e8)}.t1 span{display:block;transform:rotate(180deg) translateY(-30px)}.t0{background:linear-gradient(#e86a6a,#a32c2c)}.t0 span{display:block;transform:translateY(30px)}
+.tz:active{filter:brightness(1.2)}
+.tl{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,#fff 0 16px,transparent 16px 32px);pointer-events:none}
+#tball{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:120px;line-height:1;transition:transform .08s}
+.tcount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}
+.cn{font-size:120px;font-weight:900;color:#fff;text-shadow:0 4px 12px #000}
+.mem{width:min(100%,66vh)}.mc{padding:0;font-size:min(11vw,48px)}.mc:not(.up):not(.got){color:#fff}
+.mc.w0{outline:5px solid #e04848}.mc.w1{outline:5px solid #2f80ed}
+.field{position:relative;height:min(66vh,640px);border-radius:24px;overflow:hidden;background:linear-gradient(#12295c,#4a7fc1 75%,#fff 92%);touch-action:none}
+.gov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:24px;font-weight:700;background:rgba(6,24,50,.55);padding:16px;line-height:1.6}
+.gov p{margin:0 0 16px}
+.sleigh{position:absolute;left:50%;bottom:14px;font-size:84px;line-height:1;transform:translateX(-50%);pointer-events:none;z-index:2}
+.fallit{position:absolute;top:0;font-size:50px;line-height:1;pointer-events:none;will-change:transform}
+.gpop{position:absolute;bottom:110px;transform:translateX(-50%);font-size:34px;font-weight:900;color:#fff;text-shadow:0 2px 4px #000;animation:gpop .7s forwards;pointer-events:none;z-index:3}
+@keyframes gpop{to{transform:translate(-50%,-60px);opacity:0}}
+.holes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;padding:12px}
+.hole{position:relative;border:0;background:none;overflow:hidden;touch-action:none;cursor:pointer;padding:0}
+.hole::before{content:"";position:absolute;left:8%;right:8%;bottom:2%;height:34%;background:#0c2348;border-radius:50%}
+.hole::after{content:"";position:absolute;left:3%;right:3%;bottom:-8%;height:26%;background:#fff;border-radius:45% 45% 0 0}
+.hole span{position:absolute;left:50%;bottom:12%;font-size:min(20vw,96px);line-height:1;transform:translate(-50%,130%);transition:transform .14s}
+.hole.up span{transform:translate(-50%,0)}
+.digb{position:relative;width:min(86vw,46vh,420px);aspect-ratio:1;margin:0 auto;border-radius:24px;overflow:hidden;background:#7fb98f;border:6px solid #fff}
+.digb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(50vw,27vh,240px);line-height:1}
+.digb canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .5s}
+.bells{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,58vh,500px);margin:0 auto}
+.bel{aspect-ratio:1;border:0;border-radius:30px;background:var(--c);font-size:min(22vw,100px);opacity:.6;cursor:pointer;transition:.1s}
+.bel.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 0 8px #fff,0 0 40px var(--c)}
+.smst{position:relative;height:min(52vh,480px);border-radius:24px;overflow:hidden;background:linear-gradient(#1b3f78,#8cbdea)}
+.smst svg{width:100%;height:100%;display:block}
+.stk{position:absolute;transform:translate(-50%,-50%);line-height:1;touch-action:none;cursor:grab}.stk.sel{filter:drop-shadow(0 0 6px #ffd54a)}
+.smtray{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.smtray button{font-size:38px;border:0;border-radius:16px;background:var(--cream);padding:8px 0;cursor:pointer}
+.mz{display:block;width:min(100%,56vh,560px);margin:0 auto;border-radius:12px;touch-action:none}
+.pad{text-align:center;margin-top:10px}.pad button{font-size:34px;width:76px;height:64px;border:0;border-radius:18px;background:var(--cream);margin:4px;cursor:pointer}
+.wyg{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.wor{align-self:center;color:#fff;font-size:28px;font-weight:900}
+.wyo{border:0;border-radius:28px;color:#fff;font:inherit;font-size:26px;font-weight:800;padding:20px 12px;min-height:300px;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.wyo:active{transform:translateY(4px)}
+.wyo span{display:block;font-size:100px;line-height:1.2}.wyo b{display:block;min-height:34px;font-size:24px;margin-top:8px}.w0.wyo{background:#b93636}.w1.wyo{background:#2563b8}
+.actc{width:100%;min-height:230px;border:0;border-radius:24px;background:var(--k);color:#fff;font:inherit;font-size:28px;font-weight:800;cursor:pointer;padding:14px}.actc span{display:block;font-size:96px;line-height:1.2}
+@media (max-width:600px){.wyg{grid-template-columns:1fr}.wor{justify-self:center}.wyo{min-height:150px;font-size:22px}.wyo span{font-size:60px}.pl{font-size:18px}.gturn{font-size:20px}}
+@media (orientation:landscape) and (min-width:800px){.mem{grid-template-columns:repeat(var(--n),1fr);width:100%;max-width:1000px}.mz{width:min(100%,46vh)}.slb{width:min(100%,54vh)}.smst{height:42vh}}
 @media (max-width:600px){body{font-size:18px}.tile{min-height:130px}.tile .e{font-size:48px}.nn .e{font-size:56px}.step .pic{font-size:42px;width:56px}.step .txt{font-size:19px}.camrow{grid-template-columns:1fr}.ed{grid-template-columns:52px 92px 1fr auto}}
 </style>
 </head>
@@ -302,20 +373,24 @@ try{history.scrollRestoration='manual'}catch(e){}
 if(history.state&&history.state.v&&history.state.v!=='grown'){view=history.state.v;arg=history.state.a;depth=history.state.d||0}
 else{depth=(history.state&&history.state.d)||0;history.replaceState({v:'home',d:depth},'')}
 function show(v,a,y){view=v;arg=a;window.speechSynthesis&&speechSynthesis.cancel();render();window.scrollTo(0,y||0)}
+/* Home steps back one entry at a time, checking each, so it can never go past the app's first screen. */
+let unwind=false;
 function go(v,a){
- if(v==='home'){const n=depth;depth=0;show('home');if(n)history.go(-n);return}
+ if(v==='home'){const n=depth;depth=0;show('home');if(n){unwind=true;history.back()}return}
+ if(unwind){unwind=false;depth=(history.state&&history.state.d)||0}
  if(v===view)history.replaceState({v,a,d:depth},'');
  else{history.replaceState({v:view,a:arg,d:depth,y:window.scrollY},'');depth++;history.pushState({v,a,d:depth},'')}
  show(v,a)}
 function back(){if(depth>0)history.back();else show('home')}
 window.addEventListener('popstate',e=>{
+ if(unwind){if(e.state&&e.state.d>0)history.back();else unwind=false;return}
  const open=document.querySelector('.modal #pdone')||document.querySelector('.show #sx');
  if(open&&!(e.state&&e.state.d>depth)){depth=((e.state&&e.state.d)||0)+1;history.pushState({v:view,a:arg,d:depth},'');open.click();return}
  const s=e.state||{v:'home',d:0};depth=s.d||0;show(s.v||'home',s.a,s.y)});
 function head(title,e){return`<header><button class="hbtn" data-act="back" aria-label="Back">⬅️</button><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1></header>`}
 function render(){const a=document.getElementById('app');
  if(!S.name&&view!=='grown'){a.innerHTML=setupView();return}
- const V={home,plan,road,menu,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,weather,eat,photos,story,grown}[view]||home;
+ const V={home,plan,road,menu,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,pairs,oxo,four,slides,tug,presents,elves,dig,bells,snowman,maze,act,hunt,weather,eat,photos,story,grown}[view]||home;
  const out=V(arg);if(typeof out==='string')a.innerHTML=out}
 
 function setupView(){return`<div class="hero"><div class="t">🎄 Aviemore Adventure 🎄</div><div class="s">Who is this tablet for?</div></div>
@@ -328,7 +403,7 @@ function home(){const td=tripDay();let top='';
  else if(td==='after'){top=`<div class="count" data-act="go" data-v="story">📖 Watch my holiday story!</div>`}
  else{const d=dayInfo(td);top=`<div class="s">Today is ${d.day}: ${esc(d.title)}</div>`+nowNext(td)}
  const fam=[['👩','Mummy'],['🧑','Toto'],['🧒',S.name],...S.sibs.map(s=>['🧒',s])];
- const tiles=[['plan','🗓️','What we\'re doing','grotto'],['road','🗺️','Our journey'],['eat','🍽️','What we\'re eating','breakfast'],['routine','🪥','My routines'],['pack','🧳','Packing'],['games','🚗','Car games'],
+ const tiles=[['plan','🗓️','What we\'re doing','grotto'],['road','🗺️','Our journey'],['eat','🍽️','What we\'re eating','breakfast'],['routine','🪥','My routines'],['pack','🧳','Packing'],['games','🎲','Games'],
   ['hunt','🔎','Treasure hunt'],['weather','❄️','Weather'],['photos','📸','Take photos'],['story','📖','My story','panto']];
  return`<div class="heroimg" data-act="say" data-say="Welcome to Aviemore, ${esc(both())}!"><img src="img/resort.jpg" alt="Aviemore Resort in the snow">
  <div class="ov"><div class="w script">Welcome to</div><div class="n">${esc(both())}'s Aviemore Adventure</div><div>18 to 21 December 2026</div></div></div>
@@ -367,7 +442,7 @@ function road(id){const td=tripDay();id=id==='home'||id==='road'?id:(td==='mon'|
  ${progress(k,L)}
  ${L.map((s,i)=>stepCard(k,s,i===nowI)).join('')}
  <div class="row" style="justify-content:center;margin:12px 0">
- <button class="btn" data-act="go" data-v="journey">🛣️ Are we nearly there?</button><button class="btn alt" data-act="go" data-v="games">🎲 Car games</button></div>`}
+ <button class="btn" data-act="go" data-v="journey">🛣️ Are we nearly there?</button><button class="btn alt" data-act="go" data-v="games">🎲 Games</button></div>`}
 function progress(k,L){const n=L.filter(s=>isT(k,s.id)).length;return`<div class="bar"><i style="width:${L.length?n/L.length*100:0}%"></i></div>`}
 function mealLink(k,s){const day=k.startsWith('plan:')?k.slice(5):'';if(!TRIP.some(t=>t.id===day))return null;
  if(/^Dinner/i.test(s.t))return MENU[day]?['menu',day,'📜 Tap to see the menu']:null;
@@ -461,8 +536,6 @@ function diaryCard(){S.wxd=S.wxd||{};const td=tripDay();const id=TRIP.some(d=>d.
  <div class="tabs">${TRIP.map(t=>`<button class="tab ${t.id===id?'on':''}" style="${t.id===id?'background:var(--k);color:#fff':'background:#e8e2d6;color:#234'}" data-act="wxday" data-id="${t.id}">${t.day}</button>`).join('')}</div>
  <div class="diary">${DIARY.map(w=>`<button class="${(S.wxd[id]||[]).includes(w[0])?'on':''}" data-act="wxtick" data-id="${id}" data-w="${w[0]}" data-say="${w[1]}">${w[0]}<small>${w[1]}</small></button>`).join('')}</div></div>`}
 
-function games(){const g=[['journey','🛣️','Are we nearly there?'],['spot','👀','Car treasure hunt'],['ispy','🔍','I spy'],['wyr','🤔','Would you rather'],['jokes','🤣','Christmas jokes'],['memory','🃏','Memory match']];
- return head('Car games','🚗')+`<div class="grid">${g.map(t=>`<button class="tile" data-act="go" data-v="${t[0]}"><span class="e">${t[1]}</span>${t[2]}</button>`).join('')}</div>`}
 function spot(){const k='spot:'+(tripDay()==='mon'||tripDay()==='after'?'home':'there'),n=SPOT.filter(h=>isT(k,h[0])).length;
  return head('Car treasure hunt','👀')+`<div class="white" style="margin-bottom:8px">Look out of the window. Tap it when you see it! <b>${n} of ${SPOT.length}</b></div>${progress(k,SPOT.map(h=>({id:h[0]})))}
  <div class="bingo">${SPOT.map(h=>`<button class="bi ${isT(k,h[0])?'on':''}" data-act="bingo" data-k="${k}" data-id="${h[0]}" data-say="${esc(h[2])}"><span class="e">${h[1]}</span>${esc(h[2])}</button>`).join('')}</div>
@@ -493,17 +566,241 @@ function mapUrl(back){const home=S.journey?back:now()>=new Date('2026-12-21T00:0
  return'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent('Macdonald Aviemore Resort, Aviemore PH22 1PN')}
 function nearly(left){if(left==null)return'';if(left<=10)return'Nearly there! Just a few more minutes!';if(left<60)return`About ${left} minutes to go!`;
  const h=Math.floor(left/60),m=left%60;return`About ${h} hour${h>1?'s':''}${m>=15?` and ${m} minutes`:''} to go!`}
-let wyrI=0,jokeI=0,jokeShow=false;
-function wyr(){return head('Would you rather','🤔')+`<div class="card"><div class="joke">${esc(WYR[wyrI%WYR.length])}</div>
- <div class="row" style="justify-content:center"><button class="btn alt" data-act="sayq">🔊 Read it</button><button class="btn" data-act="wyrnext">➡️ Next one</button></div></div>
- <p class="white muted" style="color:#cfe">Everyone picks one, then says why!</p>`}
+let jokeI=0,jokeShow=false;
 function jokes(){const j=JOKES[jokeI%JOKES.length];return head('Christmas jokes','🤣')+`<div class="card"><div class="joke">${esc(j[0])}</div><div class="ans">${jokeShow?esc(j[1]):''}</div>
  <div class="row" style="justify-content:center">${jokeShow?`<button class="btn" data-act="jokenext">➡️ Next joke</button>`:`<button class="btn gold" data-act="jokeshow">🎁 Tell me!</button>`}<button class="btn alt" data-act="sayq">🔊 Read it</button></div></div>`}
-let mem=null;
-function newMem(){const e=['🎅','🦌','⛄','🎄','🎁','⭐','🧝','🍪'];const d=[...e,...e].sort(()=>Math.random()-.5);mem={cards:d,up:[],got:[],moves:0,lock:false}}
-function memory(){if(!mem)newMem();return head('Memory match','🃏')+`<div class="white" style="text-align:center;margin-bottom:10px">Find the pairs! Turns: ${mem.moves}</div>
- <div class="mem">${mem.cards.map((c,i)=>`<button class="mc ${mem.got.includes(i)?'got':mem.up.includes(i)?'up':''}" data-act="mem" data-i="${i}">${c}</button>`).join('')}</div>
- <p style="text-align:center"><button class="btn alt" data-act="memnew">🔄 New game</button></p>`}
+/* ============ GAMES ============ */
+const GAMES=[['👫 Two player games',[['oxo','❌','Noughts and crosses'],['four','🔴','Connect 4'],['slides','🎢','Slides and ski lifts'],['tug','☃️','Snowball push'],['pairs','🃏','Pairs battle']]],
+ ['🎄 Holiday games',[['presents','🎁','Catch the presents'],['elves','🧝','Cheeky elves'],['dig','❄️','Under the snow'],['bells','🔔','Santa\'s bells'],['snowman','⛄','Build a snowman'],['maze','🎅','Santa\'s maze'],['memory','🃏','Memory match']]],
+ ['🚗 Games for the car',[['ispy','🔍','I spy'],['wyr','🤔','Would you rather'],['act','🎭','Act it out'],['spot','👀','Car treasure hunt'],['jokes','🤣','Christmas jokes'],['journey','🛣️','Are we nearly there?']]]];
+function games(){return head('Games','🎲')+GAMES.map(s=>`<h3 class="white">${s[0]}</h3><div class="grid" style="margin-bottom:20px">${s[1].map(t=>`<button class="tile" data-act="go" data-v="${t[0]}"><span class="e">${t[1]}</span>${t[2]}</button>`).join('')}</div>`).join('')}
+const GA={};/* game actions, called from the click handler */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=n=>Math.floor(Math.random()*n);
+const mix=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=rnd(i+1);[l[i],l[j]]=[l[j],l[i]]}return l};
+const redraw=v=>{if(view===v)render()};
+const sayIn=(v,t)=>{if(view===v)say(t)};
+const cheerIn=v=>{if(view===v)confetti()};
+function tone(f,ms){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.start(t);o.stop(t+ms/1000+.05)}catch(e){}}
+
+/* Who is playing. Tap a name to swap to somebody else. "Tablet" plays by itself. */
+const TAB='Tablet';
+const people=()=>[...new Set([S.name,...S.sibs,'Mummy','Toto'].filter(Boolean))];
+function players(ai){const all=people();let[a,b]=S.pl||[];if(!all.includes(a))a=all[0];
+ if(b===TAB?!ai:(!all.includes(b)||b===a))b=all.find(x=>x!==a);return[a,b]}
+const robot=i=>i===1&&players(true)[1]===TAB;
+function pbar(ai,turn,sc,ic){const p=players(ai);return`<div class="pbar">${[0,1].map(i=>`<button class="pl p${i} ${turn===i?'on':''}" data-act="gpl" data-i="${i}" data-ai="${ai?1:''}"><span>${ic[i]}</span><b>${esc(p[i])}</b><i>${sc[i]}</i></button>`).join('')}</div>`}
+const tip=t=>`<p class="white" style="color:#cfe;text-align:center;font-size:17px;margin:10px 0">${t}</p>`;
+const wonBox=(t,act)=>`<div class="card" style="text-align:center;margin-top:12px"><div class="big">${t}</div><p style="margin:12px 0 0"><button class="btn" data-act="${act}">🔄 Play again</button></p></div>`;
+const turnTxt=(n)=>n===TAB?'The tablet is thinking...':`${esc(n)}'s turn`;
+const winTxt=n=>n===TAB?'The tablet wins this time!':n+' wins!';
+GA.gpl=ds=>{const ai=!!ds.ai,i=+ds.i,p=players(ai),all=people().filter(x=>x!==p[1-i]);if(ai&&i===1)all.push(TAB);
+ p[i]=all[(all.indexOf(p[i])+1)%all.length];S.pl=p;save();render();say(p[i]);if(view==='oxo')oxoBot();if(view==='four')fourBot();if(view==='slides')slidesBot()};
+
+/* ---- Noughts and crosses ---- */
+const OXL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],OXI=['❌','⭕'];
+let ox=null,oxSc=[0,0],oxFirst=0;
+const oxLine=b=>OXL.find(l=>b[l[0]]!==-1&&b[l[0]]===b[l[1]]&&b[l[0]]===b[l[2]]);
+function oxNew(){ox={b:Array(9).fill(-1),t:oxFirst,end:null,line:[],busy:false};oxFirst=1-oxFirst}
+function oxo(){if(!ox)oxNew();setTimeout(oxoBot,0);const p=players(true);return head('Noughts and crosses','❌')+pbar(true,ox.end?-1:ox.t,oxSc,OXI)
+ +`<div class="white gturn">${ox.end||turnTxt(p[ox.t])}</div><div class="oxb">${ox.b.map((c,i)=>`<button class="oxc ${ox.line.includes(i)?'win':''}" data-act="ox" data-i="${i}" aria-label="Square ${i+1}${c>=0?' '+['cross','nought'][c]:''}">${c>=0?OXI[c]:''}</button>`).join('')}</div>`
+ +(ox.end?wonBox(esc(ox.end),'oxnew'):tip('Get 3 in a row to win. Tap a name to change who is playing, or to play against the tablet.'))}
+function oxPlay(i){if(ox.end||ox.b[i]!==-1)return;ox.b[i]=ox.t;const l=oxLine(ox.b),n=players(true)[ox.t];
+ if(l){ox.line=l;ox.end=winTxt(n);oxSc[ox.t]++;redraw('oxo');cheerIn('oxo');sayIn('oxo',ox.end);return}
+ if(!ox.b.includes(-1)){ox.end="It's a draw! Well played!";redraw('oxo');sayIn('oxo',ox.end);return}
+ ox.t=1-ox.t;if(view==='oxo')tone(ox.t?660:520,150);redraw('oxo');oxoBot()}
+function oxoBot(){if(!ox||ox.end||ox.busy||!robot(ox.t))return;const g=ox;g.busy=true;setTimeout(()=>{g.busy=false;if(g!==ox||ox.end||!robot(ox.t))return;
+ const free=ox.b.map((c,i)=>c===-1?i:-1).filter(i=>i>=0),hit=w=>free.find(i=>{const b=ox.b.slice();b[i]=w;return oxLine(b)});
+ let m=hit(1);if(m==null&&Math.random()<.65)m=hit(0);if(m==null)m=free[rnd(free.length)];oxPlay(m)},800)}
+GA.ox=ds=>{if(!robot(ox.t))oxPlay(+ds.i)};
+GA.oxnew=()=>{oxNew();render();oxoBot()};
+
+/* ---- Connect 4 ---- */
+let c4=null,c4Sc=[0,0],c4First=0;const C4I=['🎅','⛄'];
+function c4New(){c4={b:Array(42).fill(-1),t:c4First,end:null,line:[],last:-1,busy:false};c4First=1-c4First}
+function c4Line(b){for(let r=0;r<6;r++)for(let c=0;c<7;c++){const w=b[r*7+c];if(w<0)continue;
+ for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const l=[0,1,2,3].map(k=>[r+dr*k,c+dc*k]);if(l.every(([y,x])=>y<6&&x>=0&&x<7&&b[y*7+x]===w))return l.map(([y,x])=>y*7+x)}}return null}
+const c4Row=(b,c)=>{for(let r=5;r>=0;r--)if(b[r*7+c]<0)return r;return-1};
+function four(){if(!c4)c4New();setTimeout(fourBot,0);const p=players(true),last=c4.last;c4.last=-1;return head('Connect 4','🔴')+pbar(true,c4.end?-1:c4.t,c4Sc,C4I)
+ +`<div class="white gturn">${c4.end||turnTxt(p[c4.t])}</div><div class="c4">${c4.b.map((w,i)=>`<button class="c4c ${c4.line.includes(i)?'win':''}" data-act="c4" data-c="${i%7}" aria-label="Column ${i%7+1}">${w>=0?`<span class="disc d${w} ${i===last?'drop':''}" style="--r:${Math.floor(i/7)+1}">${C4I[w]}</span>`:''}</button>`).join('')}</div>`
+ +(c4.end?wonBox(esc(c4.end),'c4new'):tip('Tap a column to drop your piece. Get 4 in a row: across, up or diagonal!'))}
+function c4Play(c){const r=c4Row(c4.b,c);if(c4.end||r<0)return;const i=r*7+c;c4.b[i]=c4.t;c4.last=i;const l=c4Line(c4.b);
+ if(l){c4.line=l;c4.end=winTxt(players(true)[c4.t]);c4Sc[c4.t]++;redraw('four');cheerIn('four');sayIn('four',c4.end);return}
+ if(!c4.b.includes(-1)){c4.end="It's a draw! Well played!";redraw('four');sayIn('four',c4.end);return}
+ c4.t=1-c4.t;if(view==='four')tone(c4.t?440:350,180);redraw('four');fourBot()}
+function fourBot(){if(!c4||c4.end||c4.busy||!robot(c4.t))return;const g=c4;g.busy=true;setTimeout(()=>{g.busy=false;if(g!==c4||c4.end||!robot(c4.t))return;
+ const free=[0,1,2,3,4,5,6].filter(c=>c4Row(c4.b,c)>=0),hit=w=>free.find(c=>{const b=c4.b.slice();b[c4Row(b,c)*7+c]=w;return c4Line(b)});
+ let m=hit(1);if(m==null&&Math.random()<.75)m=hit(0);if(m==null){const near=[2,3,4].filter(c=>free.includes(c));m=near.length&&Math.random()<.6?near[rnd(near.length)]:free[rnd(free.length)]}c4Play(m)},900)}
+GA.c4=ds=>{if(!robot(c4.t))c4Play(+ds.c)};
+GA.c4new=()=>{c4New();render();fourBot()};
+
+/* ---- Slides and ski lifts (snakes and ladders) ---- */
+const LIFT={4:14,9:21,17:29},SLIDE={19:7,26:12,34:22},SLI=['🛷','⛷️'],DIE=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+let sl=null,slSc=[0,0];
+const slXY=n=>{const r=Math.floor((n-1)/6),c=(n-1)%6;return[r%2?5-c:c,5-r]};
+function slNew(){sl={p:[1,1],t:0,die:0,busy:false,end:null,msg:''}}
+function slides(){if(!sl)slNew();setTimeout(slidesBot,0);const p=players(true);let cells='';for(let y=0;y<6;y++)for(let x=0;x<6;x++){const r=5-y,n=r*6+(r%2?5-x:x)+1;
+  cells+=`<div class="slc ${(x+y)%2?'a':''}"><small>${n===36?'':n}</small>${n===36?'<em>🏨</em>':n===1?'<em>🚗</em>':''}</div>`}
+ const line=(a,b,cl)=>{const[x1,y1]=slXY(+a),[x2,y2]=slXY(b);return`<line x1="${x1+.5}" y1="${y1+.5}" x2="${x2+.5}" y2="${y2+.5}" class="${cl}"/>`};
+ const ends=(m,e)=>Object.keys(m).map(a=>{const[x,y]=slXY(+a);return`<text x="${x+.5}" y="${y+.62}" font-size=".4" text-anchor="middle">${e}</text>`}).join('');
+ return head('Slides and ski lifts','🎢')+pbar(true,sl.end?-1:sl.t,slSc,SLI)+`<div class="white gturn">${esc(sl.end||sl.msg||'')||turnTxt(p[sl.t]).replace('thinking','rolling')}</div>
+ <div class="slb">${cells}<svg viewBox="0 0 6 6">${Object.entries(LIFT).map(([a,b])=>line(a,b,'lf')+line(a,b,'lf2')).join('')}${Object.entries(SLIDE).map(([a,b])=>line(a,b,'sd')+line(a,b,'sd2')).join('')}${ends(LIFT,'🚡')}${ends(SLIDE,'🛝')}</svg>
+ ${[0,1].map(i=>{const[x,y]=slXY(sl.p[i]);return`<div class="slp p${i}" style="left:${(x+(i?.47:.02))/6*100}%;top:${(y+.4)/6*100}%">${SLI[i]}</div>`}).join('')}</div>`
+ +(sl.end?wonBox(esc(sl.end),'slnew'):`<div class="row" style="justify-content:center;margin-top:12px"><span class="die">${sl.die?DIE[sl.die]:'🎲'}</span><button class="btn gold" style="font-size:26px;padding:16px 30px" data-act="slroll" ${sl.busy||robot(sl.t)?'disabled':''}>Roll the dice</button></div>`
+ +tip('🚡 Ski lifts take you up. 🛝 Slides take you down. First to the hotel wins!'))}
+async function slRoll(){if(!sl||sl.busy||sl.end)return;const g=sl,me=g.t,n=players(true)[me],up=()=>{if(g===sl)redraw('slides')};g.busy=true;g.msg='';
+ for(let k=0;k<6;k++){g.die=1+rnd(6);up();if(view==='slides')tone(300+k*40,60);await wait(90)}
+ sayIn('slides',String(g.die));for(let k=0;k<g.die&&g.p[me]<36;k++){await wait(300);g.p[me]++;up();if(view==='slides')tone(500,70)}
+ const to=LIFT[g.p[me]]||SLIDE[g.p[me]];if(g!==sl)return;
+ if(to){const lift=to>g.p[me];g.msg=lift?'🚡 Up the ski lift!':'🛝 Wheee! Down the slide!';up();sayIn('slides',g.msg);await wait(900);g.p[me]=to;up();await wait(700)}
+ if(g!==sl)return;g.busy=false;g.msg='';
+ if(g.p[me]>=36){g.end=winTxt(n).replace('!','')+' and got to the hotel!';if(n===TAB)g.end='The tablet got to the hotel first!';slSc[me]++;up();cheerIn('slides');sayIn('slides',g.end);return}
+ g.t=1-me;up();slidesBot()}
+function slidesBot(){const g=sl;if(g&&!g.end&&!g.busy&&!g.due&&robot(g.t)){g.due=true;setTimeout(()=>{g.due=false;if(g===sl&&robot(g.t))slRoll()},900)}}
+GA.slroll=()=>{if(!robot(sl.t))slRoll()};
+GA.slnew=()=>{slNew();render()};
+
+/* ---- Snowball push: both tap at the same time ---- */
+let tugSc=[0,0],tugRun=0;
+function tug(){tugRun++;const p=players(false);return head('Snowball push','☃️')+pbar(false,-1,tugSc,['🔴','🔵'])+`<div class="tug" id="tug"><button class="tz t1" data-p="1"><span><b>${esc(p[1])}</b><br>Tap tap tap!</span></button>
+ <div class="tl"><div id="tball">⚪</div></div><button class="tz t0" data-p="0"><span><b>${esc(p[0])}</b><br>Tap tap tap!</span></button><div class="tcount" id="tcount"><button class="btn gold" data-act="tugstart" style="font-size:28px;padding:18px 34px">▶️ Start</button></div></div>`
+ +tip('Put the tablet between you. Tap your side as fast as you can to push the giant snowball to the other person!')}
+GA.tugstart=async()=>{const run=++tugRun,box=document.getElementById('tug'),cnt=document.getElementById('tcount'),ball=document.getElementById('tball');let pos=0,on=false;
+ const ok=()=>run===tugRun&&box.isConnected;
+ box.querySelectorAll('.tz').forEach(z=>z.addEventListener('pointerdown',e=>{e.preventDefault();if(!on)return;const i=+z.dataset.p;pos+=i?1:-1;tone(i?420:320,50);ball.style.transform=`translate(-50%,-50%) translateY(${pos/16*box.clientHeight*.36}px) rotate(${pos*25}deg)`;
+  if(Math.abs(pos)>=16){on=false;const w=pos>0?1:0;tugSc[w]++;const n=players(false)[w];cnt.innerHTML=`<div class="card" style="text-align:center;margin:0"><div class="big">🎉 ${esc(n)} wins!</div><p style="margin:12px 0 0"><button class="btn" data-act="tugagain">🔄 Play again</button></p></div>`;
+   cnt.classList.remove('hidden');box.parentNode.querySelectorAll('.pl i').forEach((x,k)=>x.textContent=tugSc[k]);confetti();say(n+' wins!')}}));
+ for(const t of['3','2','1','GO!']){if(!ok())return;cnt.innerHTML=`<div class="cn">${t}</div>`;tone(t==='GO!'?880:440,200);await wait(t==='GO!'?400:800)}
+ if(!ok())return;cnt.classList.add('hidden');on=true};
+GA.tugagain=()=>render();
+
+/* ---- Memory match and pairs battle ---- */
+const MEMT={xmas:['🎄 Christmas',['🎅','🦌','⛄','🎄','🎁','⭐','🧝','🍪','🔔','🧦']],wild:['🦌 Animals',['🦌','🐿️','🦉','🦊','🐑','🦅','🐧','🐻','🦡','🐄']],food:['🍕 Food',['🍕','🍔','🍟','🍦','🥞','🍓','🍫','🧁','🍝','🥕']],fun:['🏊 Holiday fun',['🏊','🎢','🎭','🏨','🚗','📸','🏔️','🪩','🎲','🧸']]};
+let mem=null,memT='xmas',memN=8;
+function newMem(){const e=mix(MEMT[memT][1]).slice(0,memN);mem={cards:mix([...e,...e]),up:[],got:[],moves:0,lock:false,t:0,sc:[0,0],two:view==='pairs',who:{}}}
+function memory(){const two=view==='pairs';if(!mem||mem.two!==two)newMem();const done=mem.got.length===mem.cards.length,p=players(false);
+ return head(two?'Pairs battle':'Memory match','🃏')+(two?pbar(false,done?-1:mem.t,mem.sc,['🔴','🔵']):'')
+ +`<div class="tabs">${Object.entries(MEMT).map(([k,v])=>`<button class="tab ${k===memT?'on':''}" data-act="memtheme" data-k="${k}">${v[0]}</button>`).join('')}</div>
+ <div class="tabs">${[[6,'Easy'],[8,'Medium'],[10,'Hard']].map(x=>`<button class="tab ${x[0]===memN?'on':''}" data-act="memsize" data-n="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <div class="white gturn">${done?(two?(mem.sc[0]===mem.sc[1]?"It's a draw!":esc(winTxt(p[mem.sc[0]>mem.sc[1]?0:1]))):`You did it in ${mem.moves} turns!`):two?turnTxt(p[mem.t]):`Find the pairs! Turns: ${mem.moves}`}</div>
+ <div class="mem" style="--n:${mem.cards.length/2}">${mem.cards.map((c,i)=>`<button class="mc ${mem.got.includes(i)?'got w'+mem.who[i]:mem.up.includes(i)?'up':''}" data-act="mem" data-i="${i}">${mem.got.includes(i)||mem.up.includes(i)?c:'❄️'}</button>`).join('')}</div>
+ <p style="text-align:center"><button class="btn ${done?'gold':'alt'}" data-act="memnew">🔄 New game</button></p>`+(two?tip('Find a pair and you get another go!'):'')}
+const pairs=memory;
+GA.mem=ds=>{const i=+ds.i,g=mem;if(g.lock||g.up.includes(i)||g.got.includes(i))return;g.up.push(i);
+ if(g.up.length===2){g.moves++;const[x,y]=g.up;
+  if(g.cards[x]===g.cards[y]){g.got.push(x,y);g.who[x]=g.who[y]=g.two?g.t:'';g.up=[];chime();if(g.two)g.sc[g.t]++;
+   if(g.got.length===g.cards.length){render();confetti();const p=players(false);say(!g.two?'You matched them all!':g.sc[0]===g.sc[1]?"It's a draw! Well played!":winTxt(p[g.sc[0]>g.sc[1]?0:1]));return}}
+  else{g.lock=true;setTimeout(()=>{g.up=[];g.lock=false;if(g.two)g.t=1-g.t;if(g===mem)redraw(g.two?'pairs':'memory')},1000)}}
+ render()};
+GA.memnew=()=>{newMem();render()};
+GA.memtheme=ds=>{memT=ds.k;newMem();render()};
+GA.memsize=ds=>{memN=+ds.n;newMem();render()};
+
+/* ---- Score games: shared start and finish ---- */
+const field=(id,intro)=>`<div class="white gbar"><span id="gscore">Score: 0</span><span id="gtime"></span><span>🏆 Best: ${(S.best||{})[id]||0}</span></div><div class="field" id="fld"><div class="gov"><p>${intro}</p><button class="btn gold" data-act="gstart" data-g="${id}" style="font-size:26px;padding:16px 30px">▶️ Start</button></div></div>`;
+function finish(id,n,what){S.best=S.best||{};const rec=n>(S.best[id]||0);if(rec){S.best[id]=n;save()}const f=document.getElementById('fld');
+ f.innerHTML=`<div class="gov"><p class="big">${rec?'🏆 New best score!':'🎉 Well done!'}</p><p>You ${what} <b>${n}</b>!</p><button class="btn gold" data-act="gstart" data-g="${id}" style="font-size:26px;padding:16px 30px">🔄 Play again</button></div>`;
+ confetti();say(`${rec?'New best score! ':'Well done! '}You ${what} ${n}!`)}
+const RUN={};GA.gstart=ds=>{speechSynthesis&&speechSynthesis.cancel();RUN[ds.g]()};
+const setG=(n,t)=>{const a=document.getElementById('gscore'),b=document.getElementById('gtime');if(a)a.textContent='Score: '+n;if(b)b.textContent='⏱️ '+Math.ceil(Math.max(0,t))};
+
+/* ---- Catch the presents ---- */
+function presents(){return head('Catch the presents','🎁')+field('presents','Slide your finger to move the sleigh.<br>Catch 🎁 for 1 and ⭐ for 3.<br>Watch out for smelly socks 🧦!')}
+RUN.presents=()=>{const f=document.getElementById('fld');f.innerHTML='<div class="sleigh" id="slg">🛷</div>';const sg=f.firstChild,W=f.clientWidth,H=f.clientHeight;let x=W/2,n=0,t=40,next=0,last=performance.now();const its=[];
+ const mv=e=>{x=Math.max(40,Math.min(W-40,e.clientX-f.getBoundingClientRect().left));sg.style.left=x+'px'};f.onpointermove=mv;f.onpointerdown=mv;
+ const pop=(txt,px)=>{const d=document.createElement('div');d.className='gpop';d.textContent=txt;d.style.left=px+'px';f.appendChild(d);setTimeout(()=>d.remove(),700)};
+ (function loop(now){if(!sg.isConnected)return;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;t-=dt;next-=dt;
+  if(next<=0){next=.45+t/80;const r=Math.random(),k=r<.15?'⭐':r<.35?'🧦':'🎁',d=document.createElement('div');d.className='fallit';d.textContent=k;const ix=40+Math.random()*(W-80);d.style.left=ix+'px';f.appendChild(d);its.push({d,x:ix,y:-50,k,v:H*(.28+Math.random()*.14+(40-t)/300)})}
+  for(let i=its.length-1;i>=0;i--){const o=its[i];o.y+=o.v*dt;o.d.style.transform=`translate(-50%,${o.y}px)`;
+   if(o.y>H-125&&o.y<H-50&&Math.abs(o.x-x)<62){const g={'🎁':1,'⭐':3,'🧦':-1}[o.k];n=Math.max(0,n+g);pop(g>0?'+'+g:'Pooh!',o.x);tone(g>0?700+g*80:160,120);o.d.remove();its.splice(i,1)}
+   else if(o.y>H){o.d.remove();its.splice(i,1)}}
+  setG(n,t);if(t<=0){f.onpointermove=f.onpointerdown=null;finish('presents',n,'scored');return}requestAnimationFrame(loop)})(last)};
+
+/* ---- Cheeky elves ---- */
+function elves(){return head('Cheeky elves','🧝')+field('elves','The elves are hiding in the snow!<br>Tap 🧝 as fast as you can.<br>Don\'t tap Santa 🎅!')}
+RUN.elves=async()=>{const f=document.getElementById('fld');f.innerHTML=`<div class="holes">${'<button class="hole"><span></span></button>'.repeat(9)}</div>`;const hs=[...f.querySelectorAll('.hole')];let n=0;const end=performance.now()+30000;
+ hs.forEach(h=>h.addEventListener('pointerdown',e=>{e.preventDefault();const s=h.firstChild;if(!h.dataset.k||!h.classList.contains('up'))return;const elf=h.dataset.k==='e';n=Math.max(0,n+(elf?1:-2));h.dataset.k='';s.textContent=elf?'💥':'😮';tone(elf?760:170,120);setTimeout(()=>h.classList.remove('up'),180)}));
+ while(f.contains(hs[0])){const left=(end-performance.now())/1000;setG(n,left);if(left<=0){finish('elves',n,'scored');return}
+  const free=hs.filter(h=>!h.classList.contains('up'));if(free.length>5){const h=free[rnd(free.length)],k=Math.random()<.2?'s':'e',id=String(Math.random());h.firstChild.textContent=k==='s'?'🎅':'🧝';h.dataset.k=k;h.dataset.n=id;h.classList.add('up');
+   setTimeout(()=>{if(h.dataset.n===id){h.dataset.k='';h.classList.remove('up')}},850+left*22)}
+  await wait(330+left*9)}};
+
+/* ---- Under the snow: rub and guess ---- */
+const DIG=[['🦌','a reindeer'],['🎅','Santa'],['🧝','an elf'],['🎄','a Christmas tree'],['🎁','a present'],['⛄','a snowman'],['🐿️','a squirrel'],['🦉','an owl'],['🦊','a fox'],['🐧','a penguin'],['🚗','a car'],['🏰','a castle'],['🍦','an ice cream'],['🍔','a burger'],['🍕','a pizza'],['🧸','a teddy'],['👠','a glass slipper'],['🎃','a pumpkin'],['🐭','a mouse'],['🐴','a horse'],['🛷','a sledge'],['⛷️','a skier'],['🚡','a ski lift'],['🥽','goggles'],['🔔','a bell'],['🧦','a sock'],['🐄','a cow'],['🚂','a train'],['👑','a crown'],['🧤','gloves']];
+let dg=null,dgN=0,dgBag=[];
+function dgNew(){if(!dgBag.length)dgBag=mix(DIG);const a=dgBag.pop();dg={a,ch:mix([a,...mix(DIG.filter(x=>x!==a)).slice(0,2)]),no:[],ok:false}}
+function dig(){if(!dg)dgNew();setTimeout(dgSnow,0);return head('Under the snow','❄️')+`<div class="white gturn">Rub the snow away. What is hiding? Found: ${dgN}</div><div class="digb"><span>${dg.a[0]}</span><canvas id="dgc" width="320" height="320"></canvas></div>
+ <div class="row" id="dgch" style="justify-content:center;margin-top:14px">${dg.ch.map((c,i)=>`<button class="btn alt" data-act="dgpick" data-i="${i}" style="font-size:24px;padding:16px 22px">${c[1]}</button>`).join('')}</div>
+ <p style="text-align:center"><button class="btn" data-act="dgread">🔊 Read them</button></p>`}
+function dgSnow(){const c=document.getElementById('dgc');if(!c)return;const x=c.getContext('2d');x.fillStyle='#eef6ff';x.fillRect(0,0,320,320);for(let i=0;i<140;i++){x.fillStyle=['#fff','#dcebfb','#cfe3f7'][i%3];x.beginPath();x.arc(Math.random()*320,Math.random()*320,4+Math.random()*16,0,7);x.fill()}
+ x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=34;let p=null;const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*320/r.height]};
+ const rub=e=>{const q=at(e);x.beginPath();x.moveTo(...(p||q));x.lineTo(q[0]+.1,q[1]);x.stroke();p=q};
+ c.onpointerdown=e=>{p=null;try{c.setPointerCapture(e.pointerId)}catch(_){}rub(e)};c.onpointermove=e=>{if(e.buttons||e.pointerType==='touch')rub(e)};c.onpointerup=()=>p=null}
+GA.dgpick=(ds,t)=>{if(dg.ok)return;const c=dg.ch[+ds.i];if(c!==dg.a){t.disabled=true;t.style.opacity=.35;tone(200,200);say('Not '+c[1]+'. Keep digging!');return}
+ dg.ok=true;dgN++;document.getElementById('dgc').style.opacity=0;if(dgN%5)chime(true);else confetti();say('Yes! It is '+c[1]+'!');document.getElementById('dgch').innerHTML=`<div class="white big" style="width:100%;text-align:center">Yes! It's ${c[1]}!</div><button class="btn gold" data-act="dgnext" style="font-size:24px;padding:16px 26px">➡️ Next one</button>`};
+GA.dgnext=()=>{dgNew();render()};
+GA.dgread=()=>{say('Is it '+dg.ch.map(c=>c[1]).join(', or ')+'?',true)};
+
+/* ---- Santa's bells: copy the tune ---- */
+const BEL=[['🔔','#d64545',392],['🎄','#27ae60',494],['⭐','#e0a82e',587],['❄️','#2f80ed',784]];let bl=null;
+function bells(){bl={seq:[],at:0,on:false,run:(bl?bl.run:0)+1};return head('Santa\'s bells','🔔')+`<div class="white gbar"><span id="blm">Watch and listen, then copy!</span><span id="blb">🏆 Best: ${(S.best||{}).bells||0}</span></div><div class="bells">${BEL.map((b,i)=>`<button class="bel" style="--c:${b[1]}" data-act="bell" data-i="${i}" aria-label="Bell ${i+1}">${b[0]}</button>`).join('')}</div>
+ <p style="text-align:center" id="blgo"><button class="btn gold" data-act="blstart" style="font-size:26px;padding:16px 30px">▶️ Start</button></p>`}
+const blMsg=t=>{const e=document.getElementById('blm');if(e)e.textContent=t};
+function blHit(i){const b=document.querySelectorAll('.bel')[i];if(!b)return;b.classList.add('lit');tone(BEL[i][2],380);setTimeout(()=>b.classList.remove('lit'),320)}
+async function blShow(){const g=bl,ok=()=>g===bl&&view==='bells';g.on=false;g.at=0;blMsg('👀 Watch...');await wait(700);for(const i of g.seq){if(!ok())return;blHit(i);await wait(Math.max(380,620-g.seq.length*15))}if(!ok())return;g.on=true;blMsg('👉 Your turn!')}
+GA.blstart=()=>{bl={seq:[rnd(4)],at:0,on:false};document.getElementById('blgo').classList.add('hidden');blShow()};
+GA.bell=ds=>{const g=bl,i=+ds.i;if(!g.seq.length){blHit(i);return}if(!g.on)return;blHit(i);
+ if(g.seq[g.at]===i){g.at++;if(g.at===g.seq.length){g.on=false;const n=g.seq.length;S.best=S.best||{};if(n>(S.best.bells||0)){S.best.bells=n;save();document.getElementById('blb').textContent='🏆 Best: '+n}
+   blMsg(`🎉 ${n} right!`);if(n%5===0)confetti();g.seq.push(rnd(4));setTimeout(()=>{if(g===bl)blShow()},900)}return}
+ const n=g.seq.length-1;g.on=false;g.seq=[];tone(150,500);blMsg(`You copied ${n}! Have another go.`);say(`Good try! You copied ${n}.`);const b=document.getElementById('blgo');b.classList.remove('hidden');b.firstChild.innerHTML='🔄 Play again'};
+
+/* ---- Build a snowman ---- */
+const STK=['🎩','👒','👑','🧢','🎅','👀','👁️','🕶️','👓','🥕','👃','👄','👅','👨‍🦰','🧣','👔','🎀','🔴','🔵','⭐','❤️','🧤','🌿','🧹','👢','🦌','🐧','🐿️','🎄','🎁','❄️','🍪'];
+const SMP=[[50,9,90],[50,10,90],[50,9,80],[50,11,80],[50,22,90],[50,20,46],[46,20,30],[50,20,60],[50,20,60],[50,25,40],[50,25,30],[50,29,34],[50,30,34],[50,22,80],[50,40,80],[50,46,70],[50,36,56],[50,44,28],[50,44,28]];let sm=[],smSel=null;
+function snowman(){setTimeout(smDraw,0);return head('Build a snowman','⛄')+`<div class="smst" id="smst"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet"><ellipse cx="200" cy="402" rx="190" ry="26" fill="#fff"/><g fill="#fff" stroke="#c9dcee" stroke-width="4"><circle cx="200" cy="318" r="92"/><circle cx="200" cy="196" r="66"/><circle cx="200" cy="96" r="50"/></g></svg></div>
+ <div class="row" style="justify-content:center;margin:10px 0"><button class="btn alt" data-act="smbig">➕ Bigger</button><button class="btn alt" data-act="smsmall">➖ Smaller</button><button class="btn alt" data-act="smundo">↩️ Take off</button><button class="btn red" data-act="smclear">🧹 Start again</button></div>
+ <div class="smtray">${STK.map(s=>`<button data-act="smadd" data-s="${s}">${s}</button>`).join('')}</div>`+tip('Tap something to add it, then drag it where you want it.')}
+function smDraw(){const st=document.getElementById('smst');if(!st)return;st.querySelectorAll('.stk').forEach(x=>x.remove());sm.forEach(o=>{const d=document.createElement('div');d.className='stk'+(o===smSel?' sel':'');d.textContent=o.s;const pos=()=>{d.style.left=o.x+'%';d.style.top=o.y+'%';d.style.fontSize=o.z+'px'};pos();
+ d.onpointerdown=e=>{e.preventDefault();smSel=o;st.querySelectorAll('.stk').forEach(x=>x.classList.toggle('sel',x===d));try{d.setPointerCapture(e.pointerId)}catch(_){}
+  d.onpointermove=m=>{const r=st.getBoundingClientRect();o.x=Math.max(3,Math.min(97,(m.clientX-r.left)/r.width*100));o.y=Math.max(4,Math.min(96,(m.clientY-r.top)/r.height*100));pos()};d.onpointerup=d.onpointercancel=()=>{d.onpointermove=null}};st.appendChild(d)})}
+GA.smadd=ds=>{if(sm.length>=40)sm.shift();const at=SMP[STK.indexOf(ds.s)]||[[25,60],[75,60],[18,82],[82,82],[30,35],[70,35]][sm.length%6],o=sm.filter(q=>q.s===ds.s).length;smSel={s:ds.s,x:at[0]+o*4,y:Math.min(92,at[1]+o*9),z:at[2]||60};sm.push(smSel);tone(600,80);smDraw()};
+GA.smbig=()=>{if(smSel){smSel.z=Math.min(170,smSel.z+16);smDraw()}};GA.smsmall=()=>{if(smSel){smSel.z=Math.max(26,smSel.z-16);smDraw()}};
+GA.smundo=()=>{sm=sm.filter(o=>o!==(smSel||sm[sm.length-1]));smSel=sm[sm.length-1]||null;smDraw()};GA.smclear=()=>{sm=[];smSel=null;smDraw()};
+
+/* ---- Santa's maze ---- */
+let mz=null,mzLv=1;
+function mzNew(){const n=Math.min(11,4+mzLv),open=new Set(),seen=new Set([0]),st=[0];while(st.length){const c=st[st.length-1],x=c%n,y=(c-x)/n,o=[];if(x)o.push(c-1);if(x<n-1)o.push(c+1);if(y)o.push(c-n);if(y<n-1)o.push(c+n);const f=o.filter(k=>!seen.has(k));if(!f.length){st.pop();continue}const k=f[rnd(f.length)];seen.add(k);open.add(Math.min(c,k)+'-'+Math.max(c,k));st.push(k)}mz={n,open,at:0,trail:[0],done:false}}
+const mzOpen=(a,b)=>mz.open.has(Math.min(a,b)+'-'+Math.max(a,b));
+function maze(){if(!mz)mzNew();const n=mz.n;let w='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=y*n+x;if(x<n-1&&!mzOpen(c,c+1))w+=`M${x+1} ${y}v1`;if(y<n-1&&!mzOpen(c,c+n))w+=`M${x} ${y+1}h1`}
+ setTimeout(mzBind,0);return head('Santa\'s maze','🎅')+`<div class="white gturn">Level ${mzLv}: help Santa find the Christmas tree!</div><svg class="mz" id="mz" viewBox="-.06 -.06 ${n+.12} ${n+.12}"><rect width="${n}" height="${n}" fill="#f4faff"/><polyline id="mzt" fill="none" stroke="#ffd166" stroke-width=".22" stroke-linecap="round" stroke-linejoin="round"/><path d="${w}M0 0h${n}v${n}h-${n}z" fill="none" stroke="#1d5a46" stroke-width=".1" stroke-linecap="round"/><text x="${n-.5}" y="${n-.24}" font-size=".7" text-anchor="middle">🎄</text><text id="mzs" font-size=".7" text-anchor="middle">🎅</text></svg>
+ <div class="pad"><button data-act="mzgo" data-d="u" aria-label="Up">⬆️</button><div><button data-act="mzgo" data-d="l" aria-label="Left">⬅️</button><button data-act="mzgo" data-d="d" aria-label="Down">⬇️</button><button data-act="mzgo" data-d="r" aria-label="Right">➡️</button></div></div>`+tip('Drag Santa with your finger, or use the arrows.')}
+function mzShow(){const n=mz.n,s=document.getElementById('mzs');if(!s)return;s.setAttribute('x',mz.at%n+.5);s.setAttribute('y',Math.floor(mz.at/n)+.76);document.getElementById('mzt').setAttribute('points',mz.trail.map(c=>`${c%n+.5},${Math.floor(c/n)+.5}`).join(' '))}
+function mzStep(k){if(mz.done||!mzOpen(mz.at,k))return false;mz.at=k;const t=mz.trail;if(t[t.length-2]===k)t.pop();else t.push(k);mzShow();
+ if(k===mz.n*mz.n-1){mz.done=true;confetti();say('You did it! Santa found the tree!');toast('🎉 Level '+mzLv+' done!');const g=mz;setTimeout(()=>{if(g!==mz)return;mzLv++;mzNew();redraw('maze')},2200)}return true}
+function mzBind(){mzShow();const v=document.getElementById('mz');if(!v)return;const go=e=>{const n=mz.n,r=v.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*n),y=Math.floor((e.clientY-r.top)/r.height*n);if(x<0||y<0||x>=n||y>=n)return;
+  for(let i=0;i<n;i++){const ax=mz.at%n,ay=Math.floor(mz.at/n);if(ax===x&&ay===y)break;if(ax!==x&&ay!==y)break;if(!mzStep(ax!==x?mz.at+Math.sign(x-ax):mz.at+n*Math.sign(y-ay)))break}};
+ v.onpointerdown=e=>{try{v.setPointerCapture(e.pointerId)}catch(_){}go(e)};v.onpointermove=e=>{if(e.buttons||e.pointerType==='touch')go(e)}}
+GA.mzgo=ds=>{const n=mz.n,x=mz.at%n,y=Math.floor(mz.at/n);if(ds.d==='u'&&y)mzStep(mz.at-n);if(ds.d==='d'&&y<n-1)mzStep(mz.at+n);if(ds.d==='l'&&x)mzStep(mz.at-1);if(ds.d==='r'&&x<n-1)mzStep(mz.at+1)};
+
+/* ---- Would you rather ---- */
+const WYE=['🦌🛷','☃️⛄','🧝🦌','🥧🪙','🔴👂','☕🍨','🎢⛸️','❄️🏰','🐧🐻‍❄️','😴🎄','🎤💃','🥬🍟','🎄🔴','❄️🎅','🚗🚜','🐾🐦','🪄🤵','🐿️🦌'];
+const WYN=[['🏊','swim in the pool all day','🎭','watch the panto all day'],['👑','be a prince in the panto','😈','be the baddie in the panto'],['🚗','go on holiday in a flying car','🚂','go on holiday in a chocolate train'],['🥞','eat pancakes for every meal','🍕','eat pizza for every meal'],['🛏️','sleep in a bunk bed','⛺','sleep in an igloo'],['🦉','see in the dark like an owl','🐿️','climb trees like a squirrel'],['⛷️','ski down a mountain','🚡','ride the ski lift to the top'],['🎁','open one giant present','🎁','open ten tiny presents'],['🤖','have a robot brother','🐉','have a dragon for a pet'],['🦶','have feet as big as skis','👃','have a carrot for a nose'],['🎅','help Santa wrap presents','🍪','help Mrs Claus bake cookies'],['👻','be invisible','🦸','be super strong'],['🍟','have chips for fingers','🍝','have spaghetti for hair'],['🏨','live in a hotel','🌳','live in a treehouse'],['🧦','wear wet socks','🧊','have an ice cube down your back'],['🦖','meet a dinosaur','👽','meet an alien'],['🪩','dance at the party all night','🎲','play games all night'],['🐢','walk as slow as a turtle','🐇','hop everywhere like a rabbit']];
+let wq=null,wqV=[0,0];
+function wqNew(){if(!wq||!wq.length)wq=mix([...WYR.map((q,i)=>{const p=q.replace(/^Would you rather /,'').replace(/\?$/,'').split(' or '),e=[...new Intl.Segmenter().segment(WYE[i])].map(s=>s.segment);return[e[0],p[0],e[1],p[1]]}),...WYN]);else wq.pop();if(!wq.length)return wqNew();wqV=[0,0]}
+function wyr(){if(!wq)wqNew();const q=wq[wq.length-1];return head('Would you rather','🤔')+`<div class="wyg">${[0,1].map(i=>`<button class="wyo w${i}" data-act="wypick" data-i="${i}"><span>${q[i*2]}</span>${esc(q[i*2+1])}<b id="wv${i}">${'❤️'.repeat(wqV[i])}</b></button>`).join('<div class="wor">or</div>')}</div>
+ <div class="row" style="justify-content:center;margin-top:16px"><button class="btn alt" data-act="wyread">🔊 Read it</button><button class="btn gold" data-act="wynext">➡️ Next one</button></div>`+tip('Everyone taps the one they pick, then says why!')}
+GA.wypick=ds=>{const i=+ds.i;if(wqV[i]<8)wqV[i]++;document.getElementById('wv'+i).textContent='❤️'.repeat(wqV[i]);chime();say(wq[wq.length-1][i*2+1]+'!')};
+GA.wyread=()=>{const q=wq[wq.length-1];say(`Would you rather ${q[1]}, or ${q[3]}?`,true)};
+GA.wynext=()=>{wqNew();render();GA.wyread2()};GA.wyread2=()=>{const q=wq[wq.length-1];say(`Would you rather ${q[1]}, or ${q[3]}?`)};
+
+/* ---- Act it out ---- */
+const ACT=[['🦌','a reindeer pulling a sleigh'],['🎅','Santa stuck in a chimney'],['⛄','a snowman melting'],['🧝','an elf wrapping presents'],['🐧','a penguin on slippery ice'],['🥶','someone who is freezing cold'],['🎢','going down the flume'],['🏊','swimming under water'],['👠','Cinderella losing her slipper'],['🦸','a superhero flying'],['🐿️','a squirrel eating a nut'],['🚗','driving a car'],['🍝','eating very long spaghetti'],['🤖','a robot running out of battery'],['🎭','a panto baddie'],['🐒','a cheeky monkey'],['🦖','a dinosaur brushing its teeth'],['🎁','opening an exciting present'],['😴','a giant snoring'],['🎷','playing in a band'],['🧊','a snowball fight'],['⛷️','skiing down a mountain'],['🐸','a frog catching flies'],['🧙','a wizard doing a spell'],['🍋','eating a sour lemon'],['🕷️','finding a spider in your sock']];
+let acB=[],ac1=null,acShow=false,acI=0;
+function act(){if(!ac1){if(!acB.length)acB=mix(ACT);ac1=acB.pop()}const p=people(),n=p[acI%p.length];return head('Act it out','🎭')+`<div class="card" style="text-align:center"><div class="joke">${esc(n)}, it's your turn!</div>
+ <button class="actc" data-act="acshow">${acShow?`<span>${ac1[0]}</span>${ac1[1]}`:'<span>🤫</span>Tap to see your secret.<br>Don\'t let anyone peek!'}</button>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn alt" data-act="acskip">⏭️ Different one</button><button class="btn gold" data-act="acgot">🙌 They guessed it!</button></div></div>`+tip('Act it with no talking. Tap the card again to hide it. Everyone else guesses!')}
+GA.acshow=()=>{acShow=!acShow;render()};GA.acskip=()=>{ac1=null;acShow=false;render()};GA.acgot=()=>{ac1=null;acShow=false;acI++;chime(true);render();const p=people();say('Well done! '+p[acI%p.length]+', your turn!')};
 
 /* ============ PHOTOS (saved in this tablet's browser storage) ============ */
 let dbp=null;
@@ -630,13 +927,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'ghome':S.home=document.getElementById('ghome').value.trim();save();toast('Saved');break;
  case'nearly':{const p=(Date.now()-S.journey.start)/6e4;say(p>=S.drive?'We should be there now!':nearly(Math.round(S.drive-p)));render();break}
  case'sayq':say(document.querySelector('.joke').textContent+' '+(document.querySelector('.ans')?document.querySelector('.ans').textContent:''),true);break;
- case'wyrnext':wyrI++;render();say(WYR[wyrI%WYR.length]);break;
  case'jokeshow':jokeShow=true;render();say(JOKES[jokeI%JOKES.length][1]);break;
  case'jokenext':jokeI++;jokeShow=false;render();say(JOKES[jokeI%JOKES.length][0]);break;
- case'mem':{const i=+ds.i;if(mem.lock||mem.up.includes(i)||mem.got.includes(i))break;mem.up.push(i);
-  if(mem.up.length===2){mem.moves++;const[x,y]=mem.up;if(mem.cards[x]===mem.cards[y]){mem.got.push(x,y);mem.up=[];chime();if(mem.got.length===mem.cards.length){render();confetti();toast('🎉 You matched them all!');say('You matched them all!');break}}
-   else{mem.lock=true;setTimeout(()=>{mem.up=[];mem.lock=false;render()},900)}}render();break}
- case'memnew':newMem();render();break;
+ default:if(Object.hasOwn(GA,a))GA[a](ds,t);break;
  case'cam':document.getElementById('camIn').click();break;
  case'gal':document.getElementById('galIn').click();break;
  case'openph':openPhoto(ds.id);break;
