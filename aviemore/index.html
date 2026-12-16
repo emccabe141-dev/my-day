@@ -296,8 +296,23 @@ function cheer(msg){chime();if(msg)toast(msg)}
 
 /* ============ ROUTER ============ */
 let view='home',arg=null;
-function go(v,a){view=v;arg=a;speechSynthesis&&speechSynthesis.cancel();render();window.scrollTo(0,0)}
-function head(title,e){return`<header><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1></header>`}
+/* Each screen is a browser history entry, so our Back button and the tablet's own back button both go to the previous screen. */
+let depth=0;
+try{history.scrollRestoration='manual'}catch(e){}
+if(history.state&&history.state.v&&history.state.v!=='grown'){view=history.state.v;arg=history.state.a;depth=history.state.d||0}
+else{depth=(history.state&&history.state.d)||0;history.replaceState({v:'home',d:depth},'')}
+function show(v,a,y){view=v;arg=a;window.speechSynthesis&&speechSynthesis.cancel();render();window.scrollTo(0,y||0)}
+function go(v,a){
+ if(v==='home'){const n=depth;depth=0;show('home');if(n)history.go(-n);return}
+ if(v===view)history.replaceState({v,a,d:depth},'');
+ else{history.replaceState({v:view,a:arg,d:depth,y:window.scrollY},'');depth++;history.pushState({v,a,d:depth},'')}
+ show(v,a)}
+function back(){if(depth>0)history.back();else show('home')}
+window.addEventListener('popstate',e=>{
+ const open=document.querySelector('.modal #pdone')||document.querySelector('.show #sx');
+ if(open&&!(e.state&&e.state.d>depth)){depth=((e.state&&e.state.d)||0)+1;history.pushState({v:view,a:arg,d:depth},'');open.click();return}
+ const s=e.state||{v:'home',d:0};depth=s.d||0;show(s.v||'home',s.a,s.y)});
+function head(title,e){return`<header><button class="hbtn" data-act="back" aria-label="Back">⬅️</button><button class="hbtn" data-act="home" aria-label="Home">🏠</button><h1>${e?e+' ':''}${esc(title)}</h1></header>`}
 function render(){const a=document.getElementById('app');
  if(!S.name&&view!=='grown'){a.innerHTML=setupView();return}
  const V={home,plan,road,menu,routine,pack,games,spot,ispy,journey,wyr,jokes,memory,hunt,weather,eat,photos,story,grown}[view]||home;
@@ -585,6 +600,7 @@ function edList(){if(!S.lists[edKey])S.lists[edKey]=JSON.parse(JSON.stringify(DE
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,ds=t.dataset;
  switch(a){
  case'home':go('home');break;
+ case'back':back();break;
  case'go':go(ds.v,ds.a);if(ds.say)say(ds.say);break;
  case'say':say(ds.say);t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');break;
  case'tick':{e.stopPropagation();const k=ds.k,id=ds.id;S.ticks[k]=S.ticks[k]||{};
