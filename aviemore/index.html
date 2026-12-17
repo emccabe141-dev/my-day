@@ -386,8 +386,13 @@ const isT=(k,id)=>!!(S.ticks[k]&&S.ticks[k][id]);
 /* faces.bin is a scrambled file of {name: picture}. Only the key in the boys' link opens it. Without it, we show the little icons. */
 let FACES={};
 const face=n=>FACES[n]?`<img class="face" src="${FACES[n]}" alt="">`:`<span>${n===TAB?'🤖':n==='Mummy'?'👩':n==='Toto'?'🧑':'🧒'}</span>`;
-(async()=>{if(!S.fk||!window.crypto||!crypto.subtle)return;try{const r=await fetch('faces.bin');if(!r.ok)return;const d=new Uint8Array(await r.arrayBuffer()),k=Uint8Array.from(atob(S.fk.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
- const key=await crypto.subtle.importKey('raw',k,'AES-CBC',false,['decrypt']),out=await crypto.subtle.decrypt({name:'AES-CBC',iv:d.slice(0,16)},key,d.slice(16));FACES=JSON.parse(new TextDecoder().decode(out));if(view==='home'||view==='plan')render()}catch(e){}})();
+async function openFaces(){if(!S.fk||!window.crypto||!crypto.subtle)return;try{const r=await fetch('faces.bin');if(!r.ok)return;const d=new Uint8Array(await r.arrayBuffer()),k=Uint8Array.from(atob(S.fk.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',k,'AES-CBC',false,['decrypt']),out=await crypto.subtle.decrypt({name:'AES-CBC',iv:d.slice(0,16)},key,d.slice(16));FACES=JSON.parse(new TextDecoder().decode(out));if(view==='home'||view==='plan')render();return true}catch(e){}}
+openFaces();
+/* Names typed in, or the whole link pasted in. An app installed on an iPad can't see what the browser saved, so the link has to be pasted there. */
+async function setNames(v){v=v.trim();const i=v.indexOf('#');if(i>=0){v=v.slice(i+1);try{v=decodeURIComponent(v)}catch(e){}}const cut=v.indexOf('~'),key=cut<0?'':v.slice(cut+1).trim();if(cut>=0)v=v.slice(0,cut);
+ const L=/:\/\//.test(v)?[]:v.split(',').map(x=>x.trim()).filter(Boolean);if(!L.length&&!key){toast('That link has no names in it');return false}
+ if(L.length){S.name=L[0];S.sibs=L.slice(1)}if(key)S.fk=key;save();if(key){const ok=await openFaces();toast(ok?'✅ Names and photos are ready!':'Sorry, the photos would not open. Check the whole link was pasted.',4000)}else toast('Saved');return true}
 
 /* ============ DATES ============ */
 const testDate=new URLSearchParams(location.search).get('testdate');
@@ -443,8 +448,8 @@ function render(){const a=document.getElementById('app');
  const out=V(arg);if(typeof out==='string')a.innerHTML=out}
 
 function setupView(){return`<div class="hero"><div class="t">🎄 Aviemore Adventure 🎄</div><div class="s">Who is this tablet for?</div></div>
- <div class="card"><p>Grown-ups: type the child's name (and their brother's or sister's names after a comma, if you like).</p>
- <input type="text" id="setName" placeholder="e.g. Sam, Alex"><p></p><button class="btn" data-act="setname">Start</button></div>`}
+ <div class="card"><p>Grown-ups: <b>paste the whole app link here</b> to get everyone's names and photos. Or just type the names, with a comma between them.</p>
+ <input type="text" id="setName" placeholder="Paste the link, or type Sam, Alex" autocapitalize="words" autocomplete="off"><p></p><button class="btn" data-act="setname">Start</button></div>`}
 
 /* ---------- HOME ---------- */
 /* Picture for the Colouring button */
@@ -1254,7 +1259,7 @@ async function exportStory(){toast('💾 Making your story file...',3000);const 
 /* ============ GROWN-UPS ============ */
 let edKey='fri';
 function grown(){const keys=[...TRIP.map(d=>[d.id,d.e+' '+d.day]),['am','☀️ Morning'],['pm','🌙 Bedtime'],['pack','🧳 Packing'],['road','🚗 Journey there'],['home','🏠 Journey home']];const L=list(edKey),hasT=TRIP.some(d=>d.id===edKey)||edKey==='road'||edKey==='home';
- const out=head('Grown-ups','⚙️')+`<div class="card"><h3>Child</h3><div class="row"><input type="text" id="gname" value="${esc([S.name,...S.sibs].join(', '))}" style="flex:1"><button class="btn" data-act="gsave">Save</button></div>
+ const out=head('Grown-ups','⚙️')+`<div class="card"><h3>Names and family photos</h3><p>Photos missing? Clear the box, paste the whole app link in and tap Save.</p><div class="row"><input type="text" id="gname" value="${esc([S.name,...S.sibs].join(', '))}" style="flex:1"><button class="btn" data-act="gsave">Save</button></div>
  <p class="muted">First name is this tablet's child; any others are the siblings shown on the home screen.</p>
  <div class="row">${PALETTE.map((p,i)=>`<button class="mini" data-act="colour" data-i="${i}" style="background:${p[0]};width:52px;height:52px;border:${S.colour===i?'4px solid #000':'0'}"></button>`).join('')}</div></div>
  <div class="card"><h3>Edit lists</h3><p class="muted">Change times once the hotel confirms dinner, Santa and panto slots. Emoji box: tap and pick from the emoji keyboard.</p>
@@ -1317,8 +1322,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'openph':openPhoto(ds.id);break;
  case'play':playStory();break;
  case'export':exportStory();break;
- case'setname':{const v=document.getElementById('setName').value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.length)break;S.name=v[0];S.sibs=v.slice(1);save();go('home');break}
- case'gsave':{const v=document.getElementById('gname').value.split(',').map(x=>x.trim()).filter(Boolean);if(v.length){S.name=v[0];S.sibs=v.slice(1);save();toast('Saved')}break}
+ case'setname':setNames(document.getElementById('setName').value).then(ok=>{if(ok&&S.name)go('home')});break;
+ case'gsave':setNames(document.getElementById('gname').value).then(ok=>{if(ok&&view==='grown')document.getElementById('gname').value=[S.name,...S.sibs].join(', ')});break;
  case'colour':S.colour=+ds.i;save();applyColour();render();break;
  case'edk':edKey=ds.k;render();break;
  case'edadd':edList().push(L('x'+Date.now(),'','⭐','New thing','We did something new'));save();render();break;
