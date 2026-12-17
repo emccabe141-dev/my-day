@@ -239,6 +239,10 @@ button,.tile{touch-action:manipulation}
 .slo{background:rgba(7,11,42,.5);font-size:20px;line-height:1.35;padding:10px 14px}.slo p{margin:0 0 8px;max-width:620px}.slo .slh{font-size:32px;font-weight:900;text-shadow:0 3px 12px #000a}.slo .sls{font-size:21px;text-shadow:0 2px 8px #000a}
 .slq{margin:8px 0 6px;font-weight:800}.slr{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.slr button{border:4px solid transparent;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:17px;padding:8px 10px;min-width:98px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}.slr button.on{border-color:#ffd45e;background:rgba(255,255,255,.34)}.slr span{font-size:36px;line-height:1.2}.slr svg,.slr img.face{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0}
 @media (orientation:landscape) and (min-width:800px){.slf{height:min(76vh,900px)}}
+@media (orientation:landscape) and (max-height:500px){.slf{height:84vh}}
+/* While the choices are showing, the picture grows to fit them, so the Fly button can never be cut off on a small screen */
+.slf.menu{height:auto;min-height:min(72vh,1000px);display:grid}.slf.menu .slo{position:relative;inset:auto}
+@media (max-width:600px){.slo .slh{font-size:25px}.slo .sls{font-size:17px}.slr{gap:6px;width:100%;flex-wrap:nowrap}.slr button{min-width:0;flex:1 1 0;max-width:110px;font-size:14px;padding:6px 2px;border-width:3px}.slr svg,.slr img.face{width:46px;height:46px}.slr span{font-size:30px}}
 .rink{height:min(67vh,900px);background:#e9f6ff;border:6px solid #fff}
 .snc{flex:none;display:flex;justify-content:center;align-items:center;gap:16px;background:#12295c;padding:12px}
 .sncd{width:min(30vw,22vh,190px);aspect-ratio:1;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:min(19vw,14vh,120px);line-height:1}
@@ -999,10 +1003,10 @@ function slScene(){const f=document.getElementById('fld');if(!f||view!=='sleigh'
  function rider(){const n=slWho(),i=new Image(),av=hasAv(n)||!FACES[n];rd={i,av};i.src=av?'data:image/svg+xml,'+encodeURIComponent(avSvg(Object.assign(avOf(n),{bg:''}))):FACES[n]}
  const P={y:0,vy:0,ty:0,tilt:0,h:[],inv:0,spin:0},G={on:false,t:SLT,n:0,v:150,sp:0,magic:0,land:0,shake:0,run:0,combo:0,end:false,hint:0};let its=[],ps=[],tx=[],T=0,off=0,next=0,safe=0,starT=5,fw=0;
  const tw=Array.from({length:26},()=>[Math.random(),Math.random()*.55,Math.random()*6]),fl=Array.from({length:46},()=>[Math.random(),Math.random(),.4+Math.random()]);
+ f.insertAdjacentHTML('beforeend',slMenu('<p class="slh">Fly all the way to Aviemore!</p><p class="sls">Slide your finger up and down to fly. Collect snowflakes and shooting stars. Miss the chimneys!</p>','▶️ Fly!'));f.classList.add('menu');
  fit();P.y=P.ty=safe=VH*.42;rider();
- const me={rider,start(){const o=f.querySelector('.gov');if(o)o.remove();its=[];ps=[];tx=[];Object.assign(G,{on:true,end:false,t:SLT,n:0,magic:0,land:0,shake:0,combo:0,hint:3.4});P.inv=0;P.y=P.ty=safe=VH*.42;next=VW*.55;starT=7;setTxt('gscore','✨ 0');[880,988,1175,988,880].forEach((q,i)=>setTimeout(()=>tone(q,110),i*110))},
+ const me={rider,start(){const o=f.querySelector('.gov');if(o)o.remove();f.classList.remove('menu');if(f.clientWidth!==W||f.clientHeight!==H)fit();const q=f.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)f.scrollIntoView({block:'center'});its=[];ps=[];tx=[];Object.assign(G,{on:true,end:false,t:SLT,n:0,magic:0,land:0,shake:0,combo:0,hint:3.4});P.inv=0;P.y=P.ty=safe=VH*.42;next=VW*.55;starT=7;setTxt('gscore','✨ 0');[880,988,1175,988,880].forEach((q,i)=>setTimeout(()=>tone(q,110),i*110))},
   /* used only for testing */_:{G,P,its:()=>its}};slNow=me;
- f.insertAdjacentHTML('beforeend',slMenu('<p class="slh">Fly all the way to Aviemore!</p><p class="sls">Slide your finger up and down to fly. Collect snowflakes and shooting stars. Miss the chimneys!</p>','▶️ Fly!'));
  c.onpointerdown=c.onpointermove=e=>{if(!G.on||G.land)return;const r=c.getBoundingClientRect();P.ty=lim((e.clientY-r.top)/r.height*VH,58,VH-66);G.hint=Math.min(G.hint,.5)};
  const spark=(a,b,n,s,col)=>{for(let i=0;i<n;i++){const q=Math.random()*6.3,v=(.3+Math.random())*s;ps.push({x:a,y:b,vx:Math.cos(q)*v,vy:Math.sin(q)*v,l:.5+Math.random()*.5,g:60,z:.35+Math.random()*.6,col})}};
  const pop=(a,b,t,z)=>tx.push({x:a,y:b,t,l:1,z:z||26});
@@ -1067,7 +1071,7 @@ function slScene(){const f=document.getElementById('fld');if(!f||view!=='sleigh'
   if(G.on){const a=70,w=VW-140,k=1-G.t/SLT;slBox(x,a-6,18,w+12,14,7,'rgba(8,14,46,.55)');slBox(x,a-3,21,Math.max(8,w*k+6),8,4,'#ffd45e');emo(x,'❄️',a-28,25,24);emo(x,'🏨',a+w+30,24,28);x.save();x.translate(a+w*k,24);x.scale(-1,1);emo(x,'🛷',0,0,28);x.restore()}
   if(G.hint>0&&play){x.globalAlpha=Math.min(1,G.hint);const b=VH/2+Math.sin(T*3.4)*VH*.16;slBox(x,VW*.62-4,VH*.3,8,VH*.4,4,'rgba(255,255,255,.35)');emo(x,'👆',VW*.62,b,70);x.globalAlpha=1}
   if(G.land>2.2){fw-=dt;if(fw<=0&&G.land<9){fw=.42;const h=3+rnd(357),a=VW*(.25+Math.random()*.65),b=VH*(.12+Math.random()*.3);for(let i=0;i<34;i++){const q=i/34*6.28,s=110+(i%3)*46;ps.push({x:a,y:b,vx:Math.cos(q)*s,vy:Math.sin(q)*s,l:1.1,g:50,z:.5,col:h})}tone(240+rnd(200),130)}}
-  if(G.land>5.4&&!G.end){G.end=true;G.on=false;its=its.filter(o=>o.k==='H');const id='sleigh'+slL();S.best=S.best||{};const rec=G.n>(S.best[id]||0);if(rec){S.best[id]=G.n;save()}setTxt('gbest','🏆 Best: '+slBest());f.insertAdjacentHTML('beforeend',slMenu(`<p class="slh">${rec?'🏆 New best!':'🎉 You made it to Aviemore!'}</p><p class="sls">You collected <b>${G.n}</b> ${G.n===1?'sparkle':'sparkles'}!</p>`,'🔄 Fly again'));confetti();say(`${rec?'New best! ':''}You made it to Aviemore! You collected ${G.n} sparkles!`)}
+  if(G.land>5.4&&!G.end){G.end=true;G.on=false;its=its.filter(o=>o.k==='H');const id='sleigh'+slL();S.best=S.best||{};const rec=G.n>(S.best[id]||0);if(rec){S.best[id]=G.n;save()}setTxt('gbest','🏆 Best: '+slBest());f.classList.add('menu');f.insertAdjacentHTML('beforeend',slMenu(`<p class="slh">${rec?'🏆 New best!':'🎉 You made it to Aviemore!'}</p><p class="sls">You collected <b>${G.n}</b> ${G.n===1?'sparkle':'sparkles'}!</p>`,'🔄 Fly again'));confetti();say(`${rec?'New best! ':''}You made it to Aviemore! You collected ${G.n} sparkles!`)}
  })}
 
 /* ---- Pancake stack ---- */
