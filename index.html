@@ -132,6 +132,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .allone b{font:700 34px/1.1 "Fredoka",sans-serif}
 .msg{color:#fff;text-align:center;padding:30px 10px;font:600 24px/1.3 "Fredoka",sans-serif}
 .maps{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.card .maps{justify-content:center}
+.whr{flex:0 0 100%}.whr b{display:inline-block;max-width:100%;background:#ece6ff;color:#231942;border-radius:999px;padding:7px 16px;font:700 19px/1.2 "Fredoka","Trebuchet MS",sans-serif}
 .mapbtn{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:8px 18px;border-radius:999px;background:#fff3c4;color:#231942;font:700 19px/1.1 "Fredoka","Trebuchet MS",sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.16)}
 .note{color:#fff;font-size:17px;text-align:center;background:rgba(0,0,0,.2);border-radius:16px;padding:8px 12px;margin:0}
 .pick{display:grid;gap:18px;padding-top:24px}
@@ -327,7 +328,7 @@ var KID=(new URLSearchParams(location.search).get('kid')||'').toLowerCase();if(K
 /* BOTH: opened from Casa Mallow by a grown-up (link ends both=1). Shows both boys' names along the top so she can swap between them. The boys' own tablet links do not have it. */
 var BOTH=new URLSearchParams(location.search).get('both')==='1';
 /* CV must match CLIENT_V in Code.gs. If the server says a newer page exists, show a button to load it (a tap is needed: the page can't reload itself). */
-var CV=38,APP_URL=location.origin+location.pathname;
+var CV=39,APP_URL=location.origin+location.pathname;
 var KIDS=[{id:'k1',name:'',theme:'bear'},{id:'k2',name:'',theme:'ball'}];
 var THEMES=[
   {id:'bear',name:'Paddington',face:'🐻',bits:['🐻','🍊','🥪','🧳','🎩','☂️','🍯']},
@@ -410,8 +411,8 @@ function pick(){document.body.className='t-candy';app.innerHTML='<div class="pic
 
 /* when Mum has added a place to a step, two buttons open Google Maps: directions to follow the journey, and the place itself */
 function mapBtns(x){if(!x||!x.loc)return'';var q=encodeURIComponent(x.loc);
-  return '<span class="maps"><a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+q+'&travelmode=driving&dir_action=navigate">🚗 Are we there yet?</a><a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">📍 Where is this?</a></span>'}
-function shape(d){var list=d.items.map(function(x){return{id:x.id,b:x.b||('k_'+KID+'_'+x.id),title:x.title,start:x.start,end:x.end,icon:x.icon,note:x.note||'',loc:x.loc||''}});
+  return '<span class="maps">'+(x.locn?'<span class="whr"><b>📍 '+esc(x.locn)+'</b></span>':'')+'<a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+q+'&travelmode=driving&dir_action=navigate">🚗 Are we there yet?</a><a class="mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'">📍 Where is this?</a></span>'}
+function shape(d){var list=d.items.map(function(x){return{id:x.id,b:x.b||('k_'+KID+'_'+x.id),title:x.title,start:x.start,end:x.end,icon:x.icon,note:x.note||'',loc:x.loc||'',locn:x.locn||''}});
   return list.map(function(x,i){var s=mins(x.start),nx=null;for(var j=i+1;j<list.length;j++){if(mins(list[j].start)>s){nx=list[j];break}}
     var e=x.end?mins(x.end):nx?mins(nx.start):s+60;x.s=s;x.e=Math.max(e,s+5);x.pic=pic(x);x.v=VIVID[i%VIVID.length];return x})}
 
