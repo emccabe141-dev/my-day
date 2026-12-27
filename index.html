@@ -224,6 +224,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nextbig .what{font-size:clamp(26px,6.5vw,40px)!important}
 .badge.nb{background:#231942;color:#fff}
 @media (max-width:560px){.seg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.hm{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(0,0,0,.16);padding:16px;display:grid;gap:14px}
+.hm h2{margin:0;font:700 28px/1.15 "Fredoka",sans-serif;text-align:center}
+.hmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hmg button{border:5px solid var(--c1);border-radius:24px;background:#fff;padding:10px 4px;display:grid;justify-items:center;gap:2px;min-height:128px}
+.hmg button span{font-size:34px;line-height:1}
+.hmg button b{font:700 clamp(17px,3.6vw,23px)/1.1 "Fredoka",sans-serif}
+.hmg button strong{font:700 clamp(32px,7vw,44px)/1 "Fredoka",sans-serif;color:var(--c2)}
+.hmg button small{font:600 16px/1 "Fredoka",sans-serif;color:#5b5378}
+.hmback{border:0;border-radius:999px;background:#231942;color:#fff;font:600 21px/1 "Fredoka",sans-serif;min-height:54px;padding:10px 22px;justify-self:start}
+.hmans{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 16px;border-radius:24px;padding:14px 16px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.hmans>b{font:700 clamp(60px,15vw,88px)/1 "Fredoka",sans-serif;grid-row:span 2;min-width:96px;text-align:center}
+.hmans span{font:700 clamp(22px,5vw,30px)/1.15 "Fredoka",sans-serif;align-self:end}
+.hmans small{font:600 19px/1.2 "Fredoka",sans-serif;align-self:start}
+.hmcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.hmcal i{font:700 17px/1 "Fredoka",sans-serif;font-style:normal;text-align:center;color:#fff;border-radius:999px;padding:7px 0}
+.hmcal button{border:0;border-radius:16px;min-height:58px;font:700 clamp(20px,4.6vw,26px)/1 "Fredoka",sans-serif;color:#231942;padding:0}
+.hmcal button:disabled{opacity:.3}
+.hmcal button[aria-pressed="true"]{outline:5px solid #231942;outline-offset:-1px;transform:scale(1.08)}
 .cds{display:grid;gap:16px}
 .cdc{background:#fff;border-radius:30px;box-shadow:0 8px 0 rgba(0,0,0,.16);border:6px solid var(--c1);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 16px}
 .cdc.tod{animation:pulse 1.6s ease-in-out infinite}
@@ -328,7 +346,7 @@ var KID=(new URLSearchParams(location.search).get('kid')||'').toLowerCase();if(K
 /* BOTH: opened from Casa Mallow by a grown-up (link ends both=1). Shows both boys' names along the top so she can swap between them. The boys' own tablet links do not have it. */
 var BOTH=new URLSearchParams(location.search).get('both')==='1';
 /* CV must match CLIENT_V in Code.gs. If the server says a newer page exists, show a button to load it (a tap is needed: the page can't reload itself). */
-var CV=39,APP_URL=location.origin+location.pathname;
+var CV=40,APP_URL=location.origin+location.pathname;
 var KIDS=[{id:'k1',name:'',theme:'bear'},{id:'k2',name:'',theme:'ball'}];
 var THEMES=[
   {id:'bear',name:'Paddington',face:'🐻',bits:['🐻','🍊','🥪','🧳','🎩','☂️','🍯']},
@@ -384,6 +402,25 @@ function renderWeek(){var w=state.wk,th=theme();
   if(state.note)h+='<p class="note">'+esc(state.note)+'</p>';
   app.innerHTML=h}
 /* Countdown tab: the things Mum has put on the countdown in Casa Mallow, with how many sleeps are left */
+/* "How many days until...": he taps a month, then a day if he wants, and the tablet works out the answer itself. */
+var HMON=[['❄️','January'],['💝','February'],['🌱','March'],['🐣','April'],['🌸','May'],['☀️','June'],['🍦','July'],['🏖️','August'],['🍎','September'],['🎃','October'],['🎆','November'],['🎄','December']];
+function iso(y,m,d){return y+'-'+(m<9?'0':'')+(m+1)+'-'+(d<10?'0':'')+d}
+function howMany(today){var t=new Date(today+'T12:00:00Z'),t0=t.getTime(),y0=t.getUTCFullYear(),m0=t.getUTCMonth(),h='<section class="hm"><h2>📅 How many days until…</h2>';
+  function gap(ds){return Math.round((new Date(ds+'T12:00:00Z').getTime()-t0)/864e5)}
+  if(!state.hm){h+='<div class="hmg">';
+    for(var k=1;k<=12;k++){var y=y0+Math.floor((m0+k)/12),m=(m0+k)%12,ds=iso(y,m,1),col=dayCol(ds);
+      h+='<button data-hm="'+ds+'" style="--c1:'+col[0]+';--c2:'+col[1]+'"><span>'+HMON[m][0]+'</span><b>'+HMON[m][1]+'</b><strong>'+gap(ds)+'</strong><small>days</small></button>'}
+    return h+'</div></section>'}
+  var sel=state.hd||state.hm,sd=new Date(sel+'T12:00:00Z'),y=+state.hm.slice(0,4),m=+state.hm.slice(5,7)-1,n=gap(sel),col=dayCol(sel);
+  var when=sd.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});
+  h+='<button class="hmback" data-hm="">⬅ All the months</button>';
+  h+='<div class="hmans" style="--c1:'+col[0]+';--c2:'+col[1]+'"><b>'+n+'</b><span>'+(n===1?'day':'days')+' until '+when+'</span><small>'+(n===1?'That’s tomorrow!':n>=14?'That’s about '+Math.round(n/7)+' weeks':HMON[m][0]+' Not long now!')+'</small></div>';
+  h+='<div class="hmcal">';var L=['M','T','W','T','F','S','S'];
+  for(var i=0;i<7;i++)h+='<i style="background:'+DAYCOL[(i+1)%7][0]+'">'+L[i]+'</i>';
+  var first=(new Date(Date.UTC(y,m,1,12)).getUTCDay()+6)%7,len=new Date(Date.UTC(y,m+1,0,12)).getUTCDate();
+  for(i=0;i<first;i++)h+='<span></span>';
+  for(var d=1;d<=len;d++){var ds2=iso(y,m,d),c2=dayCol(ds2);h+='<button data-hd="'+ds2+'" aria-pressed="'+(ds2===sel)+'" aria-label="'+d+' '+HMON[m][1]+'" style="background:'+c2[0]+'55"'+(gap(ds2)<1?' disabled':'')+'>'+d+'</button>'}
+  return h+'</div></section>'}
 function renderCounts(){var c=state.cds,th=theme();
   if(!c){app.innerHTML=head(th,'Countdown','')+'<p class="msg">'+esc(state.note||'Opening your countdowns…')+'</p>';return}
   paint(c.today);var t0=new Date(c.today+'T12:00:00Z').getTime();
@@ -394,6 +431,7 @@ function renderCounts(){var c=state.cds,th=theme();
         +'<span class="cdn">'+(n<=0?'<b>🎉</b><small>It’s today!</small>':n===1?'<b>1</b><small>sleep</small>':'<b>'+n+'</b><small>sleeps</small>')+'</span>'
         +(n===1?'<span class="cdw">Tomorrow!</span>':n>=14?'<span class="cdw">That’s about '+Math.round(n/7)+' weeks</span>':'')+(moons?'<span class="cdmoons" aria-hidden="true">'+moons+'</span>':'')+'</section>'}).join('')+'</div>'
     :'<p class="msg">Nothing to count down to just now. 🌟</p>';
+  h+=howMany(c.today);
   if(state.note)h+='<p class="note">'+esc(state.note)+'</p>';
   if(c.cv&&c.cv>CV&&true)h='<a class="upd" target="_top" href="'+esc(APP_URL)+'?kid='+esc(KID)+'&v='+d.cv+'">✨ New things are ready! Tap here ✨</a>'+h;
   app.innerHTML=h}
@@ -608,6 +646,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
   if(d.silly!==undefined){silly();return}
   if(d.love!==undefined||d.loveclose!==undefined){love();return}
   if(d.pick){if(d.pick===KID&&state.day)return;loveBtn();KID=d.pick;store.set('kid',KID);state.day=null;state.wk=null;state.cds=null;state.pending={};applyTheme();render();load();return}
+  if(d.hm!==undefined){state.hm=d.hm;state.hd='';render();return}
+  if(d.hd){state.hd=d.hd;render();return}
   if(d.themes!==undefined){state.themes=!state.themes;render();return}
   if(d.theme){store.set('theme-'+KID,d.theme);state.themes=false;applyTheme();render();party(window.innerWidth/2,window.innerHeight/3,18);return}
   if(d.snd!==undefined){store.set('snd',!store.get('snd'));render();chime(false);return}
