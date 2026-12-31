@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4A3B52">
+<title>Casa Mallow</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4A3B52;--bg:#FFF3E2;--u:1vmin}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;overflow:hidden}
+#face{position:fixed;left:50%;top:50%;width:100vmin;height:100vmin;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);overflow:hidden}
+#pages{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#pages::-webkit-scrollbar{display:none}
+.pg{flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
+.t{font-family:Lexend,system-ui,sans-serif;font-weight:600}
+#ring{position:absolute;inset:0;width:100%;height:100%}
+#mid{position:absolute;left:19%;right:19%;top:50%;transform:translateY(-54%);text-align:center}
+#mid .s{font-size:calc(5.4*var(--u));line-height:1.2}
+#mid .big{font-size:calc(10*var(--u));line-height:1.05;margin:calc(.6*var(--u)) 0 calc(2.6*var(--u));overflow-wrap:anywhere}
+#mid .nx{font-size:calc(6.6*var(--u));line-height:1.1;overflow-wrap:anywhere}
+.head{position:absolute;top:calc(7*var(--u));left:0;right:0;text-align:center;font-size:calc(6*var(--u))}
+.list{position:absolute;top:calc(17*var(--u));bottom:0;left:0;right:0;overflow-y:auto;padding:0 calc(11*var(--u)) calc(26*var(--u));scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.it{display:flex;align-items:center;gap:calc(3*var(--u));width:100%;background:#fff;border:0;border-radius:calc(7*var(--u));padding:calc(2.6*var(--u)) calc(3.4*var(--u));margin:0 0 calc(2.2*var(--u));font:inherit;color:inherit;font-size:calc(6*var(--u));line-height:1.15;text-align:left;min-height:calc(15*var(--u))}
+.it .x{flex:1;overflow-wrap:anywhere}
+.it small{display:block;font-size:calc(4.4*var(--u));opacity:.75}
+.tick{flex:none;width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;border:calc(.9*var(--u)) solid var(--ink);position:relative}
+.it.done .tick{background:#BFE3C6}
+.it.done .tick:after{content:"";position:absolute;left:30%;top:12%;width:30%;height:55%;border:solid var(--ink);border-width:0 calc(1.1*var(--u)) calc(1.1*var(--u)) 0;transform:rotate(40deg)}
+.it.done .x{opacity:.55}
+.dotc{flex:none;width:calc(4*var(--u));height:calc(4*var(--u));border-radius:50%;background:#D9CCF0;margin:0 calc(1.5*var(--u))}
+.it.late .dotc{background:#F4C6D6}
+.empty{text-align:center;font-size:calc(6*var(--u));padding:calc(14*var(--u)) calc(6*var(--u)) 0;line-height:1.3}
+#dots{position:absolute;bottom:calc(4.5*var(--u));left:50%;transform:translateX(-50%);display:flex;gap:calc(2.4*var(--u));background:var(--bg);padding:calc(1.6*var(--u)) calc(3*var(--u));border-radius:calc(4*var(--u))}
+#dots i{width:calc(3.2*var(--u));height:calc(3.2*var(--u));border-radius:50%;background:var(--ink);opacity:.25}
+#dots i.on{opacity:1}
+#msg{position:absolute;top:calc(13.5*var(--u));left:0;right:0;text-align:center;font-size:calc(4*var(--u));opacity:.8;pointer-events:none}
+</style></head><body>
+<div id="face">
+ <div id="pages">
+  <section class="pg" id="p0"><svg id="ring" viewBox="0 0 300 300" aria-hidden="true"></svg><div id="mid"></div></section>
+  <section class="pg" id="p1"><div class="head t">To do today</div><div class="list" id="tasks"></div></section>
+  <section class="pg" id="p2"><div class="head t">Shopping</div><div class="list" id="shop"></div></section>
+ </div>
+ <div id="msg"></div>
+ <div id="dots"><i class="on"></i><i></i><i></i></div>
+</div>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbyi4OU_t7RELzKxvP4wUo_WyEr5cAWHr-RTtonKijvisP5vSyC0tHza59WEVkxok4vG/exec';
+var KEY='cm-watch-1';
+var WD=['#ECEAEE','#E3EEFA','#E6F4E6','#FFF7D6','#FFF0DE','#EFE8FA','#FCE6EE']; /* Sun grey, Mon blue, Tue green, Wed yellow, Thu orange, Fri purple, Sat pink */
+var PAL=['#BFD9F2','#F6D9A8','#C9E7C9','#F4C6D6','#D9CCF0','#F8E3A0','#BFE6E0'];
+var D=null,pend={},failing=false;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function call(q){return fetch(API+'?'+q+'&t='+Date.now(),{credentials:'omit',redirect:'follow',cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||j.error)throw new Error((j&&j.error)||'FAILED');return j.data})}
+function nowM(){var d=new Date();return d.getHours()*60+d.getMinutes()}
+function today(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function nice(m){var h=Math.floor(m/60)%24,mm=m%60;return((h+11)%12+1)+':'+(mm<10?'0':'')+mm}
+var seen={},nseen=0;function hue(s){if(!(s in seen))seen[s]=nseen++;return PAL[seen[s]%PAL.length]}
+function arc(C,R,a0,a1){var p=function(a){var t=a*Math.PI/180;return(C+R*Math.sin(t)).toFixed(1)+' '+(C-R*Math.cos(t)).toFixed(1)};return'M '+p(a0)+' A '+R+' '+R+' 0 '+(a1-a0>180?1:0)+' 1 '+p(a1)}
+function split(t){t=String(t||'');var i=t.indexOf(': ');return i>0&&i<14?[t.slice(0,i),t.slice(i+2)]:[t,'']}
+function drawDay(){
+  var fresh=D&&D.today===today()&&!D.stale,bl=fresh?(D.day||[]).slice().sort(function(a,b){return a.s-b.s||a.e-b.e}):[],nm=nowM();
+  var sH=6,eH=23;bl.forEach(function(x){sH=Math.min(sH,Math.floor(x.s/60));eH=Math.max(eH,Math.ceil(x.e/60))});sH=Math.max(0,sH);eH=Math.min(24,eH);
+  var S0=sH*60,E0=eH*60,A=-150,SP=300,C=150,R=128,W=22,ang=function(m){return A+(Math.max(S0,Math.min(E0,m))-S0)/(E0-S0)*SP};
+  seen={};nseen=0;var cur=null,nxt=null;bl.forEach(function(b){if(!cur&&b.s<=nm&&nm<b.e)cur=b;if(!nxt&&b.s>nm)nxt=b});
+  var h='<path d="'+arc(C,R,A,A+SP)+'" stroke="#fff" stroke-width="'+W+'" fill="none" stroke-linecap="round" opacity=".7"/>';
+  bl.forEach(function(x){if(x.e<=S0||x.s>=E0)return;var a0=ang(x.s)+2.6,a1=ang(x.e)-2.6;if(a1-a0<1)a1=a0+1;
+    h+='<path d="'+arc(C,R,a0,a1)+'" stroke="'+hue(String(x.t))+'" stroke-width="'+(x===cur?W+5:W)+'" fill="none" stroke-linecap="round" opacity="'+(x.e<=nm?.45:1)+'"/>'});
+  if(nm>=S0&&nm<=E0){var t=ang(nm)*Math.PI/180;h+='<circle cx="'+(C+R*Math.sin(t)).toFixed(1)+'" cy="'+(C-R*Math.cos(t)).toFixed(1)+'" r="10" fill="#4A3B52" stroke="#fff" stroke-width="4"/>'}
+  $('ring').innerHTML=h;
+  var d=new Date(),clock=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+' '+nice(nm),m;
+  if(!D)m='<div class="s">'+clock+'</div><div class="nx t" style="margin-top:4vmin">'+(failing?'Can’t reach Casa Mallow':'Loading')+'</div>';
+  else if(!fresh)m='<div class="s">'+clock+'</div><div class="nx t" style="margin-top:4vmin">Waiting for today</div><div class="s" style="margin-top:2vmin">Open Casa Mallow on your phone</div>';
+  else{var c=cur?split(cur.t):null,n=nxt?split(nxt.t):null;
+    m='<div class="s">'+clock+'</div>'+(cur?'<div class="s" style="margin-top:3vmin">Now</div><div class="big t">'+esc(c[0])+'</div>':'<div class="big t" style="margin-top:3vmin">'+(nxt?'Free time':nm>=1020?'All done':'Nothing planned')+'</div>')
+     +(nxt?'<div class="s">Next, at '+nice(nxt.s)+'</div><div class="nx t">'+esc(n[0])+'</div>':'')}
+  $('mid').innerHTML=m;
+  document.documentElement.style.setProperty('--bg',WD[d.getDay()]);
+}
+function drawLists(){
+  var fresh=D&&D.today===today()&&!D.stale,ts=(D&&D.tasks)||[],g=(D&&D.groc)||[];
+  $('tasks').innerHTML=!D?'<div class="empty">Loading</div>':!fresh?'<div class="empty">Waiting for today</div>':ts.length?ts.map(function(x){return'<div class="it'+(x.late?' late':'')+'"><span class="dotc"></span><span class="x">'+esc(x.t)+'</span></div>'}).join(''):'<div class="empty t">Nothing to do today</div>';
+  var need=g.filter(function(i){return !i.bought}),got=g.filter(function(i){return i.bought});
+  $('shop').innerHTML=!D?'<div class="empty">Loading</div>':g.length?need.concat(got).map(function(i){return'<button class="it'+(i.bought?' done':'')+'" data-id="'+esc(i.id)+'"><span class="tick"></span><span class="x">'+esc(i.name)+(i.qty?'<small>'+esc(i.qty)+'</small>':'')+'</span></button>'}).join(''):'<div class="empty t">Nothing on the list</div>';
+}
+function draw(){drawDay();drawLists();$('msg').textContent=failing&&D?'No signal. Showing the last list.':''}
+function apply(){if(!D)return;(D.groc||[]).forEach(function(i){if(pend[i.id]){if(!!i.bought===pend[i.id].on&&Date.now()-pend[i.id].at>3000)delete pend[i.id];else i.bought=pend[i.id].on}})}
+function load(){return call('api=watch').then(function(d){D=d;failing=false;apply();try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}draw()}).catch(function(){failing=true;draw()})}
+$('shop').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.it[data-id]');if(!b||!D)return;var id=b.getAttribute('data-id'),it=(D.groc||[]).filter(function(i){return i.id===id})[0];if(!it)return;
+  it.bought=!it.bought;pend[id]={on:it.bought,at:Date.now()};var top=$('shop').scrollTop;drawLists();$('shop').scrollTop=top;
+  call('api=watchdo&id='+encodeURIComponent(id)+'&on='+(it.bought?1:0)).catch(function(){delete pend[id];it.bought=!it.bought;failing=true;draw()})});
+var P=$('pages'),dots=$('dots').children;
+P.addEventListener('scroll',function(){var k=Math.round(P.scrollLeft/P.clientWidth);for(var i=0;i<dots.length;i++)dots[i].className=i===k?'on':''},{passive:true});
+$('dots').addEventListener('click',function(){var k=(Math.round(P.scrollLeft/P.clientWidth)+1)%3;P.scrollTo({left:k*P.clientWidth,behavior:'smooth'})});
+try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c)D=c}catch(e){}
+draw();load();
+setInterval(function(){if(!document.hidden)load()},60000);
+setInterval(drawDay,20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){drawDay();load()}});
+})();
+</script>
+</body></html>
